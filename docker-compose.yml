@@ -1,0 +1,137 @@
+services:
+
+  # ──────────────────────────────────────────────────────────────
+  # PostgreSQL — nur mit: docker compose --profile db up
+  # Für externe Datenbank: diesen Block weglassen und
+  # DATABASE_URL in .env auf externe Adresse setzen
+  # ──────────────────────────────────────────────────────────────
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    profiles: ["db"]
+    environment:
+      POSTGRES_DB: larp_art
+      POSTGRES_USER: larp_art
+      # POSTGRES_PASSWORD_FILE statt POSTGRES_PASSWORD — das Postgres-Image liest das Passwort
+      # damit direkt aus der gemounteten Secret-Datei, landet nie als Klartext in der Prozess-
+      # umgebung/`docker inspect`. Siehe secrets/README.md.
+      POSTGRES_PASSWORD_FILE: /run/secrets/Db__Password
+    secrets:
+      - Db__Password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      # Fallback 127.0.0.1:5432, falls POSTGRES_BIND_ADDR/-PORT nicht gesetzt sind — für ein
+      # Multi-Host-Setup mit Datenbank auf einem eigenen Server (siehe scripts/installdb.sh)
+      # POSTGRES_BIND_ADDR in .env auf die LAN-IP dieses Servers setzen.
+      - "${POSTGRES_BIND_ADDR:-127.0.0.1}:${POSTGRES_BIND_PORT:-5432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U larp_art"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: src/LarpArt.Api/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+        required: false   # startet auch ohne lokale DB (für externe Datenbank)
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      # Bewusst OHNE Passwort — kommt zur Laufzeit aus der Db__Password-Secret-Datei
+      # (Program.cs baut den vollständigen Connection-String zusammen, siehe dort).
+      ConnectionStrings__DefaultConnection: ${DATABASE_URL}
+      Jwt__Issuer: larp-art-api
+      Jwt__Audience: larp-art-frontend
+      Seed__AdminEmail: ${SEED_ADMIN_EMAIL}
+      AllowedOrigins__0: ${SITE_URL}
+      Email__Host: ${EMAIL_HOST:-smtp.strato.de}
+      Email__Port: ${EMAIL_PORT:-465}
+      Email__Username: ${EMAIL_USERNAME}
+      Email__From: ${EMAIL_FROM}
+      Email__SiteUrl: ${SITE_URL}
+    # Als Dateien unter /run/secrets/<Name> gemountet, Doppelunterstrich im Namen wird vom
+    # KeyPerFile-Configuration-Provider in Program.cs zu ":" aufgelöst (Db__Password ->
+    # Db:Password), genau wie bei den Environment__Variable-Namen oben. Siehe secrets/README.md
+    # dafür, wie diese Dateien entstehen (scripts/generate-secrets.sh).
+    secrets:
+      - Db__Password
+      - Jwt__Secret
+      - Jwt__OfflineSecret
+      - Seed__AdminPassword
+      - Email__Password
+      - Cloudflare__R2AccessKey
+      - Cloudflare__R2SecretKey
+    volumes:
+      - uploads:/app/uploads
+      - dataprotection_keys:/root/.aspnet/DataProtection-Keys
+      # Bind-Mount statt named volume: lizenzierte Addon-DLLs (Merch-Shop, Infomail-Designer, ...)
+      # werden per scp/rsync in ./plugins auf dem Host abgelegt und beim nächsten Container-
+      # (Neu-)Start automatisch geladen — kein Image-Rebuild nötig. Ordner existiert lokal nicht
+      # (siehe .gitignore), Docker legt ihn beim ersten Start leer an.
+      # Ordner mit den Addon-DLLs, je Instanz über PLUGINS_DIR (siehe .env.example)
+      - ${PLUGINS_DIR:-./plugins}:/app/plugins:ro
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      # URL/Pfad zu einer Icon-Datei (.svg/.png/.ico), die als Favicon in den <head>
+      # eingebunden wird. Leer = kein Favicon. Siehe .env.example.
+      FAVICON_URL: ${FAVICON_URL:-}
+    depends_on:
+      - api
+
+  nginx:
+    image: nginx:alpine
+    restart: unless-stopped
+    ports:
+      # Fallback 127.0.0.1:8090, falls NGINX_BIND_ADDR/-PORT nicht gesetzt sind — für einen
+      # Host-Nginx+Certbot direkt auf demselben Server (siehe .env.example, nginx/vhost.conf).
+      # Läuft stattdessen ein zentraler Reverse Proxy auf einem anderen Host im LAN, dort
+      # NGINX_BIND_ADDR in .env auf die LAN-IP dieses Servers setzen statt den Fallback zu
+      # übernehmen.
+      - "${NGINX_BIND_ADDR:-127.0.0.1}:${NGINX_BIND_PORT:-8090}:80"
+    environment:
+      # Leer = Seite bleibt praktisch nicht einbettbar (nur 'self' in CSP frame-ancestors),
+      # wie bisher. Für Deployments, die per Iframe eingebettet werden sollen (z.B. auf einer
+      # Orga-eigenen WordPress-Seite), hier die erlaubte(n) Domain(s) eintragen, z.B.
+      # "https://tickets.greifenschule.de".
+      EMBED_FRAME_ANCESTORS: ${EMBED_FRAME_ANCESTORS:-}
+    volumes:
+      - ./nginx/nginx.conf.template:/etc/nginx/nginx.conf.template:ro
+      - ./nginx/docker-entrypoint.sh:/docker-entrypoint.sh:ro
+      - uploads:/app/uploads:ro
+    entrypoint: ["/bin/sh", "/docker-entrypoint.sh"]
+    depends_on:
+      - api
+      - frontend
+
+volumes:
+  postgres_data:
+  uploads:
+  dataprotection_keys:
+
+# Dateibasierte Docker-Compose-Secrets statt Klartext-Werten in .env — siehe secrets/README.md.
+# Jede Datei chmod 600, per .gitignore ausgeschlossen; scripts/generate-secrets.sh legt sie an.
+secrets:
+  Db__Password:
+    file: ./secrets/Db__Password
+  Jwt__Secret:
+    file: ./secrets/Jwt__Secret
+  Jwt__OfflineSecret:
+    file: ./secrets/Jwt__OfflineSecret
+  Seed__AdminPassword:
+    file: ./secrets/Seed__AdminPassword
+  Email__Password:
+    file: ./secrets/Email__Password
+  Cloudflare__R2AccessKey:
+    file: ./secrets/Cloudflare__R2AccessKey
+  Cloudflare__R2SecretKey:
+    file: ./secrets/Cloudflare__R2SecretKey

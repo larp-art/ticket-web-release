@@ -1,0 +1,278 @@
+# Addon-Plugins — Architektur
+
+Mechanismus, mit dem kostenpflichtige Zusatzmodule (Shop, Infomail-Designer, ...) zur
+Laufzeit geladen werden, ohne Teil dieses Open-Source-Repos zu sein und ohne dass der Kern dafür
+neu kompiliert werden muss. Status: Loader-Mechanismus implementiert und identisch in allen drei
+Kern-Repos (base/web/tickets) vorhanden, zwei Addons tatsächlich als externe Plugins ausgelagert
+(`LicenseWidget` im `licensetool`-Repo, `Shop` unter `larp-art/addons/shop` — Letzteres war vorher
+der Merch-Shop-Feature-Flag im Kern-Repo). **Keine** Lizenzprüfung bisher (siehe Offene Punkte
+unten).
+
+## Grundidee
+
+Ein Addon ist eine separat gebaute .NET-Assembly (`<Key>.Plugin.dll`), die der Kern zur Laufzeit
+per Reflection aus einem Ordner lädt — analog zu `larpart-offline` (siehe
+`docs/offline-checkin.md`), nur dass das Addon dort über HTTP kommuniziert und hier direkt als
+Assembly in denselben Prozess geladen wird (eigene Controller, eigene DB-Tabellen, eigene DI).
+
+```
+plugins/
+  Shop/
+    Shop.Plugin.dll        (+ eigene Abhängigkeiten daneben)
+  InfomailDesigner/
+    InfomailDesigner.Plugin.dll
+```
+
+Fehlt der `plugins/`-Ordner oder eine einzelne DLL, läuft der Host unverändert als reine
+Open-Source-Basisversion weiter.
+
+## 1. Der Vertrag: `IPluginModule`
+
+Eigenes NuGet-Package `LarpArt.PluginContracts` — das **einzige**, was ein Addon-Repo
+referenzieren darf. Zieht sich nur die ASP.NET-Core-Typen über eine `FrameworkReference`, keine
+weiteren Abhängigkeiten:
+
+```csharp
+public interface IPluginModule
+{
+    string Key { get; }              // z.B. "Shop" — muss zum Ordnernamen passen
+    string DisplayName { get; }
+
+    void ConfigureServices(IServiceCollection services, IConfiguration configuration);
+    Task MigrateAsync(IServiceProvider services, CancellationToken ct = default);
+}
+```
+
+Warum ein eigenes Projekt statt z. B. `LarpArt.Application`: Addons dürfen zur Kompilierzeit
+**nichts** vom Kern kennen — sonst könnten sie nicht unabhängig vom Kern gebaut und versioniert
+werden.
+
+**Seit 2026-09-16 ein eigenes Repo/Package statt lokaler Kopie:** Vorher hatte jedes der drei
+Kern-Repos (base/web/tickets) seine eigene, identische Kopie dieses Projekts unter
+`src/LarpArt.PluginContracts`, per `ProjectReference` eingebunden. Das funktionierte nur
+scheinbar — eine Addon-DLL, gegen die Kopie von *einem* Host gebaut, hätte in einem *anderen*
+Host an der `IsAssignableFrom`-Prüfung im Loader scheitern können (andere Assembly-Identität
+trotz identischem Quellcode, siehe Abschnitt 2). Jetzt liegt der Vertrag in einem eigenen Repo
+`larp-art/plugin-contracts` und wird als NuGet-Package über eine `nuget.config` im jeweiligen
+Repo referenziert:
+
+```xml
+<PackageReference Include="LarpArt.PluginContracts" Version="1.0.0" />
+```
+
+Das Package-Registry-Projekt ist **public** — reines Interface, keine schützenswerte Logik, daher
+kein Token/Secret nötig, um es zu restoren (weder lokal noch im Docker-Build; wichtig, damit
+Selbstbauer der offenen Basisversion nicht extra Zugangsdaten brauchen, nur um den Kern zu
+kompilieren). Release/Versionierung des Packages: siehe README in `larp-art/plugin-contracts`.
+
+## 2. Die Isolation: `AssemblyLoadContext`
+
+`src/LarpArt.Api/Plugins/PluginAssemblyLoadContext.cs` — Standardmuster für .NET-Plugins:
+
+```csharp
+public class PluginAssemblyLoadContext(string pluginMainDllPath) : AssemblyLoadContext(isCollectible: false)
+{
+    private readonly AssemblyDependencyResolver _resolver = new(pluginMainDllPath);
+
+    protected override Assembly? Load(AssemblyName assemblyName)
+    {
+        var path = _resolver.ResolveAssemblyToPath(assemblyName);
+        return path != null ? LoadFromAssemblyPath(path) : null;
+    }
+}
+```
+
+Der `AssemblyDependencyResolver` liest die `.deps.json` neben der Plugin-DLL und findet so
+NuGet-Abhängigkeiten, die das Addon mitbringt (z. B. eine PDF-Bibliothek für den
+Infomail-Designer), ohne den Host zu belasten.
+
+**Wichtige Falle:** Das Addon-Projekt darf `LarpArt.PluginContracts.dll` **nicht** in sein eigenes
+Output-Verzeichnis kopieren (`ExcludeAssets="runtime"` auf der Reference im Addon-`.csproj`).
+Sonst lädt der Resolver eine zweite Kopie der Contracts-Assembly, und `IPluginModule` im Addon
+wäre ein *anderer* Typ als `IPluginModule` im Host — die `IsAssignableFrom`-Prüfung im Loader
+schlägt dann fehl, obwohl der Code auf den ersten Blick korrekt aussieht. Fehlt die Kopie, gibt
+`Load()` oben `null` zurück und die Runtime fällt automatisch auf den bereits geladenen
+Host-Typ zurück — das ist der gewünschte Fall.
+
+## 3. Der Loader: scannen, laden, instanziieren
+
+`src/LarpArt.Api/Plugins/PluginLoader.cs`:
+
+```csharp
+foreach (var pluginDir in Directory.GetDirectories(pluginsRootPath))
+{
+    var pluginKey = Path.GetFileName(pluginDir);
+    var dllPath = Path.Combine(pluginDir, $"{pluginKey}.Plugin.dll");
+    // ... try/catch pro Addon — ein kaputtes/fehlendes Addon darf den Kern nie crashen
+
+    var context = new PluginAssemblyLoadContext(dllPath);
+    var assembly = context.LoadFromAssemblyPath(dllPath);
+
+    var moduleType = assembly.GetTypes()
+        .FirstOrDefault(t => typeof(IPluginModule).IsAssignableFrom(t) && !t.IsAbstract);
+
+    var module = (IPluginModule)Activator.CreateInstance(moduleType)!;
+    loaded.Add(new LoadedPlugin(module, assembly));
+}
+```
+
+## 4. Verdrahtung in `Program.cs`
+
+Vor `builder.Build()`: Services registrieren und die Addon-Assembly als MVC-`ApplicationPart`
+einhängen (dadurch werden dessen Controller automatisch mitgeroutet, ganz ohne Referenz im Host):
+
+```csharp
+var mvcBuilder = builder.Services.AddControllers()...;
+var plugins = new PluginLoader(pluginsPath, logger).LoadPlugins();
+
+foreach (var plugin in plugins)
+{
+    plugin.Module.ConfigureServices(builder.Services, builder.Configuration);
+    mvcBuilder.PartManager.ApplicationParts.Add(new AssemblyPart(plugin.Assembly));
+}
+```
+
+Nach `app.Build()`, im bestehenden Migrations-Scope:
+
+```csharp
+foreach (var plugin in plugins)
+    await plugin.Module.MigrateAsync(scope.ServiceProvider);
+```
+
+Jedes Addon bringt seine eigene `DbContext`-Klasse mit eigener Migrationshistorie mit, unabhängig
+vom Kern-`AppDbContext`.
+
+## 5. Deployment
+
+`docker-compose.yml`, Service `api`: Bind-Mount `./plugins:/app/plugins` (kein named volume) —
+Addon-DLLs landen per scp/rsync in diesem Host-Ordner, ein Container-Neustart reicht, kein
+Image-Rebuild. `.gitignore` verhindert, dass der Ordner je ins OSS-Repo gerät. Konfigurierbarer
+Pfad über `Plugins:Path` (Default: `/app/plugins`, siehe `appsettings.json`).
+
+## 6. Andockpunkte: Menü und Dashboard (`addon.json`)
+
+Ein Addon meldet selbst Einträge für Menüs und Dashboards an und schlägt vor, wo sie erscheinen — der Kern
+kennt dabei kein Addon beim Namen. Unter **Einstellungen → Addons** (Seite `/admin/addons`, Karte je Addon mit Beschreibung,
+„Öffnen“ und „Einstellungen“) legt der Admin je Eintrag fest:
+
+- **wo** er erscheint — beliebig viele Stellen dieses Hosts (siehe „Andockpunkte“), auch andere als der Vorschlag des Addons,
+  oder keine;
+- **wie** er aus Backend und Orga-Bereich öffnet — „Als eigene Seite (Backend-Menü ausgeblendet)“ oder „Unter dem
+  Backend-Menü“ (Seite `/admin/addons/open/<Key>/<id>`, die Oberfläche des Addons im Rahmen unter der Admin-Leiste, mit Link
+  „Ohne Backend-Menü öffnen ↗“). Ziele, die selbst Backend-Seiten sind (`/admin/…`), stehen ohnehin unter dem Menü; aus dem
+  Menü der Webseite öffnet ein Eintrag immer als eigene Seite.
+
+Jede Änderung wirkt sofort; „Vorgabe wiederherstellen“ setzt einen Eintrag auf den Vorschlag des Addons zurück.
+
+**Die Datei:** `addon.json` liegt neben der DLL im Plugin-Ordner (`plugins/<Key>/addon.json`, im Addon-Projekt mit
+`CopyToPublishDirectory`). `PluginLoader` liest sie beim Laden (`Plugins/AddonManifest.cs`, `AddonDocks.Parse`):
+
+```json
+{
+  "key": "Kartenwerkstatt",
+  "displayName": { "de": "Kartenwerkstatt", "en": "Map workshop" },
+  "version": "1.1.0",
+  "description": { "de": "…", "en": "…" },
+  "icon": "🗺️",
+  "app": "/api/kartenwerkstatt/app/",
+  "dock": [
+    { "id": "menu", "type": "menu", "slots": ["admin.settings.locations", "admin.settings"],
+      "label": { "de": "Kartenwerkstatt", "en": "Map workshop" } },
+    { "id": "kachel", "type": "tile", "label": "Kartenwerkstatt", "description": "Taktische Karten zeichnen", "default": true }
+  ]
+}
+```
+
+| Feld | Bedeutung |
+|---|---|
+| `key` | Optional; wenn gesetzt, muss er `IPluginModule.Key` sein — sonst wird die Datei ignoriert (ein Addon spricht nur für sich). |
+| `displayName`, `description`, `icon`, `version` | Anzeige auf der Addons-Seite. Texte als `"Text"` oder `{ "de": …, "en": … }`. |
+| `app` | Hauptseite des Addons (Knopf „Öffnen“, Vorgabe für `path`). |
+| `dock[].id` | Eindeutig im Addon, `a-z0-9-`, höchstens 40 Zeichen. Die Admin-Einstellung hängt an `<Key>:<id>` und überlebt Updates. |
+| `dock[].type` | `menu` (Menüeintrag) oder `tile` (Kachel) — wie der Eintrag gedacht ist; der Admin kann ihn trotzdem an jede Stelle setzen. |
+| `dock[].slots` | Vorgeschlagene Stellen in Reihenfolge; Vorgabe ist die erste, die der Host kennt (siehe unten). Kacheln ohne Angabe: `admin.dashboard`. |
+| `dock[].display` | Vorgabe fürs Öffnen aus dem Backend: `page` (eigene Seite, Standard) oder `embedded` (unter dem Backend-Menü). |
+| `dock[].label`, `description`, `icon` | Beschriftung, Tooltip, Kachel-Symbol (ohne `icon`: das des Addons). |
+| `dock[].path` | Ziel, nur Pfade dieser Seite (`/…`, nicht `//…`, kein Schema). `/admin/…` öffnet in der Admin-App, alles andere per Seitenwechsel. |
+| `dock[].default` | Sichtbar, solange der Admin nichts anderes eingestellt hat (Standard `true`). |
+| `dock[].roles` | Optional: nur für Konten mit einer dieser Rollen. Die Rechte prüft trotzdem immer die Zielseite. |
+
+**Andockpunkte in diesem Host** (`AddonSlots.All`, auf der Addons-Seite nach Bereich gruppiert):
+
+| Stelle | Bereich | Wo |
+|---|---|---|
+| `admin.nav` | Backend | oberste Leiste, nach den festen Punkten |
+| `admin.settings` | Backend | Menü „Einstellungen“, nach „Seiten“ |
+| `admin.settings.locations` | Backend | Unterpunkt von „Locations“ im Menü und Knopf im Kopf der Locations-Seite |
+| `admin.dashboard` | Backend | Kacheln auf dem Dashboard, nach den festen |
+| `orga.dashboard` | Orga-Bereich | Leiste über den Themenbereichen des Orga-Dashboards |
+| `site.nav` | Webseite | Hauptmenü, nur für Angemeldete, nach Dashboard/Orga |
+
+larp-art-base hat dieselbe Mechanik mit eigenen Stellen (ohne Locations und Orga, dafür `site.account`, das Konto-Menü).
+Unbekannte Stellen werden übersprungen; hat ein Host keine der vorgeschlagenen, erscheint der Eintrag zunächst nirgends, der Admin
+kann ihn aber selbst an eine Stelle setzen.
+
+**Regeln, damit sich Addons nicht in die Quere kommen:** Ein Addon kann nur Einträge **hinzufügen** — feste Menüpunkte und
+Einträge anderer Addons kann es weder ersetzen noch ausblenden. Eine neue Version ersetzt ihre eigene `addon.json` (sie liegt im
+Plugin-Ordner des Addons); die Wahl des Admins bleibt. Gespeichert werden nur Abweichungen von der Vorgabe
+(`SiteSettings.AddonDockJson`, `{ "<Key>:<id>": { "slots": [...], "display": "page"|"embedded" } }`; ältere Werte `true|false`
+gelten weiter als „an der Vorgabe-Stelle“ bzw. „nirgends“), Werte nicht mehr installierter Addons bleiben stehen.
+Ungültige Einträge werden einzeln mit Warnung im Log verworfen; ein kaputtes `addon.json` legt nie das Addon lahm.
+
+**Addons ohne `addon.json`** bekommen übergangsweise die Anzeige, die der Host vorher fest eingebaut hatte
+(`AddonDocks.Legacy`): Shop als Menüpunkt in der obersten Leiste, sonst eine Dashboard-Kachel für jedes Addon mit
+`AdminWidgetPath` (mit den bisherigen Symbolen und Direktlinks). Auch diese lassen sich auf der Addons-Seite frei platzieren. Sobald
+ein Addon eine `addon.json` mitbringt, gilt nur noch diese — dann die Zeile in `Legacy` entfernen.
+
+**API:** `GET /api/plugins/dock` (angemeldet: sichtbare Einträge, je Stelle einer, mit `display`), `GET /api/admin/addons`
+(Admin: je Eintrag `defaultSlots`, `slots`, `defaultDisplay`, `display`, `embeddable`) und `PUT /api/admin/addons/dock` (Admin;
+`{ "<Key>:<id>": { "slots"?: [...], "display"?: "…" } | null }`, fehlende Felder bleiben, `null` = Vorgabe), siehe
+`AddonDockController`. Frontend: `hooks/useAddonDock.tsx` (`useAddonSlot`, `AddonDockLink`, `addonHref`),
+`pages/admin/AddonEmbedPage.tsx`.
+
+**Oberfläche im Rahmen:** Für „Unter dem Backend-Menü“ lädt der Host die Oberfläche des Addons per `<iframe>` von derselben Domain
+(CSP `frame-ancestors 'self'`). Die Oberfläche liest die Anmeldung selbst aus dem `localStorage` wie bisher. Links aus ihr zurück
+ins Backend (`/admin/…`) verlassen den Rahmen von selbst (`breakOutOfSelfFrame`).
+
+**Oberfläche eines Addons:** Bevorzugt in die DLL eingebettet und von einem eigenen Controller unter `/api/<addon>/app/`
+ausgeliefert (Einäugiger Bandit, Kartenwerkstatt) — dann ist das Addon nur der Plugin-Ordner: kein Container, keine nginx-Route,
+keine Änderung an `docker-compose`, und es läuft in jedem Host gleich.
+
+## Offene Punkte (bewusst noch nicht umgesetzt)
+
+- **PluginContracts-Umstellung auf das Package**: in allen drei Kern-Repos (`base`, `web`,
+  `tickets`) sowie im Shop-Addon erledigt (`base` zuletzt, 2026-09-18). **Dieses Repo steht auf
+  Package-Version 1.0.0** — `base` ist mit 1.2.0 weiter (Namespace `Licensing`, `ConfigureEndpoints`,
+  siehe unten).
+- **Lizenzprüfung**: In diesem Repo lädt der Loader weiterhin jedes Addon, das er im Ordner findet,
+  bedingungslos — Anwesenheit der DLL ≠ Freischaltung. Der Abgleich gegen das Licensetool (beim
+  Laden und serverseitig auf den Plugin-Endpunkten) ist seit 2026-09-18 als Pilot nur in
+  `larp-art-base` umgesetzt (dort `docs/addon-plugins.md`, Abschnitt 7); der Rollout auf `web`
+  und `tickets` steht aus.
+- **SignalR-Hubs in Addons** (`IPluginModule.ConfigureEndpoints`, PluginContracts 1.2.0) gibt es
+  bisher nur in `larp-art-base`: der Host-Aufruf vor `app.Run()` und der generische `/hubs/`-
+  WebSocket-Block im internen nginx fehlen hier. Das PnP-Display-Addon (Live-Meisterschirme) läuft
+  deshalb nur auf base-Instanzen; für `web`/`tickets` wäre dieselbe kleine Erweiterung nachzuziehen
+  (Beschreibung: `larp-art-base/docs/addon-plugins.md`, Abschnitt 4a).
+- **Frontend-Pendant (rudimentär gelöst)**: Für einfache Addon-Oberflächen gibt es jetzt einen
+  generischen Iframe-Mechanismus statt eines echten JS-Bundle-Loaders: `IPluginModule` hat ein
+  optionales `AdminWidgetPath` (z.B. `/api/license/widget`), das Addon liefert dort eine
+  komplett eigenständige HTML-Seite (Controller-Action, `Content(html, "text/html")` — kein
+  Frontend-Build nötig). `GET /api/admin/plugins` listet alle geladenen Addons samt Pfad, das
+  generische `AddonWidgetPage.tsx` bindet das per `<iframe>` ein — der Kern kennt dabei nie den
+  Inhalt, nur den Pfad. Da JWTs hier im localStorage (nicht als Cookie) liegen und ein simples
+  `<iframe src="...">` keinen Authorization-Header mitschicken kann, wird der Token zusätzlich
+  als `?access_token=`-Query-Parameter akzeptiert (siehe `Program.cs`,
+  `JwtBearerEvents.OnMessageReceived`, analog zum etablierten SignalR-Muster). Für tief in die
+  Kern-UI integrierte Addon-Oberflächen (eigene Navigation, gemeinsamer State) reicht das nicht
+  — dafür bräuchte es weiterhin einen echten JS-Bundle-Loader, der noch aussteht.
+- **Referenzimplementierungen**:
+  - `LicenseWidget` (im `licensetool`-Repo, `addons/license-widget/`) — zeigt Lizenzstatus/
+    gebuchte Addons der Instanz an, reiner Admin-Iframe-Widget-Anwendungsfall.
+  - `Shop` (`larp-art/addons/shop`) — generischer Item-Shop (aktuell für Merchandise genutzt),
+    zusätzlich zum Admin-Iframe-Widget auch eine **öffentliche Storefront**
+    (`/shop`, `/shop/:slug`, `/shop/warenkorb`) als eigener, separat gebauter Frontend-Container,
+    per nginx-Routing in die Instanz eingehängt — der Iframe-Mechanismus oben deckt nur den
+    Admin-Teil ab, für öffentliche Seiten taugt er nicht (kein SEO, kein sauberer
+    Warenkorb-Zustand über Seiten hinweg, Nested-Scroll auf Mobilgeräten). Siehe README dort für
+    das nginx-Snippet.

@@ -1,0 +1,17 @@
+{
+  "wizard": 1,
+  "kind": "instance",
+  "name": "larp-art-tickets",
+  "pluginContract": "1.0",
+  "install": {
+    "app": "scripts/install.sh",
+    "db": "scripts/installdb.sh"
+  },
+  "secrets": [
+    { "name": "Cloudflare__R2AccessKey", "label": "Cloudflare R2 Access Key" },
+    { "name": "Cloudflare__R2SecretKey", "label": "Cloudflare R2 Secret Key" }
+  ],
+  "env": [
+    { "name": "EMBED_FRAME_ANCESTORS", "label": "Erlaubte Domains für iframes (mit https://, durch Leerzeichen getrennt)" }
+  ]
+}
