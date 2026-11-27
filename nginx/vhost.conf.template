@@ -1,0 +1,57 @@
+# =================================================================
+#  Larp Art — Host-Nginx-Konfiguration (Template)
+#
+#  Wird von scripts/install.sh automatisch nach nginx/vhost.conf erzeugt (Domain und Port aus
+#  .env eingesetzt) — nicht von Hand bearbeiten, sonst gehen die Werte beim nächsten
+#  install.sh-Lauf wieder verloren. Manuell erzeugen: sed über dieses Template, siehe
+#  install.sh, Abschnitt "Domain & HTTPS".
+#
+#  1. Erzeugte Datei speichern als: /etc/nginx/sites-available/larp-art
+#  2. Aktivieren: sudo ln -s /etc/nginx/sites-available/larp-art \
+#                             /etc/nginx/sites-enabled/larp-art
+#  3. Zuerst HTTP-Only starten (SSL-Block ist unten schon vorhanden, aber Zertifikat fehlt noch),
+#     danach Certbot ausführen — der trägt den SSL-Block selbst ein bzw. bestätigt ihn.
+# =================================================================
+
+# HTTP — Weiterleitung auf HTTPS + ACME-Challenge für Certbot
+server {
+    listen 80;
+    server_name ${DOMAIN} www.${DOMAIN};
+
+    # Let's Encrypt Zertifikatsanfragen (vor HTTPS-Redirect)
+    location /.well-known/acme-challenge/ {
+        root /var/www/certbot;
+    }
+
+    location / {
+        return 301 https://$host$request_uri;
+    }
+}
+
+# HTTPS — Proxy zum internen Docker-Nginx dieses Stacks
+server {
+    listen 443 ssl;
+    http2 on;
+    server_name ${DOMAIN} www.${DOMAIN};
+
+    ssl_certificate     /etc/letsencrypt/live/${DOMAIN}/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/${DOMAIN}/privkey.pem;
+    ssl_protocols       TLSv1.2 TLSv1.3;
+    ssl_ciphers         HIGH:!aNULL:!MD5;
+    ssl_session_cache   shared:SSL:10m;
+    ssl_session_timeout 10m;
+
+    client_max_body_size 50M;
+
+    # Weiterleitung an den internen Docker-Nginx dieses Stacks (siehe docker-compose.yml,
+    # Service "nginx", NGINX_BIND_PORT in .env — muss mit dem Wert hier übereinstimmen).
+    location / {
+        proxy_pass         http://127.0.0.1:${NGINX_BIND_PORT};
+        proxy_http_version 1.1;
+        proxy_set_header   Host              $host;
+        proxy_set_header   X-Real-IP         $remote_addr;
+        proxy_set_header   X-Forwarded-For   $proxy_add_x_forwarded_for;
+        proxy_set_header   X-Forwarded-Proto https;
+        proxy_read_timeout 120s;
+    }
+}

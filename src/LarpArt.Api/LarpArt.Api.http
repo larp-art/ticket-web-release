@@ -1,0 +1,6 @@
+@LarpArt.Api_HostAddress = http://localhost:5273
+
+GET {{LarpArt.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
