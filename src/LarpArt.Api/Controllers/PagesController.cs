@@ -1,0 +1,164 @@
+using LarpArt.Api.Services;
+using LarpArt.Domain.Entities;
+using LarpArt.Domain.Enums;
+using LarpArt.Infrastructure.Data;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+
+namespace LarpArt.Api.Controllers;
+
+[ApiController]
+[Route("api/[controller]")]
+public class PagesController(AppDbContext db) : ControllerBase
+{
+    [HttpGet]
+    public async Task<IActionResult> GetAll(CancellationToken ct)
+    {
+        var pages = await db.Pages
+            .Where(p => p.IsPublished)
+            .OrderBy(p => p.SortOrder)
+            .Select(p => new { p.Id, p.Slug, p.Title, p.Layout, p.ShowInNav, p.ShowInFooter, p.NavUrl, p.SortOrder })
+            .ToListAsync(ct);
+        return Ok(pages);
+    }
+
+    [HttpGet("home")]
+    public async Task<IActionResult> GetHome(CancellationToken ct)
+    {
+        var page = await db.Pages.FirstOrDefaultAsync(p => p.PageClass == PageClass.Home && p.IsPublished, ct);
+        return page == null ? NotFound() : Ok(page);
+    }
+
+    [HttpGet("{slug}")]
+    public async Task<IActionResult> GetBySlug(string slug, CancellationToken ct)
+    {
+        var page = await db.Pages.FirstOrDefaultAsync(p => p.Slug == slug && p.IsPublished, ct);
+        return page == null ? NotFound() : Ok(page);
+    }
+
+    [Authorize(Policy = "EditPages")]
+    [HttpGet("admin")]
+    public async Task<IActionResult> GetAllAdmin(CancellationToken ct)
+    {
+        var pages = await db.Pages.OrderBy(p => p.SortOrder).ToListAsync(ct);
+        return Ok(pages);
+    }
+
+    [Authorize(Policy = "EditPages")]
+    [HttpGet("admin/{id}")]
+    public async Task<IActionResult> GetByIdAdmin(Guid id, CancellationToken ct)
+    {
+        var page = await db.Pages.FindAsync([id], ct);
+        return page == null ? NotFound() : Ok(page);
+    }
+
+    [Authorize(Policy = "EditPages")]
+    [HttpPost]
+    public async Task<IActionResult> Create([FromBody] PageRequest request, CancellationToken ct)
+    {
+        if (await db.Pages.AnyAsync(p => p.Slug == request.Slug, ct))
+            return Conflict(new { error = "Slug bereits vergeben." });
+
+        var page = new Page
+        {
+            Id = Guid.NewGuid(),
+            Slug = request.Slug,
+            Title = request.Title,
+            TitleEn = request.TitleEn,
+            Layout = request.Layout,
+            PageClass = request.PageClass,
+            HeroImageUrl = request.HeroImageUrl,
+            HeroImageOffsetY = Math.Clamp(request.HeroImageOffsetY, -300, 300),
+            Content = ContentSanitizer.SanitizeBlocks(request.Content),
+            ContentEn = ContentSanitizer.SanitizeBlocks(request.ContentEn),
+            IsPublished = request.IsPublished,
+            ShowInNav = request.PageClass == PageClass.Main && request.ShowInNav,
+            ShowInFooter = request.PageClass != PageClass.Home && request.ShowInFooter,
+            NavUrl = request.PageClass == PageClass.Main ? request.NavUrl : null,
+            SortOrder = request.SortOrder,
+        };
+
+        db.Pages.Add(page);
+        await db.SaveChangesAsync(ct);
+        return CreatedAtAction(nameof(GetBySlug), new { slug = page.Slug }, new { page.Id, page.Slug });
+    }
+
+    [Authorize(Policy = "EditPages")]
+    [HttpPut("admin/reorder")]
+    public async Task<IActionResult> Reorder([FromBody] List<Guid> ids, CancellationToken ct)
+    {
+        var pages = await db.Pages.Where(p => ids.Contains(p.Id)).ToListAsync(ct);
+        for (var i = 0; i < ids.Count; i++)
+        {
+            var page = pages.FirstOrDefault(p => p.Id == ids[i]);
+            if (page != null) page.SortOrder = i;
+        }
+        await db.SaveChangesAsync(ct);
+        return NoContent();
+    }
+
+    [Authorize(Policy = "EditPages")]
+    [HttpPut("{id}")]
+    public async Task<IActionResult> Update(Guid id, [FromBody] PageRequest request, CancellationToken ct)
+    {
+        var page = await db.Pages.FindAsync([id], ct);
+        if (page == null) return NotFound();
+
+        if (await db.Pages.AnyAsync(p => p.Slug == request.Slug && p.Id != id, ct))
+            return Conflict(new { error = "Slug bereits vergeben." });
+
+        if (request.PageClass == PageClass.Home)
+        {
+            var previous = await db.Pages.FirstOrDefaultAsync(p => p.PageClass == PageClass.Home && p.Id != id, ct);
+            if (previous != null)
+                previous.PageClass = PageClass.Main;
+        }
+
+        page.Slug = request.Slug;
+        page.Title = request.Title;
+        page.TitleEn = request.TitleEn;
+        page.Layout = request.Layout;
+        page.PageClass = request.PageClass;
+        page.HeroImageUrl = request.HeroImageUrl;
+        page.HeroImageOffsetY = Math.Clamp(request.HeroImageOffsetY, -300, 300);
+        page.Content = ContentSanitizer.SanitizeBlocks(request.Content);
+        page.ContentEn = ContentSanitizer.SanitizeBlocks(request.ContentEn);
+        page.IsPublished = request.IsPublished;
+        page.ShowInNav = request.PageClass == PageClass.Main && request.ShowInNav;
+        page.ShowInFooter = request.PageClass != PageClass.Home && request.ShowInFooter;
+        page.NavUrl = request.PageClass == PageClass.Main ? request.NavUrl : null;
+        page.SortOrder = request.SortOrder;
+
+        await db.SaveChangesAsync(ct);
+        return NoContent();
+    }
+
+    [Authorize(Roles = "Admin")]
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> Delete(Guid id, CancellationToken ct)
+    {
+        var page = await db.Pages.FindAsync([id], ct);
+        if (page == null) return NotFound();
+        db.Pages.Remove(page);
+        await db.SaveChangesAsync(ct);
+        return NoContent();
+    }
+}
+
+public record PageRequest(
+    string Slug,
+    string Title,
+    PageLayout Layout,
+    PageClass PageClass,
+    string? HeroImageUrl,
+    string? Content,
+    bool IsPublished,
+    bool ShowInNav,
+    string? NavUrl,
+    int SortOrder,
+    int HeroImageOffsetY = 0,
+    bool ShowInFooter = false,
+    string? TitleEn = null,
+    string? ContentEn = null
+);
