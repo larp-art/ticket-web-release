@@ -1,0 +1,657 @@
+import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import RichTextEditor from './RichTextEditor'
+import MediaPickerModal from './MediaPickerModal'
+import { usePluginInstalled } from '../hooks/usePlugins'
+import { usePublishedEvents } from './EventsList'
+import { eventDate, eventEnded } from '../utils/eventDate'
+import { parseBlocks, withEventsList, imageAspectRatio, imagesOf, MAX_IMAGES_PER_BLOCK, resolveClickAction } from '../types/blocks'
+import type { Block, BlockType, BlockWidth, ImageAlign, ImageBlock, ImageClickAction, ImageFormat, ImageItem, ImageShadow, ImageSize, ImageTextPosition, PortraitBlock, PortraitImageFormat, SocialLink, SocialPlatform } from '../types/blocks'
+
+const BLOCK_TYPES: BlockType[] = ['richtext', 'image', 'centered-text', 'portrait', 'events-list', 'social-links', 'gallery', 'shop']
+const WIDTH_VALUES: BlockWidth[] = ['full', '1/2', '1/3', '1/4']
+
+interface Props {
+  value: string
+  onChange: (value: string) => void
+  /** Events-Seite: mindestens eine Veranstaltungsliste bleibt immer stehen */
+  eventsPage?: boolean
+}
+
+function uuid(): string {
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+    const r = Math.random() * 16 | 0
+    return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16)
+  })
+}
+
+function newBlock(type: BlockType): Block {
+  const base = { id: uuid(), width: 'full' as BlockWidth, border: false }
+  switch (type) {
+    case 'richtext': return { ...base, type: 'richtext', content: '' }
+    case 'image': return { ...base, type: 'image', url: '', alt: '', clickAction: 'static', link: '' }
+    case 'centered-text': return { ...base, type: 'centered-text', text: '' }
+    case 'portrait': return {
+      ...base, width: '1/4' as BlockWidth, type: 'portrait', imageUrl: '', title: '', text: '', titlePosition: 'below',
+      clickable: false, clickAction: 'static', link: '', imageFormat: 'rectangle', customRatio: '3/4', imageOffsetX: 0, imageOffsetY: 0, imageZoom: 1,
+    }
+    case 'events-list': return { ...base, type: 'events-list' }
+    case 'social-links': return { ...base, type: 'social-links', links: [] }
+    case 'gallery': return { ...base, type: 'gallery', slug: '' }
+    case 'shop': return { ...base, type: 'shop', text: '' }
+  }
+}
+
+export default function BlockEditor({ value, onChange, eventsPage = false }: Props) {
+  const { t } = useTranslation()
+  // Auf älteren Events-Seiten ist die Liste noch kein gespeicherter Block; sie wird es mit der ersten Änderung
+  const blocks = eventsPage ? withEventsList(parseBlocks(value)) : parseBlocks(value)
+  const isLastEventsList = (block: Block) => eventsPage && block.type === 'events-list'
+    && blocks.filter(b => b.type === 'events-list').length === 1
+  // "shop" nur anbieten, wenn das Shop-Addon auf dieser Instanz tatsächlich installiert ist —
+  // sonst würde ein Admin einen Block hinzufügen, der für Besucher:innen zu einer 404 führt.
+  const shopInstalled = usePluginInstalled('Shop')
+  const availableTypes = BLOCK_TYPES.filter(type => type !== 'shop' || shopInstalled)
+
+  function update(next: Block[]) {
+    onChange(JSON.stringify(next))
+  }
+
+  function addBlock(type: BlockType) {
+    update([...blocks, newBlock(type)])
+  }
+
+  function updateBlock(id: string, patch: Partial<Block>) {
+    update(blocks.map(b => b.id === id ? { ...b, ...patch } as Block : b))
+  }
+
+  function removeBlock(id: string) {
+    if (!confirm(t('admin.blockEditor.deleteBlockConfirm'))) return
+    update(blocks.filter(b => b.id !== id))
+  }
+
+  function moveBlock(id: string, dir: 'up' | 'down') {
+    const idx = blocks.findIndex(b => b.id === id)
+    const swap = dir === 'up' ? idx - 1 : idx + 1
+    if (swap < 0 || swap >= blocks.length) return
+    const nb = [...blocks]
+    ;[nb[idx], nb[swap]] = [nb[swap], nb[idx]]
+    update(nb)
+  }
+
+  return (
+    <div>
+      {blocks.length === 0 && (
+        <div className="p-8 text-center border border-dashed border-border rounded text-muted mb-4">
+          {t('admin.blockEditor.empty')}
+        </div>
+      )}
+
+      {blocks.map((block, idx) => (
+        <div key={block.id} className="border border-border rounded-lg mb-3 overflow-hidden bg-surface">
+          {/* Kopfzeile (Handy: Überschrift-Feld in eigener Zeile, größere Knöpfe) */}
+          <div className="flex items-center gap-[0.4rem] flex-wrap px-[0.6rem] py-[0.4rem] bg-[color:var(--ac-111111,#111111)] border-b border-border">
+            <span className="text-[0.75rem] font-bold text-muted mr-1">
+              {t(`admin.blockEditor.types.${block.type}`)}
+            </span>
+
+            {WIDTH_VALUES.map(w => (
+              <button key={w} onClick={() => updateBlock(block.id, { width: w })}
+                title={w}
+                className={`px-[0.45rem] py-[0.15rem] max-md:min-w-9 max-md:min-h-8 text-[0.75rem] rounded cursor-pointer border border-border ${
+                  block.width === w ? 'bg-red text-white' : 'bg-transparent text-muted'
+                }`}>
+                {t(`admin.blockEditor.widths.${w}`)}
+              </button>
+            ))}
+
+            <label className="flex items-center gap-[0.3rem] text-[0.75rem] text-muted cursor-pointer ml-1">
+              <input type="checkbox" checked={block.border}
+                onChange={e => updateBlock(block.id, { border: e.target.checked })} />
+              {t('admin.blockEditor.border')}
+            </label>
+
+            <input
+              placeholder={t('admin.blockEditor.headingPlaceholder')}
+              value={block.heading ?? ''}
+              onChange={e => updateBlock(block.id, { heading: e.target.value || undefined })}
+              className="ml-2 px-[0.5rem] py-[0.15rem] text-xs bg-bg border border-border rounded text-content w-[220px] max-md:ml-0 max-md:w-auto max-md:flex-1 max-md:min-w-[60%] max-md:py-[0.35rem]"
+            />
+
+            <div className="ml-auto flex gap-[0.25rem]">
+              <button onClick={() => moveBlock(block.id, 'up')} disabled={idx === 0}
+                className={`px-[0.4rem] py-[0.15rem] max-md:min-w-9 max-md:min-h-9 bg-transparent border border-border rounded text-[0.75rem] ${idx === 0 ? 'text-[color:var(--acf-333333,#333333)] cursor-default' : 'text-muted cursor-pointer'}`}>▲</button>
+              <button onClick={() => moveBlock(block.id, 'down')} disabled={idx === blocks.length - 1}
+                className={`px-[0.4rem] py-[0.15rem] max-md:min-w-9 max-md:min-h-9 bg-transparent border border-border rounded text-[0.75rem] ${idx === blocks.length - 1 ? 'text-[color:var(--acf-333333,#333333)] cursor-default' : 'text-muted cursor-pointer'}`}>▼</button>
+              <button onClick={() => removeBlock(block.id)} disabled={isLastEventsList(block)}
+                title={isLastEventsList(block) ? t('admin.blockEditor.eventsList.fixed') : undefined}
+                className={`px-[0.4rem] py-[0.15rem] max-md:min-w-9 max-md:min-h-9 bg-transparent border border-border rounded text-[0.75rem] ${
+                  isLastEventsList(block) ? 'text-[color:var(--acf-333333,#333333)] cursor-default' : 'cursor-pointer text-[color:var(--acf-ff6666,#ff6666)]'}`}>×</button>
+            </div>
+          </div>
+
+          {/* Inhalt */}
+          <div className="p-3">
+            <BlockFields block={block} onUpdate={patch => updateBlock(block.id, patch)} />
+          </div>
+        </div>
+      ))}
+
+      {/* Block hinzufügen */}
+      <div className="flex gap-2 flex-wrap items-center mt-[0.25rem]">
+        <span className="text-xs text-muted">{t('admin.blockEditor.addBlock')}</span>
+        {availableTypes.map(type => (
+          <button key={type} onClick={() => addBlock(type)}
+            className="px-[0.7rem] py-[0.3rem] max-md:min-h-9 bg-surface border border-border rounded text-content cursor-pointer text-xs">
+            {t(`admin.blockEditor.types.${type}`)}
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+const inputCls = "w-full px-[0.6rem] py-[0.4rem] bg-bg border border-border rounded text-content text-sm"
+
+function BlockFields({ block, onUpdate }: { block: Block; onUpdate: (p: Partial<Block>) => void }) {
+  const { t } = useTranslation()
+  switch (block.type) {
+    case 'richtext':
+      return <RichTextEditor value={block.content} onChange={content => onUpdate({ content } as any)} />
+
+    case 'image':
+      return <ImageBlockFields block={block} onUpdate={onUpdate} />
+
+    case 'centered-text':
+      return <RichTextEditor value={block.text} onChange={text => onUpdate({ text } as any)} />
+
+    case 'portrait':
+      return (
+        <div className="flex flex-col gap-2">
+          <ImageUrlField value={block.imageUrl} onChange={url => onUpdate({ imageUrl: url } as any)} placeholder={t('admin.blockEditor.imageUrlPlaceholder')} />
+          <PortraitCropFields block={block} onUpdate={onUpdate} />
+          <input placeholder={t('admin.blockEditor.namePlaceholder')} value={block.title}
+            onChange={e => onUpdate({ title: e.target.value } as any)} className={inputCls} />
+          <div className="flex items-center gap-2">
+            <span className="text-xs text-muted whitespace-nowrap">{t('admin.blockEditor.titlePositionLabel')}</span>
+            <select value={block.titlePosition}
+              onChange={e => onUpdate({ titlePosition: e.target.value as 'above' | 'below' } as any)}
+              className={`${inputCls} w-auto`}>
+              <option value="above">{t('admin.blockEditor.titleAbove')}</option>
+              <option value="below">{t('admin.blockEditor.titleBelow')}</option>
+            </select>
+          </div>
+          <RichTextEditor value={block.text} onChange={text => onUpdate({ text } as any)} minHeight={120} />
+          <ClickActionField action={resolveClickAction(block)} link={block.link}
+            onChange={p => onUpdate({ ...p, ...(p.clickAction ? { clickable: p.clickAction === 'link' } : {}) } as any)} />
+        </div>
+      )
+
+    case 'events-list':
+      return <EventsListFields blockId={block.id} eventIds={block.eventIds} onChange={eventIds => onUpdate({ eventIds } as any)} />
+
+    case 'social-links':
+      return <SocialLinksEditor links={block.links} onChange={links => onUpdate({ links } as any)} />
+
+    case 'gallery':
+      return (
+        <div className="flex flex-col gap-2">
+          <p className="text-[0.85rem] text-muted" dangerouslySetInnerHTML={{ __html: t('admin.blockEditor.galleryHint') }} />
+          <input placeholder={t('admin.blockEditor.gallerySlugPlaceholder')} value={block.slug}
+            onChange={e => onUpdate({ slug: e.target.value } as any)} className={inputCls} />
+        </div>
+      )
+
+    case 'shop':
+      return (
+        <div className="flex flex-col gap-2">
+          <p className="text-[0.85rem] text-muted">{t('admin.blockEditor.shopHint')}</p>
+          <input placeholder={t('admin.blockEditor.shopTextPlaceholder')} value={block.text ?? ''}
+            onChange={e => onUpdate({ text: e.target.value } as any)} className={inputCls} />
+        </div>
+      )
+  }
+}
+
+// Veranstaltungsliste: alle automatisch oder eine Auswahl aus den veröffentlichten Veranstaltungen. Ausgewählte, die gerade nicht
+// veröffentlicht sind, bleiben gemerkt und erscheinen wieder, sobald sie es sind.
+function EventsListFields({ blockId, eventIds, onChange }: {
+  blockId: string
+  eventIds: string[] | undefined
+  onChange: (eventIds: string[] | undefined) => void
+}) {
+  const { t, i18n } = useTranslation()
+  const { data: events, isLoading, isError } = usePublishedEvents()
+  const hidden = events ? (eventIds ?? []).filter(id => !events.some(e => e.id === id)) : []
+
+  const toggle = (id: string, checked: boolean) =>
+    onChange(checked ? [...(eventIds ?? []), id] : (eventIds ?? []).filter(x => x !== id))
+
+  return (
+    <div className="flex flex-col gap-2 text-sm" data-testid="events-list-fields">
+      {[false, true].map(selection => (
+        <label key={String(selection)} className="flex items-start gap-2 cursor-pointer max-md:min-h-9">
+          <input type="radio" name={`events-${blockId}`} className="mt-1" checked={(eventIds !== undefined) === selection}
+            onChange={() => onChange(selection ? [] : undefined)} />
+          <span>
+            {t(`admin.blockEditor.eventsList.${selection ? 'selected' : 'all'}`)}
+            <span className="block text-xs text-muted">{t(`admin.blockEditor.eventsList.${selection ? 'selectedHint' : 'allHint'}`)}</span>
+          </span>
+        </label>
+      ))}
+
+      {eventIds && (
+        <div className="flex flex-col gap-1 p-3 bg-bg border border-border rounded">
+          {isLoading && <p className="text-muted">{t('public.loading')}</p>}
+          {isError && <p className="text-muted">{t('admin.blockEditor.eventsList.loadFailed')}</p>}
+          {events?.length === 0 && <p className="text-muted">{t('admin.blockEditor.eventsList.none')}</p>}
+          <div className="flex flex-col gap-1 max-h-[280px] overflow-y-auto">
+            {events?.map(event => (
+              <label key={event.id} className="flex items-start gap-2 cursor-pointer max-md:min-h-9">
+                <input type="checkbox" className="mt-1" checked={eventIds.includes(event.id)} onChange={e => toggle(event.id, e.target.checked)} />
+                <span className="min-w-0 break-words">
+                  {event.title}
+                  <span className="text-xs text-muted"> · {eventDate(event.startDate).toLocaleDateString(i18n.language)}
+                    {eventEnded(event) && ` · ${t('admin.blockEditor.eventsList.past')}`}</span>
+                </span>
+              </label>
+            ))}
+          </div>
+          {events && events.length > 0 && eventIds.length === 0 && (
+            <p className="text-xs text-muted">{t('admin.blockEditor.eventsList.nothingSelected')}</p>
+          )}
+          {hidden.length > 0 && (
+            <p className="text-xs text-muted">
+              {t('admin.blockEditor.eventsList.hidden', { count: hidden.length })}{' '}
+              <button type="button" onClick={() => onChange(eventIds.filter(id => !hidden.includes(id)))}
+                className="p-0 bg-transparent border-0 underline text-muted text-xs cursor-pointer">
+                {t('admin.blockEditor.eventsList.removeHidden')}
+              </button>
+            </p>
+          )}
+        </div>
+      )}
+    </div>
+  )
+}
+
+const CLICK_ACTIONS: { value: ImageClickAction; icon: string }[] = [
+  { value: 'static', icon: '🖼️' },
+  { value: 'lightbox', icon: '🔍' },
+  { value: 'link', icon: '🔗' },
+]
+
+// Auswahl "Was passiert beim Klick aufs Bild?" für Bild- und Portrait-Blöcke: drei Karten
+// (Icon, Titel, eine Zeile Erklärung) statt Checkbox/Dropdown — alle Möglichkeiten sind ohne
+// Aufklappen sichtbar, das Linkfeld erscheint nur bei "Link".
+// Portrait hält dabei das alte Feld "clickable" synchron (siehe Kommentar in types/blocks.ts, Aufrufer).
+// compact: schmale Spalte (mehrere Bilder nebeneinander) — nur Symbol und Titel, die Erklärung steht im Tooltip.
+function ClickActionField({ action, link, onChange, compact }: {
+  action: ImageClickAction
+  link: string | undefined
+  onChange: (p: { clickAction?: ImageClickAction; link?: string }) => void
+  compact?: boolean
+}) {
+  const { t } = useTranslation()
+
+  function select(next: ImageClickAction) {
+    onChange({ clickAction: next })
+  }
+
+  return (
+    <div className="flex flex-col gap-2">
+      <span className="text-xs text-muted">{t('admin.blockEditor.clickAction.label')}</span>
+      <div role="radiogroup" aria-label={t('admin.blockEditor.clickAction.label')}
+        className={`grid gap-2 ${compact ? 'grid-cols-3' : 'grid-cols-1 sm:grid-cols-3'}`}>
+        {CLICK_ACTIONS.map(({ value, icon }) => {
+          const selected = action === value
+          return (
+            <button key={value} type="button" role="radio" aria-checked={selected}
+              onClick={() => select(value)}
+              title={compact ? t(`admin.blockEditor.clickAction.${value}Desc`) : undefined}
+              className={`flex items-start gap-2 text-left px-3 py-2 rounded cursor-pointer border ${
+                selected ? 'border-red bg-surface' : 'border-border bg-bg'
+              }`}>
+              <span className="text-[1.1rem] leading-none mt-[2px]" aria-hidden="true">{icon}</span>
+              <span className="flex flex-col gap-[2px]">
+                <span className={`text-sm font-semibold ${selected ? 'text-red' : 'text-content'}`}>
+                  {t(`admin.blockEditor.clickAction.${value}`)}
+                </span>
+                {!compact && (
+                  <span className="text-xs text-muted leading-snug">
+                    {t(`admin.blockEditor.clickAction.${value}Desc`)}
+                  </span>
+                )}
+              </span>
+            </button>
+          )
+        })}
+      </div>
+      {action === 'link' && (
+        <div>
+          <input placeholder={t('admin.blockEditor.linkPlaceholder')} value={link ?? ''}
+            onChange={e => onChange({ link: e.target.value })} className={inputCls} />
+          <p className="text-xs text-muted mt-1">
+            {t('admin.blockEditor.linkHint')}
+          </p>
+        </div>
+      )}
+    </div>
+  )
+}
+
+const PLATFORM_KEYS = ['facebook', 'instagram', 'threads', 'discord', 'email', 'custom'] as const
+
+function SocialLinksEditor({ links, onChange }: {
+  links: SocialLink[]
+  onChange: (links: SocialLink[]) => void
+}) {
+  const { t } = useTranslation()
+  function addLink() {
+    onChange([...links, { id: uuid(), platform: 'facebook' as SocialPlatform, url: '', label: '' }])
+  }
+  function updateLink(id: string, patch: Partial<SocialLink>) {
+    onChange(links.map(l => l.id === id ? { ...l, ...patch } : l))
+  }
+  function removeLink(id: string) {
+    onChange(links.filter(l => l.id !== id))
+  }
+
+  return (
+    <div className="flex flex-col gap-2">
+      {links.map(link => (
+        <div key={link.id} className="grid gap-[0.4rem] p-[0.6rem] bg-bg rounded border border-border">
+          <div className="grid items-center gap-[0.4rem]" style={{ gridTemplateColumns: '130px 1fr auto' }}>
+            <select value={link.platform} className={inputCls}
+              onChange={e => updateLink(link.id, { platform: e.target.value as SocialPlatform })}>
+              {PLATFORM_KEYS.map(v => <option key={v} value={v}>{t(`admin.blockEditor.platforms.${v}`)}</option>)}
+            </select>
+            <input placeholder={t('admin.blockEditor.labelPlaceholder')} value={link.label ?? ''} className={inputCls}
+              onChange={e => updateLink(link.id, { label: e.target.value })} />
+            <button onClick={() => removeLink(link.id)}
+              className="px-[0.6rem] py-[0.3rem] bg-transparent border border-[color:var(--ac-5a1010,#5a1010)] rounded text-[color:var(--acf-ff6666,#ff6666)] cursor-pointer text-[0.85rem]">
+              ×
+            </button>
+          </div>
+          <input placeholder={t(link.platform === 'email' ? 'admin.blockEditor.emailPlaceholder' : 'admin.blockEditor.urlPlaceholder')} value={link.url} className={inputCls}
+            onChange={e => updateLink(link.id, { url: e.target.value })} />
+          {link.platform === 'custom' && (
+            <input placeholder={t('admin.blockEditor.logoUrlPlaceholder')} value={link.logoUrl ?? ''} className={inputCls}
+              onChange={e => updateLink(link.id, { logoUrl: e.target.value })} />
+          )}
+        </div>
+      ))}
+      <button onClick={addLink}
+        className="px-[0.8rem] py-[0.35rem] bg-surface border border-border rounded text-content cursor-pointer text-[0.85rem] self-start">
+        {t('admin.blockEditor.addLink')}
+      </button>
+    </div>
+  )
+}
+
+const FORMAT_VALUES: PortraitImageFormat[] = ['square', 'rectangle', 'custom']
+
+function PortraitCropFields({ block, onUpdate }: {
+  block: PortraitBlock
+  onUpdate: (p: Partial<Block>) => void
+}) {
+  const { t } = useTranslation()
+  if (!block.imageUrl) return null
+
+  // Fallbacks für Blöcke, die vor Einführung dieser Felder angelegt wurden.
+  const format = block.imageFormat ?? 'rectangle'
+  const offsetX = block.imageOffsetX ?? 0
+  const offsetY = block.imageOffsetY ?? 0
+  const zoom = block.imageZoom ?? 1
+
+  const aspectRatio =
+    format === 'square' ? '1/1' :
+    format === 'custom' ? (block.customRatio || '3/4') :
+    '3/4'
+
+  return (
+    <div className="p-3 bg-bg border border-border rounded flex flex-col gap-2">
+      <div className="flex items-center gap-2">
+        <span className="text-xs text-muted whitespace-nowrap">{t('admin.blockEditor.formatLabel')}</span>
+        <select value={format} className={`${inputCls} w-auto`}
+          onChange={e => onUpdate({ imageFormat: e.target.value as PortraitImageFormat } as any)}>
+          {FORMAT_VALUES.map(v => <option key={v} value={v}>{t(`admin.blockEditor.formats.${v}`)}</option>)}
+        </select>
+        {format === 'custom' && (
+          <input placeholder={t('admin.blockEditor.customRatioPlaceholder')} value={block.customRatio ?? ''}
+            onChange={e => onUpdate({ customRatio: e.target.value } as any)}
+            className={`${inputCls} w-[100px]`} />
+        )}
+      </div>
+
+      <CropControls url={block.imageUrl} aspectRatio={aspectRatio} offsetX={offsetX} offsetY={offsetY} zoom={zoom}
+        onChange={p => onUpdate({
+          ...(p.offsetX !== undefined ? { imageOffsetX: p.offsetX } : {}),
+          ...(p.offsetY !== undefined ? { imageOffsetY: p.offsetY } : {}),
+          ...(p.zoom !== undefined ? { imageZoom: p.zoom } : {}),
+        } as any)} />
+    </div>
+  )
+}
+
+// Vorschau des Ausschnitts plus Regler für Verschiebung und Zoom (Portrait und Bild-Block).
+function CropControls({ url, aspectRatio, offsetX, offsetY, zoom, onChange }: {
+  url: string
+  aspectRatio: string
+  offsetX: number
+  offsetY: number
+  zoom: number
+  onChange: (p: { offsetX?: number; offsetY?: number; zoom?: number }) => void
+}) {
+  const { t } = useTranslation()
+  return (
+    <>
+      <div className="overflow-hidden rounded border border-border" style={{ aspectRatio, maxWidth: 200 }}>
+        <img src={url} alt="" className="w-full h-full object-cover block"
+          style={{
+            objectPosition: `calc(50% + ${offsetX}px) calc(50% + ${offsetY}px)`,
+            transform: `scale(${zoom})`,
+          }} />
+      </div>
+
+      <OffsetSlider label={t('admin.blockEditor.xOffset')} value={offsetX} onChange={v => onChange({ offsetX: v })} />
+      <OffsetSlider label={t('admin.blockEditor.yOffset')} value={offsetY} onChange={v => onChange({ offsetY: v })} />
+
+      <div className="flex items-center gap-2">
+        <span className="text-xs text-muted whitespace-nowrap w-[70px]">{t('admin.blockEditor.zoom')}</span>
+        <input type="range" min={1} max={3} step={0.1} value={zoom}
+          onChange={e => onChange({ zoom: +e.target.value })} className="flex-1" />
+        <span className="text-xs text-muted w-[45px] text-right">{Math.round(zoom * 100)}%</span>
+      </div>
+    </>
+  )
+}
+
+const IMAGE_SIZES: ImageSize[] = ['full', 'large', 'medium', 'small']
+const IMAGE_ALIGNS: ImageAlign[] = ['left', 'center', 'right']
+const IMAGE_FORMATS: ImageFormat[] = ['original', 'square', 'portrait', 'landscape', 'wide', 'custom']
+const IMAGE_SHADOWS: ImageShadow[] = ['none', 'soft', 'strong']
+const TEXT_POSITIONS: ImageTextPosition[] = ['none', 'right', 'left']
+
+function ChoiceButtons<T extends string>({ values, value, label, onChange, disabled }: {
+  values: T[]
+  value: T
+  label: (v: T) => string
+  onChange: (v: T) => void
+  disabled?: boolean
+}) {
+  return (
+    <div className="flex flex-wrap gap-1">
+      {values.map(v => (
+        <button key={v} type="button" disabled={disabled} aria-pressed={value === v} onClick={() => onChange(v)}
+          className={`px-[0.55rem] py-[0.2rem] text-xs rounded border border-border ${
+            disabled ? 'opacity-40 cursor-default' : 'cursor-pointer'} ${
+            value === v ? 'bg-red text-white' : 'bg-transparent text-muted'}`}>
+          {label(v)}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+// Bild-Block: 1–4 Bilder nebeneinander (je Bild Quelle, Texte, Ausschnitt, Klickverhalten), dazu Darstellung und Text
+// daneben. Die Einzelfelder url/alt/caption/clickAction/link werden mit dem ersten Bild synchron gehalten (ältere Stände).
+function ImageBlockFields({ block, onUpdate }: {
+  block: ImageBlock
+  onUpdate: (p: Partial<Block>) => void
+}) {
+  const { t } = useTranslation()
+  const items = imagesOf(block)
+  const ratio = imageAspectRatio(block.imageFormat, block.customRatio)
+  const format = block.imageFormat ?? 'original'
+  const textPosition = block.textPosition ?? 'none'
+
+  function setItems(next: ImageItem[]) {
+    const first = next[0]
+    onUpdate({
+      images: next,
+      url: first?.url ?? '', alt: first?.alt ?? '', caption: first?.caption,
+      clickAction: first?.clickAction ?? 'static', link: first?.link ?? '',
+    } as any)
+  }
+  const updateItem = (id: string, patch: Partial<ImageItem>) => setItems(items.map(i => i.id === id ? { ...i, ...patch } : i))
+  const moveItem = (idx: number, dir: -1 | 1) => {
+    const next = [...items]
+    ;[next[idx], next[idx + dir]] = [next[idx + dir], next[idx]]
+    setItems(next)
+  }
+  const sectionCls = 'p-3 bg-bg border border-border rounded flex flex-col gap-2'
+  const labelCls = 'text-xs text-muted whitespace-nowrap w-[90px]'
+
+  return (
+    <div className="flex flex-col gap-3">
+      <div className={`grid gap-3 ${items.length > 1 ? 'md:grid-cols-2' : ''}`}>
+        {items.map((item, idx) => (
+          <div key={item.id} data-image-item={idx} className={sectionCls}>
+            {items.length > 1 && (
+              <div className="flex items-center gap-1">
+                <span className="text-xs font-semibold text-muted mr-auto">{t('admin.blockEditor.imageN', { n: idx + 1 })}</span>
+                <button type="button" onClick={() => moveItem(idx, -1)} disabled={idx === 0}
+                  title={t('admin.blockEditor.moveImageLeft')}
+                  className={`px-[0.4rem] py-[0.1rem] bg-transparent border border-border rounded text-[0.75rem] ${idx === 0 ? 'text-[color:var(--acf-333333,#333333)] cursor-default' : 'text-muted cursor-pointer'}`}>◀</button>
+                <button type="button" onClick={() => moveItem(idx, 1)} disabled={idx === items.length - 1}
+                  title={t('admin.blockEditor.moveImageRight')}
+                  className={`px-[0.4rem] py-[0.1rem] bg-transparent border border-border rounded text-[0.75rem] ${idx === items.length - 1 ? 'text-[color:var(--acf-333333,#333333)] cursor-default' : 'text-muted cursor-pointer'}`}>▶</button>
+                <button type="button" onClick={() => setItems(items.filter(i => i.id !== item.id))}
+                  title={t('admin.blockEditor.removeImage')} aria-label={t('admin.blockEditor.removeImage')}
+                  className="px-[0.4rem] py-[0.1rem] bg-transparent border border-border rounded text-[0.75rem] cursor-pointer text-[color:var(--acf-ff6666,#ff6666)]">×</button>
+              </div>
+            )}
+            <ImageUrlField value={item.url} onChange={url => updateItem(item.id, { url })} placeholder={t('admin.blockEditor.imageUrlPlaceholder')} />
+            <input placeholder={t('admin.blockEditor.altTextPlaceholder')} value={item.alt}
+              onChange={e => updateItem(item.id, { alt: e.target.value })} className={inputCls} />
+            <input placeholder={t('admin.blockEditor.captionPlaceholder')} value={item.caption ?? ''}
+              onChange={e => updateItem(item.id, { caption: e.target.value })} className={inputCls} />
+            {ratio && item.url && (
+              <CropControls url={item.url} aspectRatio={ratio} offsetX={item.offsetX ?? 0} offsetY={item.offsetY ?? 0} zoom={item.zoom ?? 1}
+                onChange={p => updateItem(item.id, p)} />
+            )}
+            <ClickActionField action={item.clickAction ?? 'static'} link={item.link} onChange={p => updateItem(item.id, p)}
+              compact={items.length > 1} />
+          </div>
+        ))}
+      </div>
+      {items.length < MAX_IMAGES_PER_BLOCK && (
+        <button type="button"
+          onClick={() => setItems([...items, { id: uuid(), url: '', alt: '', clickAction: items[items.length - 1]?.clickAction ?? 'static', link: '' }])}
+          className="px-[0.8rem] py-[0.35rem] bg-surface border border-border rounded text-content cursor-pointer text-[0.85rem] self-start">
+          {t('admin.blockEditor.addImage')}
+        </button>
+      )}
+
+      <div className={sectionCls}>
+        <span className="text-xs font-semibold text-muted">{t('admin.blockEditor.appearance')}</span>
+        <div className="flex items-center gap-2 flex-wrap">
+          <span className={labelCls}>{t('admin.blockEditor.sizeLabel')}</span>
+          <ChoiceButtons values={IMAGE_SIZES} value={block.size ?? 'full'} label={v => t(`admin.blockEditor.sizes.${v}`)}
+            onChange={size => onUpdate({ size } as any)} />
+        </div>
+        <div className="flex items-center gap-2 flex-wrap">
+          <span className={labelCls}>{t('admin.blockEditor.alignLabel')}</span>
+          <ChoiceButtons values={IMAGE_ALIGNS} value={block.align ?? 'center'} label={v => t(`admin.blockEditor.aligns.${v}`)}
+            onChange={align => onUpdate({ align } as any)} disabled={textPosition !== 'none'} />
+          {textPosition !== 'none' && <span className="text-xs text-muted">{t('admin.blockEditor.alignWithTextHint')}</span>}
+        </div>
+        <div className="flex items-center gap-2 flex-wrap">
+          <span className={labelCls}>{t('admin.blockEditor.formatLabel')}</span>
+          <select value={format} className={inputCls.replace('w-full', 'w-auto')}
+            onChange={e => onUpdate({ imageFormat: e.target.value as ImageFormat } as any)}>
+            {IMAGE_FORMATS.map(v => <option key={v} value={v}>{t(`admin.blockEditor.imageFormats.${v}`)}</option>)}
+          </select>
+          {format === 'custom' && (
+            <input placeholder={t('admin.blockEditor.customRatioPlaceholder')} value={block.customRatio ?? ''}
+              onChange={e => onUpdate({ customRatio: e.target.value } as any)} className={`${inputCls} w-[100px]`} />
+          )}
+        </div>
+        <div className="flex items-center gap-2 flex-wrap">
+          <span className={labelCls}>{t('admin.blockEditor.shadowLabel')}</span>
+          <ChoiceButtons values={IMAGE_SHADOWS} value={block.shadow ?? 'none'} label={v => t(`admin.blockEditor.shadows.${v}`)}
+            onChange={shadow => onUpdate({ shadow } as any)} />
+          <label className="flex items-center gap-[0.3rem] text-xs text-muted cursor-pointer ml-2">
+            <input type="checkbox" checked={!!block.frame} onChange={e => onUpdate({ frame: e.target.checked } as any)} />
+            {t('admin.blockEditor.imageFrame')}
+          </label>
+        </div>
+      </div>
+
+      <div className={sectionCls}>
+        <div className="flex items-center gap-2 flex-wrap">
+          <span className="text-xs font-semibold text-muted mr-2">{t('admin.blockEditor.textPositionLabel')}</span>
+          <ChoiceButtons values={TEXT_POSITIONS} value={textPosition} label={v => t(`admin.blockEditor.textPositions.${v}`)}
+            onChange={pos => onUpdate({ textPosition: pos } as any)} />
+        </div>
+        {textPosition !== 'none' && (
+          <>
+            <RichTextEditor value={block.text ?? ''} onChange={text => onUpdate({ text } as any)} minHeight={120} />
+            <p className="text-xs text-muted">{t('admin.blockEditor.textBesideHint')}</p>
+          </>
+        )}
+      </div>
+    </div>
+  )
+}
+
+function OffsetSlider({ label, value, onChange }: { label: string; value: number; onChange: (v: number) => void }) {
+  return (
+    <div className="flex items-center gap-2">
+      <span className="text-xs text-muted whitespace-nowrap w-[70px]">{label}</span>
+      <input type="range" min={-300} max={300} step={5} value={value}
+        onChange={e => onChange(+e.target.value)} className="flex-1" />
+      <input type="number" min={-300} max={300} step={5} value={value}
+        onChange={e => onChange(+e.target.value)}
+        className="w-[60px] px-1 py-[2px] bg-bg border border-border rounded text-content text-xs" />
+    </div>
+  )
+}
+
+function ImageUrlField({ value, onChange, placeholder }: {
+  value: string
+  onChange: (url: string) => void
+  placeholder: string
+}) {
+  const { t } = useTranslation()
+  const [open, setOpen] = useState(false)
+  return (
+    <>
+      <div className="flex gap-[0.4rem] items-center">
+        <input placeholder={placeholder} value={value}
+          onChange={e => onChange(e.target.value)} className={`${inputCls} flex-1`} />
+        <button onClick={() => setOpen(true)}
+          className="px-[0.7rem] py-[0.4rem] bg-[color:var(--ac-1a1a1a,#1a1a1a)] border border-border rounded text-muted cursor-pointer text-xs whitespace-nowrap">
+          📂 {t('admin.blockEditor.mediaLibrary')}
+        </button>
+      </div>
+      {value && (
+        <img src={value} alt="" className="rounded object-contain mt-[2px]" style={{ maxHeight: 100, maxWidth: 200 }} />
+      )}
+      {open && (
+        <MediaPickerModal onSelect={url => { onChange(url); setOpen(false) }} onClose={() => setOpen(false)} />
+      )}
+    </>
+  )
+}

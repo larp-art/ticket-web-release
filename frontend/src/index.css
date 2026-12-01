@@ -1,0 +1,229 @@
+@import "tailwindcss";
+
+@theme {
+  /* Öffentliche Seiten — hell */
+  --color-bg:       #f5f0eb;
+  --color-surface:  #ffffff;
+  --color-surface2: #ede8e0;
+  --color-border:   #ddd5c8;
+  --color-content:  #1c1814;
+  /* Default folgt --color-content, damit Überschriften weiterhin automatisch zur Fließtext-
+     farbe passen, solange im Design-Modul keine eigene Überschriftfarbe gesetzt wurde. */
+  --color-heading:  var(--color-content);
+  /* War #8a8070 — Kontrast gegen --color-surface (#fff) lag bei ~3.8:1, unter dem WCAG-AA-
+     Minimum von 4.5:1 für normal große Schrift. Dieser Ton hält dieselbe Farbfamilie, liegt
+     aber bei ~5.6:1 und bleibt trotzdem klar heller/"gedämpfter" als --color-content. */
+  --color-muted:    #6b6152;
+
+  /* Navigation & Footer — immer dunkel */
+  --color-nav-bg:     #0d0d0d;
+  --color-nav-text:   #e8e4dc;
+  --color-nav-border: #2a2a2a;
+  /* Hervorgehobene Nav-Links (z.B. "Dashboard" für eingeloggte Admins) — war zuvor als
+     text-[#88aaff] hart codiert und dadurch über das Design-Modul nicht änderbar. */
+  --color-nav-accent: #88aaff;
+
+  /* Admin — dunkel */
+  --color-admin-bg:      #0e0e0e;
+  --color-admin-surface: #1a1a1a;
+  --color-admin-border:  #2e2e2e;
+  --color-admin-text:    #e8e4dc;
+  --color-admin-muted:   #888880;
+
+  /* Akzente */
+  --color-red:  #c8282d;
+  --color-gold: #b8780a;
+
+  /* Typografie */
+  --font-heading: 'Cinzel', Georgia, serif;
+  --font-body:    'Inter', system-ui, sans-serif;
+
+  /* Radius */
+  --radius: 6px;
+}
+
+/* Überschriftgrößen fürs Design-Modul (Settings -> Design) — absichtlich außerhalb von
+   @theme: Tailwind v4 würde --text-* sonst als eigene font-size-Utility-Klasse (text-h1-size
+   usw.) interpretieren, was wir hier nicht wollen, nur die reinen CSS-Variablen. Werden von
+   DesignSettingsProvider.tsx per document.documentElement.style.setProperty() überschrieben,
+   wenn im Admin ein eigener Wert gesetzt wurde. */
+:root {
+  --heading-h1-size: 2.2rem;
+  --heading-h2-size: 1.7rem;
+  --heading-h3-size: 1.3rem;
+  --heading-h4-size: 1.1rem;
+}
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-bg);
+    color: var(--color-content);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  button { cursor: pointer; font-family: inherit; }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--color-heading);
+  }
+
+  h1 { font-size: var(--heading-h1-size); }
+  h2 { font-size: var(--heading-h2-size); }
+  h3 { font-size: var(--heading-h3-size); }
+  h4 { font-size: var(--heading-h4-size); }
+
+  /* Überschriften im Admin-Bereich folgen NICHT der öffentlichen Design-Modul-Farbe
+     (--color-heading), sondern dem jeweils aktiven Admin-Theme: das "light"-Theme hat einen
+     hellen Hintergrund mit dunklem Text, dark/moderate/gold/rust einen dunklen Hintergrund mit
+     hellem Text. --at-text passt sich pro Theme schon korrekt an (siehe [data-admin-theme]
+     unten) — ohne diese Regel würden h1-h4 im Admin die feste, für helle Kacheln gedachte
+     --color-heading-Farbe erben und auf dunklen Admin-Themes unlesbar werden. Muss hier in
+     @layer base stehen (nicht als unlayered CSS weiter unten im File): unlayered CSS schlägt
+     in der Cascade-Layers-Spec jede @layer-Regel unabhängig von Spezifität — außerhalb von
+     @layer würde diese Regel auch explizite Tailwind-Utility-Klassen wie text-muted/
+     text-content auf Admin-Überschriften überstimmen, statt nur als Fallback für Überschriften
+     ganz ohne eigene Farbklasse zu dienen. */
+  .admin-layout h1, .admin-layout h2, .admin-layout h3, .admin-layout h4 {
+    color: var(--at-text);
+  }
+}
+
+/* Scrollbalken im jeweiligen Farbschema: Griff in der gedämpften Schriftfarbe, Spur durchsichtig (zeigt den Grund). Die Farbe
+   vererbt sich an alle scrollbaren Bereiche. Im Admin sitzt data-admin-theme auf <html>, .admin-layout und, für Dialoge
+   in Portalen, auf <body>. Inhalte in iframes (Addons, Vorschauen) haben ihre eigenen Scrollbalken. */
+html { scrollbar-color: var(--color-muted) transparent; }
+[data-admin-theme] { scrollbar-color: var(--ac-888888,#888888) transparent; }
+
+/* Plan-Editor: „Gespeichert“ nach jedem Speichern eine Sekunde grün, dann zurück zur grauen Schrift (Farbe des Elements) */
+@keyframes plan-saved { 0%, 50% { color: var(--acf-6abb6a,#6abb6a); } }
+.plan-saved { animation: plan-saved 2s ease-out; }
+
+/* Admin-Layout */
+.admin-layout {
+  background-color: var(--at-bg);
+  color: var(--at-text);
+  min-height: 100vh;
+}
+
+/* Handy (unter 768 px): Überschriften kleiner und umbrechbar, Aktionsleisten umbrechen statt seitlich hinauszulaufen.
+   Seiten mit eigener Handy-Ansicht schalten über Tailwind-Breakpoints (md:) um, siehe docs/mobile-admin.md. */
+@media (max-width: 767px) {
+  .admin-layout h1 { font-size: 1.6rem; line-height: 1.2; overflow-wrap: anywhere; }
+  .admin-layout h2 { overflow-wrap: anywhere; }
+  .admin-layout table { max-width: 100%; }
+  .admin-layout input, .admin-layout select, .admin-layout textarea { max-width: 100%; font-size: max(16px, 1em); }
+}
+
+/* Admin-Theme-Variablen — Standard: dark */
+.admin-layout {
+  --at-bg:      #0e0e0e;
+  --at-surface: #1a1a1a;
+  --at-surface2: #111111;
+  --at-border:  #2e2e2e;
+  --at-text:    #e8e4dc;
+  --at-muted:   #888880;
+  --at-accent:  #4466ff;
+  --at-nav-bg:  #0a0a0a;
+  --at-input-bg: #111111;
+  --at-input-border: #333333;
+}
+
+/* Website-Farben (bg-surface, text-muted, border-border …) folgen im Admin dem gewählten Admin-Theme statt dem Design der
+   öffentlichen Seite — sonst stünden helle Website-Karten und -Texte mitten in dunklen Admin-Themes. Primär-/Sekundärfarbe
+   (bg-red, Knöpfe) und die Navigationsfarben bleiben die der Website. Vorschauen der Website im Admin laufen in iframes. */
+.admin-layout {
+  --color-bg: var(--at-bg);
+  --color-surface: var(--at-surface);
+  --color-surface2: var(--at-surface2);
+  --color-border: var(--at-border);
+  --color-content: var(--at-text);
+  --color-heading: var(--at-text);
+  --color-muted: var(--at-muted);
+}
+
+/* Die Farbschemata selbst stehen in src/admin-themes.json; scripts/admin-colors.mjs erzeugt daraus src/admin-colors.css. */
+
+/* Strukturelle Admin-Elemente per Theme überschreiben */
+.admin-layout .admin-nav { background: var(--at-nav-bg) !important; }
+
+/* Inputs im Admin per Theme */
+.admin-layout input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+.admin-layout select,
+.admin-layout textarea {
+  background-color: var(--at-input-bg);
+  border-color: var(--at-input-border);
+  color: var(--at-text);
+}
+
+/* Karten/Oberflächen im Admin */
+.admin-layout .admin-card {
+  background: var(--at-surface);
+  border-color: var(--at-border);
+}
+
+/* Viele sekundäre Buttons (graue/dunkle Hintergrundfarben) wirkten kaum von einem
+   disabled-Button zu unterscheiden. Ein deutlicher Hover-/Fokus-Zustand macht sofort
+   sichtbar, welche Buttons aktiv/klickbar sind, ohne jede einzelne Button-Farbe im
+   Admin-Bereich anfassen zu müssen. */
+.admin-layout button:not(:disabled) {
+  cursor: pointer;
+  transition: filter 0.12s ease;
+}
+.admin-layout button:not(:disabled):hover,
+.admin-layout button:not(:disabled):focus-visible {
+  filter: brightness(1.3);
+}
+
+/* TipTap Editor */
+.tiptap {
+  min-height: 160px;
+  padding: 0.75rem;
+  outline: none;
+  line-height: 1.6;
+}
+.tiptap p { margin-bottom: 0.75rem; }
+.tiptap h2 { font-size: 1.2rem; font-weight: 600; margin-bottom: 0.5rem; }
+.tiptap h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.4rem; }
+.tiptap ul, .tiptap ol { padding-left: 1.5rem; margin-bottom: 0.5rem; }
+
+/* Page content (rendered HTML from TipTap) */
+.page-content { color: inherit; }
+.page-content h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+  margin: 2.5rem 0 0.75rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--color-border);
+}
+.page-content h3 {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  margin: 1.5rem 0 0.5rem;
+  color: var(--color-gold);
+}
+.page-content p { margin-bottom: 1rem; line-height: 1.8; }
+.page-content ul, .page-content ol { padding-left: 1.5rem; margin-bottom: 1rem; }
+.page-content li { margin-bottom: 0.4rem; }
+/* Logo in der Titelleiste (Navbar.tsx). Ohne Einstellung wie bisher höchstens 36 px hoch; mit Einstellung
+   (Design → Titelleiste) genau so hoch, die Leiste wächst mit. Auf dem Handy höchstens 56 px. */
+.navbar-logo { display: block; max-height: 36px; max-width: 180px; object-fit: contain; }
+.navbar-logo[data-sized] { max-height: none; height: var(--navbar-logo-height); width: auto; max-width: min(calc(var(--navbar-logo-height) * 6), 70vw); }
+@media (max-width: 767px) { .navbar-logo[data-sized] { height: min(var(--navbar-logo-height), 56px); } }
+
+/* Tailwind setzt list-style zurück: Aufzählungen in Seitentexten brauchen ihre Zeichen wieder, Zeichen in der Akzentfarbe. */
+.page-content ul { list-style: disc; }
+.page-content ol { list-style: decimal; }
+.page-content ul ul { list-style: circle; }
+.page-content li::marker { color: var(--color-red); }
+.page-content li > p { margin-bottom: 0.4rem; }
+.page-content img { max-width: 100%; border-radius: 6px; margin: 1.5rem 0; display: block; box-shadow: 0 2px 12px rgba(0,0,0,0.1); }
+.page-content a { color: var(--color-red); text-decoration: underline; }
+.page-content strong { font-weight: 700; }

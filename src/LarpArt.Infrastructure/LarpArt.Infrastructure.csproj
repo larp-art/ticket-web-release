@@ -1,0 +1,46 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\LarpArt.Application\LarpArt.Application.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AWSSDK.S3" Version="3.7.*" />
+    <PackageReference Include="ClosedXML" Version="0.105.0" />
+    <PackageReference Include="MailKit" Version="4.*" />
+    <PackageReference Include="Microsoft.AspNetCore.DataProtection.Abstractions" Version="9.*" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="9.*" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.*" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="9.*" />
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.*" />
+    <PackageReference Include="ZXing.Net" Version="0.16.11" />
+  </ItemGroup>
+
+  <!-- Bildverarbeitung mit libvips (LGPL-2.1, dynamisch eingebunden), siehe Services/ImageDecoding.cs. Die native Bibliothek
+       nur für die Zielplattform (Ziel-RID beim Publish, sonst die Plattform des SDK: im Docker-Build linux-x64) statt aller
+       Plattformen; unbekannte RIDs (z. B. Distributions-SDKs) bekommen das Sammelpaket. Patch-Wildcard: Sicherheitsupdates
+       von libvips kommen mit dem nächsten Build. -->
+  <PropertyGroup>
+    <VipsNativeRid Condition="'$(RuntimeIdentifier)' != ''">$(RuntimeIdentifier)</VipsNativeRid>
+    <VipsNativeRid Condition="'$(VipsNativeRid)' == ''">$(NETCoreSdkRuntimeIdentifier)</VipsNativeRid>
+    <VipsNativeKnown>$([System.String]::Copy(';win-x64;win-x86;win-arm64;linux-x64;linux-arm64;linux-arm;linux-musl-x64;linux-musl-arm64;osx-x64;osx-arm64;').Contains(';$(VipsNativeRid);'))</VipsNativeKnown>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="NetVips" Version="3.2.*" />
+    <PackageReference Include="NetVips.Native.$(VipsNativeRid)" Version="8.18.*" Condition="'$(VipsNativeKnown)' == 'True'" />
+    <PackageReference Include="NetVips.Native" Version="8.18.*" Condition="'$(VipsNativeKnown)' != 'True'" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Einmalige Umstellung alter tickets-Datenbanken, siehe Data/TicketsBridge/TicketsMigrationBridge.cs -->
+    <EmbeddedResource Include="Data\TicketsBridge\tickets-migrations.sql" />
+    <EmbeddedResource Include="Data\TicketsBridge\tickets-schema.txt" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>
