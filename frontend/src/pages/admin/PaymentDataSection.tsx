@@ -1,0 +1,628 @@
+import { useState, useEffect, useRef } from 'react'
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
+import { useTranslation } from 'react-i18next'
+import { apiClient } from '../../api/client'
+import { inpCls, btnCls } from './settingsShared'
+import CancellationPolicyEditor from '../../components/admin/CancellationPolicyEditor'
+import { DEFAULT_POLICY, normalizePolicy, type CancellationPolicy } from '../../utils/cancellationPolicy'
+import { euro } from '../../utils/money'
+
+interface PaymentRecipient {
+  id: string
+  name: string
+  kontoinhaber: string
+  iban: string
+  bic?: string | null
+  bank?: string | null
+  sortOrder: number
+}
+interface RecipientsResponse { recipients: PaymentRecipient[]; defaultRecipientId: string | null }
+interface PayPalRecipient { id: string; name: string; payPalMeName: string; url: string }
+
+
+interface AdminEvent { id: string; slug: string; title: string }
+interface EventCategory { id: string; name: string; price?: number }
+interface EventAddon { id: string; name: string; price?: number }
+interface EventDetail { id: string; participantCategories: EventCategory[]; additionalBookings: EventAddon[] }
+
+interface PaymentRequestTemplate {
+  subject: string
+  introText: string
+  verwendungszweck?: string
+  deadlineDays?: number
+  footerText?: string
+}
+
+const DEFAULT_TEMPLATE: PaymentRequestTemplate = {
+  subject: 'Zahlungsaufforderung – {{veranstaltung}}',
+  introText: 'deine Anmeldung für {{veranstaltung}} wurde bestätigt. Bitte überweise den fälligen Betrag bis zum {{frist}} auf das unten genannte Konto.',
+  verwendungszweck: '{{veranstaltung}} – {{vorname}} {{nachname}} – Ticket #{{ticketnummer}}',
+  deadlineDays: 14,
+  footerText: 'Bei Fragen wende dich gerne an uns. Wir freuen uns auf dich!',
+}
+
+const VARIABLES = [
+  { key: '{{vorname}}',       labelKey: 'firstName' },
+  { key: '{{nachname}}',      labelKey: 'lastName' },
+  { key: '{{veranstaltung}}', labelKey: 'eventName' },
+  { key: '{{betrag}}',        labelKey: 'amount' },
+  { key: '{{frist}}',         labelKey: 'deadline' },
+  { key: '{{ticketnummer}}',  labelKey: 'ticketNumber' },
+  { key: '{{code}}',          labelKey: 'code' },
+] as const
+
+const EMPTY_RECIPIENT_FORM = { name: '', kontoinhaber: '', iban: '', bic: '', bank: '' }
+
+function buildPreviewHtml(tpl: PaymentRequestTemplate, recipient: PaymentRecipient | undefined, payPal: PayPalRecipient | undefined): string {
+  const firstName = 'Erika'
+  const lastName = 'Musterfrau'
+  const eventTitle = 'Musterveranstaltung 2026'
+  const totalAmount = 75.0
+  const cryptCode = 'ABCDEF123456'
+  const ticketNumber = '42'
+
+  const deadlineDays = tpl.deadlineDays ?? 14
+  const deadlineDate = new Date()
+  deadlineDate.setDate(deadlineDate.getDate() + deadlineDays)
+  const deadline = deadlineDate.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' })
+
+  function replace(s: string) {
+    return s
+      .replace(/{{vorname}}/g, firstName)
+      .replace(/{{nachname}}/g, lastName)
+      .replace(/{{veranstaltung}}/g, eventTitle)
+      .replace(/{{betrag}}/g, euro(totalAmount, 'de'))
+      .replace(/{{frist}}/g, deadline)
+      .replace(/{{code}}/g, cryptCode)
+      .replace(/{{ticketnummer}}/g, ticketNumber)
+  }
+  function replaceVwz(s: string) {
+    return s
+      .replace(/{{vorname}}/g, firstName)
+      .replace(/{{nachname}}/g, lastName)
+      .replace(/{{veranstaltung}}/g, eventTitle)
+      .replace(/{{betrag}}/g, euro(totalAmount, 'de'))
+      .replace(/{{frist}}/g, deadline)
+      .replace(/{{code}}/g, ticketNumber)
+      .replace(/{{ticketnummer}}/g, ticketNumber)
+  }
+
+  const subject = replace(tpl.subject || '')
+  const introHtml = replace(tpl.introText || '').replace(/\n/g, '<br>')
+  const footerHtml = tpl.footerText ? replace(tpl.footerText).replace(/\n/g, '<br>') : null
+  const verwendungszweck = tpl.verwendungszweck ? replaceVwz(tpl.verwendungszweck) : null
+
+  const amountRow = `<tr><td style="padding:6px 0;width:150px;"><strong>Betrag:</strong></td><td style="font-size:1.1em;font-weight:bold;color:#222;">${euro(totalAmount, 'de')}</td></tr>`
+  const bankRow = recipient?.bank ? `<tr><td style="padding:6px 0;"><strong>Bank:</strong></td><td>${recipient.bank}</td></tr>` : ''
+  const vwzRow = verwendungszweck ? `<tr><td style="padding:6px 0;"><strong>Verwendungszweck:</strong></td><td><code style="letter-spacing:0.05em;">${verwendungszweck}</code></td></tr>` : ''
+  const deadlineRow = `<tr><td style="padding:6px 0;"><strong>Zahlungsziel:</strong></td><td><strong style="color:#8b0000;">${deadline}</strong></td></tr>`
+  const footerSection = footerHtml ? `<p style="margin-top:20px;color:#555;">${footerHtml}</p>` : ''
+  // Wie im Backend (EmailTemplateService.PayPalBlock): Knopf mit offenem Betrag, Hinweis auf den Verwendungszweck als Nachricht
+  const payPalSection = payPal ? `
+    <div style="margin-top:16px;padding-top:12px;border-top:1px solid #e3d6b0;">
+      <p style="margin:0 0 10px 0;color:#5a3c00;">Oder bezahle per PayPal:</p>
+      <a href="${payPal.url}/${totalAmount.toFixed(2)}EUR" style="display:inline-block;background:#0070ba;color:#fff;padding:10px 20px;border-radius:5px;text-decoration:none;font-weight:bold;">Mit PayPal bezahlen (${totalAmount.toFixed(2).replace('.', ',')}&nbsp;€)</a>
+      <p style="margin:10px 0 0 0;color:#5a3c00;font-size:0.9em;">Bitte gib bei PayPal als Nachricht an: <code style="letter-spacing:0.05em;">${verwendungszweck ?? `Ticket #${ticketNumber}`}</code></p>
+    </div>` : ''
+
+  return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${subject}</title></head>
+<body style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:24px;color:#222;background:#fff;">
+  <h1 style="color:#8b0000;margin-bottom:4px;">${eventTitle}</h1>
+  <h2 style="font-weight:normal;color:#555;margin-top:0;">Zahlungsaufforderung</h2>
+  <p>Hallo ${firstName},</p>
+  <p>${introHtml}</p>
+  <div style="background:#f8f4e8;border-left:4px solid #8b6000;padding:20px;margin:24px 0;border-radius:4px;">
+    <p style="margin:0 0 12px 0;font-weight:bold;color:#5a3c00;">Bankverbindung</p>
+    <table style="font-size:0.95em;color:#333;width:100%;border-collapse:collapse;">
+      ${amountRow}
+      <tr><td style="padding:6px 0;width:150px;"><strong>Kontoinhaber:</strong></td><td>${recipient?.kontoinhaber || '—'}</td></tr>
+      <tr><td style="padding:6px 0;"><strong>IBAN:</strong></td><td><code style="letter-spacing:0.1em;">${recipient?.iban || '—'}</code></td></tr>
+      <tr><td style="padding:6px 0;"><strong>BIC:</strong></td><td>${recipient?.bic || '—'}</td></tr>
+      ${bankRow}
+      ${vwzRow}
+      ${deadlineRow}
+    </table>
+    ${payPalSection}
+  </div>
+  ${footerSection}
+  <hr style="margin:32px 0;border:none;border-top:1px solid #ddd;">
+  <p style="font-size:0.8em;color:#999;margin-top:24px;">
+    Dein Zugangscode: <code style="letter-spacing:0.1em;">${cryptCode}</code>
+  </p>
+</body></html>`
+}
+
+export default function PaymentDataSection() {
+  const { t } = useTranslation()
+  const qc = useQueryClient()
+
+  // ─── Zahlungsempfänger ───────────────────────────────────────
+  const { data: recipientsData } = useQuery<RecipientsResponse>({
+    queryKey: ['payment-recipients'],
+    queryFn: () => apiClient.get<RecipientsResponse>('/payment-recipients').then(r => r.data),
+  })
+  const recipients = recipientsData?.recipients ?? []
+  const defaultRecipientId = recipientsData?.defaultRecipientId ?? null
+
+  const [editingId, setEditingId] = useState<string | 'new' | null>(null)
+  const [recipientForm, setRecipientForm] = useState(EMPTY_RECIPIENT_FORM)
+
+  function startEdit(r: PaymentRecipient) {
+    setEditingId(r.id)
+    setRecipientForm({ name: r.name, kontoinhaber: r.kontoinhaber, iban: r.iban, bic: r.bic ?? '', bank: r.bank ?? '' })
+  }
+  function startNew() {
+    setEditingId('new')
+    setRecipientForm(EMPTY_RECIPIENT_FORM)
+  }
+
+  const createRecipientMutation = useMutation({
+    mutationFn: () => apiClient.post('/payment-recipients', recipientForm),
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ['payment-recipients'] }); setEditingId(null) },
+  })
+  const updateRecipientMutation = useMutation({
+    mutationFn: (id: string) => apiClient.put(`/payment-recipients/${id}`, recipientForm),
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ['payment-recipients'] }); setEditingId(null) },
+  })
+  const deleteRecipientMutation = useMutation({
+    mutationFn: (id: string) => apiClient.delete(`/payment-recipients/${id}`),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['payment-recipients'] }),
+  })
+  const setDefaultMutation = useMutation({
+    mutationFn: (id: string | null) => apiClient.put('/payment-recipients/default', { id }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['payment-recipients'] }),
+  })
+
+  // ─── PayPal-Empfänger ────────────────────────────────────────
+  const { data: payPalRecipients = [] } = useQuery<PayPalRecipient[]>({
+    queryKey: ['paypal-recipients'],
+    queryFn: () => apiClient.get<PayPalRecipient[]>('/paypal-recipients').then(r => r.data),
+  })
+  const [payPalEditingId, setPayPalEditingId] = useState<string | 'new' | null>(null)
+  const [payPalForm, setPayPalForm] = useState({ name: '', payPalMe: '' })
+  const [payPalError, setPayPalError] = useState<string | null>(null)
+  const savePayPalMutation = useMutation({
+    mutationFn: (id: string) => id === 'new'
+      ? apiClient.post('/paypal-recipients', payPalForm)
+      : apiClient.put(`/paypal-recipients/${id}`, payPalForm),
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ['paypal-recipients'] }); setPayPalEditingId(null); setPayPalError(null) },
+    onError: (err: unknown) =>
+      setPayPalError((err as { response?: { data?: { error?: string } } })?.response?.data?.error ?? t('admin.payPalRecipients.saveFailed')),
+  })
+  const deletePayPalMutation = useMutation({
+    mutationFn: (id: string) => apiClient.delete(`/paypal-recipients/${id}`),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['paypal-recipients'] }),
+  })
+  function startPayPalEdit(r: PayPalRecipient | null) {
+    setPayPalEditingId(r?.id ?? 'new')
+    setPayPalForm({ name: r?.name ?? '', payPalMe: r?.payPalMeName ?? '' })
+    setPayPalError(null)
+  }
+
+  // ─── Storno-Staffel (für alle Veranstaltungen, je Event überschreibbar) ──────
+  // null = keine Staffel: Selbst-Storno jederzeit ohne Gebühr, Übertragung nur über die Orga
+  const [policy, setPolicy] = useState<CancellationPolicy | null>(null)
+  const [policySaved, setPolicySaved] = useState(false)
+  const [policyError, setPolicyError] = useState<string | null>(null)
+  const { data: loadedPolicy } = useQuery<{ policy: CancellationPolicy | null }>({
+    queryKey: ['cancellation-policy'],
+    queryFn: () => apiClient.get<{ policy: CancellationPolicy | null }>('/settings/cancellation-policy').then(r => r.data),
+  })
+  useEffect(() => { if (loadedPolicy) setPolicy(normalizePolicy(loadedPolicy.policy)) }, [loadedPolicy])
+  const savePolicyMut = useMutation({
+    mutationFn: () => apiClient.put('/settings/cancellation-policy', { policy }),
+    onSuccess: () => {
+      setPolicyError(null); setPolicySaved(true); setTimeout(() => setPolicySaved(false), 3000)
+      qc.invalidateQueries({ queryKey: ['cancellation-policy'] })
+    },
+    onError: (err: unknown) =>
+      setPolicyError((err as { response?: { data?: { error?: string } } })?.response?.data?.error ?? t('admin.cancellationPolicy.saveFailed')),
+  })
+
+  // ─── Inhalts-Template ────────────────────────────────────────
+  const [form, setForm] = useState<PaymentRequestTemplate>(DEFAULT_TEMPLATE)
+  const [saved, setSaved] = useState(false)
+  const iframeRef = useRef<HTMLIFrameElement>(null)
+
+  const { data: loaded } = useQuery<PaymentRequestTemplate | null>({
+    queryKey: ['payment-request-template'],
+    queryFn: () => apiClient.get<PaymentRequestTemplate | null>('/settings/payment-request-template').then(r => r.data),
+  })
+  useEffect(() => { if (loaded) setForm(loaded) }, [loaded])
+
+  const previewRecipient = recipients.find(r => r.id === defaultRecipientId)
+
+  useEffect(() => {
+    const iframe = iframeRef.current
+    if (!iframe) return
+    const doc = iframe.contentDocument ?? iframe.contentWindow?.document
+    if (!doc) return
+    doc.open()
+    doc.write(buildPreviewHtml(form, previewRecipient, payPalRecipients[0]))
+    doc.close()
+  }, [form, previewRecipient, payPalRecipients])
+
+  const saveMut = useMutation({
+    mutationFn: () => apiClient.put('/settings/payment-request-template', form),
+    onSuccess: () => { setSaved(true); setTimeout(() => setSaved(false), 3000) },
+  })
+
+  const set = <K extends keyof PaymentRequestTemplate>(key: K, value: PaymentRequestTemplate[K]) =>
+    setForm(f => ({ ...f, [key]: value }))
+
+  // ─── Testmail ────────────────────────────────────────────────
+  const [testSlug, setTestSlug] = useState('')
+  const [testEventId, setTestEventId] = useState('')
+  const [testCategoryId, setTestCategoryId] = useState('')
+  const [testAddonIds, setTestAddonIds] = useState<string[]>([])
+  const [testEmail, setTestEmail] = useState('')
+  const [testSent, setTestSent] = useState(false)
+  const [testError, setTestError] = useState<string | null>(null)
+
+  const { data: adminEvents = [] } = useQuery<AdminEvent[]>({
+    queryKey: ['admin-events-list'],
+    queryFn: () => apiClient.get<AdminEvent[]>('/admin/events').then(r => r.data),
+  })
+
+  const { data: eventDetail } = useQuery<EventDetail | null>({
+    queryKey: ['event-detail-for-test', testEventId],
+    queryFn: () => testEventId
+      ? apiClient.get<EventDetail>(`/admin/events/${testEventId}`).then(r => r.data)
+      : Promise.resolve(null),
+    enabled: !!testEventId,
+  })
+
+  const testMut = useMutation({
+    mutationFn: () => apiClient.post(`/events/${testSlug}/test-payment-request`, {
+      email: testEmail,
+      categoryId: testCategoryId || null,
+      additionalBookingIds: testAddonIds.length > 0 ? testAddonIds : null,
+    }),
+    onSuccess: () => { setTestSent(true); setTestError(null); setTimeout(() => setTestSent(false), 3000) },
+    onError: (err: unknown) => {
+      const msg = (err as { response?: { data?: { error?: string } } })?.response?.data?.error
+      setTestError(msg ?? t('admin.paymentRequestTemplate.sendFailed'))
+    },
+  })
+
+  return (
+    <>
+      {/* Zahlungsempfänger */}
+      <section className="bg-surface rounded-lg p-6 max-md:p-4 border border-border mb-6">
+        <h2 className="text-[1.1rem] mb-[0.35rem] text-muted font-semibold">{t('admin.paymentRecipients.title')}</h2>
+        <p className="text-[0.85rem] text-muted mb-5">{t('admin.paymentRecipients.desc')}</p>
+
+        {recipients.length === 0 && editingId !== 'new' && (
+          <p className="text-sm text-muted italic mb-4">{t('admin.paymentRecipients.noneYet')}</p>
+        )}
+
+        <div className="flex flex-col gap-2 mb-4">
+          {recipients.map(r => (
+            <div key={r.id} className="p-3 bg-bg rounded border border-border">
+              {editingId === r.id ? (
+                <RecipientForm form={recipientForm} setForm={setRecipientForm}
+                  onSave={() => updateRecipientMutation.mutate(r.id)}
+                  onCancel={() => setEditingId(null)}
+                  pending={updateRecipientMutation.isPending} />
+              ) : (
+                <div className="flex max-md:flex-wrap items-center gap-3">
+                  <label className="flex items-center gap-2 cursor-pointer shrink-0" title={t('admin.paymentRecipients.setDefault')}>
+                    <input type="radio" checked={r.id === defaultRecipientId}
+                      onChange={() => setDefaultMutation.mutate(r.id)}
+                      className="w-4 h-4 cursor-pointer accent-red" />
+                  </label>
+                  <div className="flex-1 min-w-0 max-md:basis-[calc(100%-2rem)]">
+                    <div className="text-sm text-content font-semibold flex flex-wrap items-center gap-2">
+                      {r.name}
+                      {r.id === defaultRecipientId && (
+                        <span className="text-[0.7rem] px-2 py-[0.1rem] rounded-full" style={{ background: 'var(--ac-1a3a1a,#1a3a1a)', color: 'var(--acf-88ff88,#88ff88)' }}>
+                          {t('admin.paymentRecipients.isDefault')}
+                        </span>
+                      )}
+                    </div>
+                    <div className="text-[0.8rem] text-muted break-words">
+                      {r.kontoinhaber} · <code>{r.iban}</code>{r.bic && <> · {r.bic}</>}{r.bank && <> · {r.bank}</>}
+                    </div>
+                  </div>
+                  <button onClick={() => startEdit(r)}
+                    className="px-3 py-[0.3rem] max-md:py-2 max-md:ml-7 bg-surface2 border border-border rounded text-muted text-xs cursor-pointer shrink-0">
+                    {t('admin.paymentRecipients.edit')}
+                  </button>
+                  <button
+                    onClick={() => { if (confirm(t('admin.paymentRecipients.deleteConfirm', { name: r.name }))) deleteRecipientMutation.mutate(r.id) }}
+                    className="px-3 py-[0.3rem] max-md:py-2 bg-transparent border border-[color:var(--ac-5a1010,#5a1010)] rounded text-[color:var(--acf-ff6666,#ff6666)] text-xs cursor-pointer shrink-0">
+                    {t('admin.paymentRecipients.delete')}
+                  </button>
+                </div>
+              )}
+            </div>
+          ))}
+          {editingId === 'new' && (
+            <div className="p-3 bg-bg rounded border border-border">
+              <RecipientForm form={recipientForm} setForm={setRecipientForm}
+                onSave={() => createRecipientMutation.mutate()}
+                onCancel={() => setEditingId(null)}
+                pending={createRecipientMutation.isPending} />
+            </div>
+          )}
+        </div>
+
+        {editingId === null && (
+          <button onClick={startNew}
+            className="px-4 py-[0.4rem] bg-surface2 border border-border rounded text-sm text-content cursor-pointer">
+            + {t('admin.paymentRecipients.add')}
+          </button>
+        )}
+      </section>
+
+      {/* PayPal-Empfänger: eigener Bereich neben den Konten, im Event wählbar (Zahlungsarten) */}
+      <section className="bg-surface rounded-lg p-6 max-md:p-4 border border-border mb-6">
+        <h2 className="text-[1.1rem] mb-[0.35rem] text-muted font-semibold">{t('admin.payPalRecipients.title')}</h2>
+        <p className="text-[0.85rem] text-muted mb-5">{t('admin.payPalRecipients.desc')}</p>
+
+        {payPalRecipients.length === 0 && payPalEditingId !== 'new' && (
+          <p className="text-sm text-muted italic mb-4">{t('admin.payPalRecipients.noneYet')}</p>
+        )}
+
+        <div className="flex flex-col gap-2 mb-4">
+          {payPalRecipients.map(r => (
+            <div key={r.id} className="p-3 bg-bg rounded border border-border">
+              {payPalEditingId === r.id ? (
+                <PayPalForm form={payPalForm} setForm={setPayPalForm} error={payPalError}
+                  onSave={() => savePayPalMutation.mutate(r.id)} onCancel={() => setPayPalEditingId(null)}
+                  pending={savePayPalMutation.isPending} />
+              ) : (
+                <div className="flex max-md:flex-wrap items-center gap-3">
+                  <div className="flex-1 min-w-0 max-md:basis-full">
+                    <div className="text-sm text-content font-semibold">{r.name}</div>
+                    <a href={r.url} target="_blank" rel="noopener noreferrer" className="text-[0.8rem] text-muted break-words">{r.url}</a>
+                  </div>
+                  <button onClick={() => startPayPalEdit(r)}
+                    className="px-3 py-[0.3rem] max-md:py-2 bg-surface2 border border-border rounded text-muted text-xs cursor-pointer shrink-0">
+                    {t('admin.paymentRecipients.edit')}
+                  </button>
+                  <button
+                    onClick={() => { if (confirm(t('admin.payPalRecipients.deleteConfirm', { name: r.name }))) deletePayPalMutation.mutate(r.id) }}
+                    className="px-3 py-[0.3rem] max-md:py-2 bg-transparent border border-[color:var(--ac-5a1010,#5a1010)] rounded text-[color:var(--acf-ff6666,#ff6666)] text-xs cursor-pointer shrink-0">
+                    {t('admin.paymentRecipients.delete')}
+                  </button>
+                </div>
+              )}
+            </div>
+          ))}
+          {payPalEditingId === 'new' && (
+            <div className="p-3 bg-bg rounded border border-border">
+              <PayPalForm form={payPalForm} setForm={setPayPalForm} error={payPalError}
+                onSave={() => savePayPalMutation.mutate('new')} onCancel={() => setPayPalEditingId(null)}
+                pending={savePayPalMutation.isPending} />
+            </div>
+          )}
+        </div>
+
+        {payPalEditingId === null && (
+          <button onClick={() => startPayPalEdit(null)}
+            className="px-4 py-[0.4rem] bg-surface2 border border-border rounded text-sm text-content cursor-pointer">
+            + {t('admin.payPalRecipients.add')}
+          </button>
+        )}
+      </section>
+
+      {/* Storno-Staffel */}
+      <section className="bg-surface rounded-lg p-6 max-md:p-4 border border-border mb-6" data-cancellation-section>
+        <h2 className="text-[1.1rem] mb-[0.35rem] text-muted font-semibold">{t('admin.cancellationPolicy.title')}</h2>
+        <p className="text-[0.85rem] text-muted mb-4">{t('admin.cancellationPolicy.desc')}</p>
+        <label className="flex items-start gap-2 text-sm text-content cursor-pointer mb-4">
+          <input type="checkbox" className="mt-[3px]" checked={policy != null}
+            onChange={e => setPolicy(e.target.checked ? DEFAULT_POLICY : null)} />
+          <span>
+            {t('admin.cancellationPolicy.enable')}
+            {policy == null && <span className="block text-[0.78rem] text-muted">{t('admin.cancellationPolicy.disabledHint')}</span>}
+          </span>
+        </label>
+        {policy && <CancellationPolicyEditor value={policy} onChange={setPolicy} />}
+        <div className="flex flex-wrap gap-3 items-center mt-4">
+          <button onClick={() => savePolicyMut.mutate()} className={btnCls} disabled={savePolicyMut.isPending}>
+            {savePolicyMut.isPending ? t('admin.paymentRequestTemplate.saving') : t('admin.paymentRequestTemplate.save')}
+          </button>
+          {policySaved && <span style={{ background: '#1a6b1a', color: '#fff', fontSize: '0.78rem', padding: '0.2rem 0.6rem', borderRadius: 12, fontWeight: 600 }}>✓ {t('admin.paymentRequestTemplate.saved')}</span>}
+          {policyError && <span className="text-[color:var(--acf-ff8888,#ff8888)] text-[0.82rem]">{policyError}</span>}
+        </div>
+      </section>
+
+      {/* Testmail */}
+      <section className="bg-surface rounded-lg p-6 max-md:p-4 border border-border mb-6">
+        <h2 className="text-[1.1rem] mb-[0.35rem] text-muted font-semibold">{t('admin.paymentRequestTemplate.testMailTitle')}</h2>
+        <p className="text-[0.85rem] text-muted mb-5">{t('admin.paymentRequestTemplate.testMailHint')}</p>
+        <div className="grid gap-3 grid-cols-1 md:grid-cols-[1fr_1fr_1fr_200px_auto]">
+          <div>
+            <p className="text-[0.78rem] text-muted mb-1">{t('admin.paymentRequestTemplate.event')}</p>
+            <select
+              value={testSlug}
+              onChange={e => {
+                const slug = e.target.value
+                const ev = adminEvents.find(x => x.slug === slug)
+                setTestSlug(slug)
+                setTestEventId(ev?.id ?? '')
+                setTestCategoryId('')
+                setTestAddonIds([])
+              }}
+              className={`${inpCls} max-md:w-full`}>
+              <option value="">{t('admin.paymentRequestTemplate.choosePlaceholder')}</option>
+              {adminEvents.map(ev => <option key={ev.slug} value={ev.slug}>{ev.title}</option>)}
+            </select>
+          </div>
+          <div>
+            <p className="text-[0.78rem] text-muted mb-1">{t('admin.paymentRequestTemplate.categoryOptional')}</p>
+            <select value={testCategoryId} onChange={e => setTestCategoryId(e.target.value)} className={`${inpCls} max-md:w-full`} disabled={!testSlug}>
+              <option value="">{t('admin.paymentRequestTemplate.noneOption')}</option>
+              {(eventDetail?.participantCategories ?? []).filter(c => c.price).map(c => (
+                <option key={c.id} value={c.id}>{c.name} ({c.price != null ? euro(c.price) : '—'})</option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <p className="text-[0.78rem] text-muted mb-1">{t('admin.paymentRequestTemplate.addonsOptional')}</p>
+            <div className="flex flex-col gap-1">
+              {(eventDetail?.additionalBookings ?? []).filter(b => b.price).map(b => (
+                <label key={b.id} className="flex items-center gap-1.5 text-[0.8rem] text-content cursor-pointer">
+                  <input type="checkbox" checked={testAddonIds.includes(b.id)}
+                    onChange={e => setTestAddonIds(prev => e.target.checked ? [...prev, b.id] : prev.filter(x => x !== b.id))} />
+                  {b.name} ({b.price != null ? euro(b.price) : '—'})
+                </label>
+              ))}
+              {!testSlug && <span className="text-[0.78rem] text-muted">{t('admin.paymentRequestTemplate.chooseEventFirst')}</span>}
+            </div>
+          </div>
+          <div>
+            <p className="text-[0.78rem] text-muted mb-1">{t('admin.paymentRequestTemplate.targetEmail')}</p>
+            <input type="email" value={testEmail} onChange={e => setTestEmail(e.target.value)} placeholder="test@beispiel.de" className={`${inpCls} max-md:w-full`} />
+          </div>
+          <div className="flex items-end">
+            <button
+              onClick={() => testMut.mutate()}
+              disabled={!testSlug || !testEmail || testMut.isPending}
+              className={`${btnCls} disabled:opacity-50`}>
+              {testMut.isPending ? t('admin.paymentRequestTemplate.sending') : t('admin.paymentRequestTemplate.send')}
+            </button>
+          </div>
+        </div>
+        {testSent && <p className="mt-2 text-[color:var(--acf-66dd66,#66dd66)] text-[0.82rem]">✓ {t('admin.paymentRequestTemplate.testQueued')}</p>}
+        {testError && <p className="mt-2 text-[color:var(--acf-ff8888,#ff8888)] text-[0.82rem]">{testError}</p>}
+      </section>
+
+      {/* Inhalt + Vorschau */}
+      <section className="bg-surface rounded-lg p-6 max-md:p-4 border border-border">
+        <h2 className="text-[1.1rem] mb-[0.35rem] text-muted font-semibold">{t('admin.paymentRequestTemplate.title')}</h2>
+        <p className="text-[0.85rem] text-muted mb-5">{t('admin.paymentRequestTemplate.subtitle')}</p>
+
+        <div className="grid gap-6 grid-cols-1 md:grid-cols-[420px_1fr]">
+          <div className="flex flex-col gap-4 min-w-0">
+            <div>
+              <p className="text-[0.78rem] text-muted mb-1">{t('admin.paymentRequestTemplate.subject')}</p>
+              <input value={form.subject} onChange={e => set('subject', e.target.value)} className={`${inpCls} max-md:w-full`} />
+            </div>
+            <div>
+              <p className="text-[0.78rem] text-muted mb-1">{t('admin.paymentRequestTemplate.introText')}</p>
+              <textarea value={form.introText} onChange={e => set('introText', e.target.value)} rows={4} className={`${inpCls} resize-y max-md:w-full`} />
+            </div>
+            <div>
+              <p className="text-[0.78rem] text-muted mb-1">{t('admin.paymentRequestTemplate.footerText')}</p>
+              <textarea value={form.footerText ?? ''} onChange={e => set('footerText', e.target.value || undefined)} rows={3} className={`${inpCls} resize-y max-md:w-full`} />
+            </div>
+            <div>
+              <p className="text-[0.78rem] text-muted mb-1">{t('admin.paymentRequestTemplate.purpose')}</p>
+              <input value={form.verwendungszweck ?? ''} onChange={e => set('verwendungszweck', e.target.value || undefined)}
+                className={`${inpCls} max-md:w-full`} placeholder="{{veranstaltung}} – {{vorname}} {{nachname}} – Ticket #{{ticketnummer}}" />
+            </div>
+            <div>
+              <p className="text-[0.78rem] text-muted mb-1">{t('admin.paymentRequestTemplate.deadlineDays')}</p>
+              <input type="number" min={1} max={365} value={form.deadlineDays ?? ''}
+                onChange={e => set('deadlineDays', e.target.value ? +e.target.value : undefined)}
+                className={`${inpCls} w-[100px]`} />
+            </div>
+
+            <div className="pt-3 border-t border-border">
+              <p className="text-[0.78rem] text-muted uppercase tracking-wide mb-2">{t('admin.paymentRequestTemplate.availableVariables')}</p>
+              <div className="flex flex-col gap-1">
+                {VARIABLES.map(v => (
+                  <div key={v.key} className="flex flex-wrap items-baseline gap-x-2">
+                    <code className="text-[0.78rem] text-[color:var(--acf-88aaff,#88aaff)] shrink-0">{v.key}</code>
+                    <span className="text-[0.75rem] text-muted">{t(`admin.paymentRequestTemplate.variables.${v.labelKey}`)}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex gap-3 items-center">
+              <button onClick={() => saveMut.mutate()} className={btnCls} disabled={saveMut.isPending}>
+                {saveMut.isPending ? t('admin.paymentRequestTemplate.saving') : t('admin.paymentRequestTemplate.save')}
+              </button>
+              {saved && <span style={{ background: '#1a6b1a', color: '#fff', fontSize: '0.78rem', padding: '0.2rem 0.6rem', borderRadius: 12, fontWeight: 600 }}>✓ {t('admin.paymentRequestTemplate.saved')}</span>}
+            </div>
+          </div>
+
+          <div className="flex flex-col min-w-0">
+            <span className="text-[0.78rem] text-muted uppercase tracking-wide font-semibold mb-2">{t('admin.paymentRequestTemplate.previewTitle')}</span>
+            <div className="border border-border rounded-lg overflow-hidden flex-1 bg-white" style={{ minHeight: 600 }}>
+              <iframe
+                ref={iframeRef}
+                title={t('admin.paymentRequestTemplate.previewFrameTitle')}
+                sandbox="allow-same-origin"
+                style={{ width: '100%', height: '100%', minHeight: 600, border: 'none', display: 'block' }}
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  )
+}
+
+function RecipientForm({ form, setForm, onSave, onCancel, pending }: {
+  form: typeof EMPTY_RECIPIENT_FORM
+  setForm: (f: typeof EMPTY_RECIPIENT_FORM) => void
+  onSave: () => void
+  onCancel: () => void
+  pending: boolean
+}) {
+  const { t } = useTranslation()
+  return (
+    <div className="flex flex-col gap-2">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+        <input value={form.name} onChange={e => setForm({ ...form, name: e.target.value })}
+          placeholder={t('admin.paymentRecipients.name')} className={`${inpCls} max-md:w-full`} autoFocus />
+        <input value={form.kontoinhaber} onChange={e => setForm({ ...form, kontoinhaber: e.target.value })}
+          placeholder={t('admin.paymentRequestTemplate.accountHolder')} className={`${inpCls} max-md:w-full`} />
+      </div>
+      <input value={form.iban} onChange={e => setForm({ ...form, iban: e.target.value.toUpperCase() })}
+        placeholder="DE00 0000 0000 0000 0000 00" className={`${inpCls} max-md:w-full`} />
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+        <input value={form.bic} onChange={e => setForm({ ...form, bic: e.target.value.toUpperCase() })}
+          placeholder={t('admin.paymentRequestTemplate.bic')} className={`${inpCls} max-md:w-full`} />
+        <input value={form.bank} onChange={e => setForm({ ...form, bank: e.target.value })}
+          placeholder={t('admin.paymentRequestTemplate.bank')} className={`${inpCls} max-md:w-full`} />
+      </div>
+      <div className="flex gap-2 [&>button]:max-md:py-2">
+        <button onClick={onSave} disabled={pending || !form.name.trim()}
+          className="px-3 py-[0.3rem] bg-[#4466ff] border-0 rounded text-white text-xs cursor-pointer disabled:opacity-50">
+          {t('admin.settings.save')}
+        </button>
+        <button onClick={onCancel} className="px-3 py-[0.3rem] bg-surface2 border border-border rounded text-muted text-xs cursor-pointer">
+          {t('admin.settings.cancel')}
+        </button>
+      </div>
+    </div>
+  )
+}
+
+function PayPalForm({ form, setForm, error, onSave, onCancel, pending }: {
+  form: { name: string; payPalMe: string }
+  setForm: (f: { name: string; payPalMe: string }) => void
+  error: string | null
+  onSave: () => void
+  onCancel: () => void
+  pending: boolean
+}) {
+  const { t } = useTranslation()
+  return (
+    <div className="flex flex-col gap-2">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+        <input value={form.name} onChange={e => setForm({ ...form, name: e.target.value })}
+          placeholder={t('admin.payPalRecipients.name')} className={`${inpCls} max-md:w-full`} autoFocus />
+        <input value={form.payPalMe} onChange={e => setForm({ ...form, payPalMe: e.target.value })}
+          placeholder={t('admin.payPalRecipients.payPalMePlaceholder')} className={`${inpCls} max-md:w-full`} />
+      </div>
+      <p className="text-[0.75rem] text-muted m-0">{t('admin.payPalRecipients.payPalMeHint')}</p>
+      {error && <p className="text-[0.8rem] text-[color:var(--acf-ff8888,#ff8888)] m-0">{error}</p>}
+      <div className="flex gap-2 [&>button]:max-md:py-2">
+        <button onClick={onSave} disabled={pending || !form.name.trim() || !form.payPalMe.trim()}
+          className="px-3 py-[0.3rem] bg-[#4466ff] border-0 rounded text-white text-xs cursor-pointer disabled:opacity-50">
+          {t('admin.settings.save')}
+        </button>
+        <button onClick={onCancel} className="px-3 py-[0.3rem] bg-surface2 border border-border rounded text-muted text-xs cursor-pointer">
+          {t('admin.settings.cancel')}
+        </button>
+      </div>
+    </div>
+  )
+}

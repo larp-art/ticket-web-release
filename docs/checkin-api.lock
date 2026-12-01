@@ -1,0 +1,5 @@
+# Versionsvertrag der Check-In-API mit der Check-In-App (CheckInApiContract, CheckInContractTests).
+# Nicht von Hand ändern: scripts/checkin-contract-update.sh (--bump erhöht die Vertragsnummer).
+version=1
+minAppVersion=1.0.0
+sha256=696f52c2066af1d39e04e0a9afea7b12bf02299b517a8a2c089ab046ebd5caba

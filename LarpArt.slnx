@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/LarpArt.Api/LarpArt.Api.csproj" />
+    <Project Path="src/LarpArt.Application/LarpArt.Application.csproj" />
+    <Project Path="src/LarpArt.Domain/LarpArt.Domain.csproj" />
+    <Project Path="src/LarpArt.Infrastructure/LarpArt.Infrastructure.csproj" />
+  </Folder>
+</Solution>

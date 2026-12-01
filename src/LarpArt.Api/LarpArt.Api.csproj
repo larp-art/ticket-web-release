@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ClosedXML" Version="0.105.0" />
+    <PackageReference Include="HtmlSanitizer" Version="9.1.973" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="9.*" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.3" />
+    <!-- Kommt sonst transitiv in 2.0.0 (GHSA-v5pm-xwqc-g5wc) -->
+    <PackageReference Include="Microsoft.OpenApi" Version="2.7.5" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.*">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.Extensions.Configuration.KeyPerFile" Version="9.*" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      Seit 2026-09-17 NuGet-Package statt lokaler ProjectReference — siehe
+      docs/addon-plugins.md, Abschnitt 1, und larp-art/plugin-contracts (Package-Quelle:
+      nuget.config in diesem Repo). Löst das gleiche Problem, das die Migration bei tickets
+      schon gelöst hat: eine gegen die lokale Kopie *eines* Hosts gebaute Addon-DLL könnte in
+      einem anderen Host an IsAssignableFrom scheitern (andere Assembly-Identität trotz
+      identischem Quellcode).
+    -->
+    <PackageReference Include="LarpArt.PluginContracts" Version="1.5.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\LarpArt.Application\LarpArt.Application.csproj" />
+    <ProjectReference Include="..\LarpArt.Infrastructure\LarpArt.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

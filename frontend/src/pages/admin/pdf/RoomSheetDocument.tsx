@@ -1,0 +1,54 @@
+import { Document, Page, Text, View } from '@react-pdf/renderer'
+import { pdfStyles } from './pdfStyles'
+import type { Registration } from './types'
+
+interface Props {
+  eventTitle: string
+  rooms: { name: string; area: string | null; people: Registration[]; capacity: number | null }[]
+  categories: Record<string, string>
+}
+
+export function RoomSheetDocument({ eventTitle, rooms, categories }: Props) {
+  return (
+    <Document>
+      {rooms.map(({ name, area, people, capacity }, pageIdx) => {
+        const occupancy = capacity != null
+          ? `${people.length} von ${capacity} Personen`
+          : `${people.length} Person${people.length !== 1 ? 'en' : ''}`
+        return (
+          <Page key={name} size="A4" style={pdfStyles.page}>
+            <View style={pdfStyles.header}>
+              <View style={pdfStyles.headerRow}>
+                <View>
+                  <Text style={pdfStyles.headerTitle}>{name}</Text>
+                  {area && <Text style={pdfStyles.headerArea}>{area}</Text>}
+                </View>
+                <Text style={pdfStyles.headerOccupancy}>{occupancy}</Text>
+              </View>
+              <Text style={pdfStyles.headerSub}>{eventTitle}</Text>
+            </View>
+
+            {people.map((p, i) => {
+              const meta = [p.assignedGroup, categories[p.participantCategoryId], p.characterName]
+                .filter(Boolean).join('  ·  ')
+              return (
+                <View key={p.id} style={i % 2 === 0 ? pdfStyles.personRow : pdfStyles.personRowAlt} wrap={false}>
+                  <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 6 }}>
+                    {p.ticketNumber != null && <Text style={pdfStyles.personTicket}>#{p.ticketNumber}</Text>}
+                    <Text style={pdfStyles.personName}>{p.lastName}, {p.firstName}</Text>
+                  </View>
+                  {meta ? <Text style={pdfStyles.personMeta}>{meta}</Text> : null}
+                </View>
+              )
+            })}
+
+            <View style={pdfStyles.footer}>
+              <Text style={pdfStyles.footerText}>{eventTitle}{area ? ` · ${area}` : ''}</Text>
+              <Text style={pdfStyles.footerText}>{pageIdx + 1} / {rooms.length}</Text>
+            </View>
+          </Page>
+        )
+      })}
+    </Document>
+  )
+}
