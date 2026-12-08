@@ -1,0 +1,57 @@
+{
+  "prefs": {
+    "tooLarge": "The settings are too large."
+  },
+  "area": {
+    "unknownKind": "Unknown kind of topic area."
+  },
+  "titleRequired": "Title is a required field.",
+  "item": {
+    "useUpload": "Please add files and images via the upload.",
+    "noFile": "No file was submitted.",
+    "fileTooLarge": "The file is larger than 50 MB.",
+    "fileTypeNotAllowed": "File type {{extension}} is not allowed.",
+    "targetAreaNotFound": "Target topic area not found.",
+    "fullUrlRequired": "Please enter a full address starting with http:// or https://.",
+    "plannerBoardRequired": "Please select a planner board.",
+    "textTooLong": "The text is too long."
+  },
+  "diagram": {
+    "notDrawio": "Not a draw.io entry.",
+    "missingOrTooLarge": "The diagram is missing or too large.",
+    "previewMustBePng": "The preview must be a PNG.",
+    "previewCorrupt": "The preview is corrupt.",
+    "previewNotPng": "The preview is not a PNG."
+  },
+  "finance": {
+    "csv": {
+      "header": "Date;Type;Category;Description;Counterparty;Amount;Receipt",
+      "expense": "Expense",
+      "income": "Income",
+      "registrations": "Registrations",
+      "registrationsLine": "{{title}} ({{count}} registrations, expected {{expected}})",
+      "balance": "Balance (actual)",
+      "fileName": "finances_{{name}}.csv"
+    },
+    "kindInvalid": "Type must be expense or income.",
+    "plannedNegative": "The planned amount must not be negative.",
+    "amountNotPositive": "The amount must be greater than 0.",
+    "descriptionRequired": "Description is a required field.",
+    "categoryMismatch": "Category not found or does not match the type (expense/income).",
+    "receiptEmpty": "The receipt is empty.",
+    "receiptTooLarge": "The receipt is larger than 20 MB.",
+    "receiptType": "Please upload receipts as a PDF or image."
+  },
+  "nameRequired": "Name is a required field.",
+  "roles": {
+    "portraitTooLarge": "The image is larger than 15 MB.",
+    "portraitType": "Please upload an image (JPG, PNG, WebP, GIF).",
+    "typeInvalid": "Type must be PC or NPC.",
+    "summaryTooLong": "The description is too long.",
+    "registrationNotInArea": "The registration does not belong to any event of this area.",
+    "relationSameCharacter": "A relationship needs two different characters.",
+    "relationKindUnknown": "Unknown kind of relationship.",
+    "relationLabelRequired": "Please describe the relationship (e.g. \"brother of\").",
+    "characterNotFound": "Character not found."
+  }
+}

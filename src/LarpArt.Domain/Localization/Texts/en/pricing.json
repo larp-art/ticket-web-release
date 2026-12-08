@@ -1,0 +1,63 @@
+{
+  "item": {
+    "priceLocked": "price locked in",
+    "ticketWithNote": "{{category}} ({{note}})",
+    "ticketUntil": "{{category}} (if paid by {{date}})",
+    "ticketStageUntil": "{{category}} ({{stage}}, if paid by {{date}})",
+    "addonCancellationFee": "Cancellation fee for add-ons",
+    "discount": "Discount",
+    "discountWithLabel": "Discount: {{label}}",
+    "lateFee": "Late payment surcharge"
+  },
+  "stage": {
+    "regularPrice": "Regular price",
+    "until": "Price tier until {{date}}",
+    "tooMany": "At most {{max}} price tiers.",
+    "sameDay": "Two price tiers end on the same day.",
+    "beforeEventStart": "Price tiers must end before the event starts.",
+    "labelTooLong": "The name of a price tier is too long (at most {{max}} characters).",
+    "priceRange": "Prices in a price tier must be between €0 and €100,000."
+  },
+  "cancellation": {
+    "stageFree": "free of charge",
+    "stageFee": "subject to a fee",
+    "stageTransfer": "transfer only",
+    "incomplete": "Incomplete cancellation policy.",
+    "unknownUnit": "Stage “{{stage}}”: unknown unit.",
+    "valueRange": "Stage “{{stage}}”: please enter a number between 0 and {{max}}.",
+    "unknownFeeType": "Unknown fee type.",
+    "feeRange": "The cancellation fee must be between 0 and 100% or a positive amount.",
+    "feeTooHigh": "The cancellation fee is too high."
+  },
+  "discount": {
+    "defaultLabel": "Discount",
+    "invalidData": "Invalid discount details.",
+    "optionGone": "This discount option no longer exists. Please reload the page.",
+    "notForCategory": "The discount “{{label}}” does not apply to this ticket type.",
+    "needsAccount": "The discount “{{label}}” is only available with a user account. Please log in first.",
+    "notForAccount": "The discount “{{label}}” is not enabled for your account.",
+    "codeMissing": "The matching discount code for the discount “{{label}}” is missing.",
+    "registerWithout": "{{problem}} You can still register without the discount “{{label}}”.",
+    "reasonRequired": "Please explain why you are entitled to the discount “{{label}}”.",
+    "reasonTooLong": "The reason given for the discount “{{label}}” is too long (at most {{max}} characters).",
+    "codeExpired": "This discount code has expired.",
+    "codeUsedUp": "This discount code has already been redeemed as many times as it allows.",
+    "codeUnknown": "This discount code does not exist.",
+    "codeNotForAccount": "This discount code is not enabled for your account.",
+    "codeTooLong": "The discount code of “{{label}}” is too long (at most {{max}} characters).",
+    "codeDuplicate": "The discount code “{{code}}” is used more than once. Each code may belong to only one discount option."
+  },
+  "age": {
+    "invalidBirthDate": "Please enter a valid date of birth.",
+    "tooYoung": "This event has a minimum age of {{minAge}}. You will be {{age}} when the event starts."
+  },
+  "form": {
+    "address": "Address",
+    "importantInfo": "Important information",
+    "characterName": "Character name",
+    "characterGroup": "Group",
+    "characterType": "Character type",
+    "characterDescription": "Character description",
+    "characterImage": "Character image"
+  }
+}

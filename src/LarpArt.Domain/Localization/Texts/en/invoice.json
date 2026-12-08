@@ -1,0 +1,16 @@
+{
+  "bookingNotFound": "Booking not found.",
+  "notEnabledForParticipants": "Not enabled.",
+  "line": {
+    "cashSurcharge": "Cash payment surcharge",
+    "deposit": "Deposit (refundable)"
+  },
+  "paymentMethodOnSite": "Payment on site (check-in)",
+  "error": {
+    "invoicesDisabled": "Invoices are not enabled.",
+    "receiptsDisabled": "Receipts are not enabled.",
+    "noIssuer": "Please enter the invoice issuer under Settings → Tickets first.",
+    "notInvoiceable": "An invoice is only available for confirmed bookings.",
+    "nothingPaid": "No payment has been received for this booking yet."
+  }
+}

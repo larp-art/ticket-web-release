@@ -1,0 +1,22 @@
+{
+  "nameRequired": "Please enter a name.",
+  "nameTooLong": "The name is too long.",
+  "nameTooLongMax": "The name is too long ({{max}} characters at most).",
+  "camp": {
+    "colorInvalid": "Invalid colour code (expected #rrggbb).",
+    "symbolUnknown": "Unknown symbol."
+  },
+  "distribution": {
+    "imageFormat": "This format is not supported. JPG, PNG, GIF and WebP are allowed.",
+    "roomNotFound": "Room not found.",
+    "slotInvalid": "Invalid slot index.",
+    "slotTaken": "This place is already taken.",
+    "plotGone": "This pitch no longer exists on the plan.",
+    "plotFull": "This pitch is full."
+  },
+  "location": {
+    "none": "No location assigned.",
+    "editRightRequired": "You need the right to edit locations for this.",
+    "eventHasNone": "The event has no location. Enter it in the event first."
+  }
+}

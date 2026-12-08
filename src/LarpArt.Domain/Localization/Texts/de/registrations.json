@@ -1,0 +1,67 @@
+{
+  "maintenance": "Anmeldungen sind wegen Wartungsarbeiten derzeit nicht möglich.",
+  "requiredField": "Bitte das Pflichtfeld „{{field}}“ ausfüllen.",
+  "eventEnded": "Diese Veranstaltung ist vorbei, eine Anmeldung ist nicht mehr möglich.",
+  "termsRequired": "Bitte bestätige die AGB.",
+  "invitationOnly": "Diese Veranstaltung ist nur auf Einladung zugänglich. Deine E-Mail-Adresse ist nicht auf der Einladungsliste.",
+  "duplicate": "Eine Anmeldung mit diesen Daten existiert bereits für diese Veranstaltung.",
+  "characterImage": "Charakterbild: {{message}}",
+  "ticketInactive": "Dieses Ticket ist nicht mehr aktiv.",
+  "category": {
+    "gone": "Diese Ticketart gibt es nicht mehr. Bitte lade die Seite neu.",
+    "goneInEvent": "Diese Ticketart gibt es in der Veranstaltung nicht (mehr). Bitte lade die Seite neu.",
+    "soldOut": "Die Kategorie „{{category}}“ ist ausgebucht.",
+    "overbookingNotAllowed": "Die Kategorie „{{category}}“ ist voll ({{occupied}}/{{capacity}}). Überbuchen dürfen nur Admin, Eventmanager und Eventadmins."
+  },
+  "status": {
+    "invalid": "Ungültiger Status.",
+    "invalidValue": "Ungültiger Status: {{status}}"
+  },
+  "payment": {
+    "amountMissing": "Betrag fehlt.",
+    "operationInvalid": "Die Vorgangskennung ist ungültig.",
+    "operationMismatch": "Diese Vorgangskennung gehört zu einer anderen Zahlung (andere Anmeldung oder anderer Betrag).",
+    "noRecipient": "Kein Zahlungstemplate mit IBAN oder PayPal konfiguriert.",
+    "nothingToPay": "Für dieses Ticket ist nichts zu zahlen (0 €).",
+    "emailRequired": "E-Mail-Adresse erforderlich."
+  },
+  "lateFee": {
+    "alreadyApplied": "Der Zuschlag ist schon angewendet.",
+    "notDue": "Für diese Anmeldung ist kein Zuschlag fällig."
+  },
+  "character": {
+    "changedMeanwhile": "Inzwischen gibt es eine neue Änderung. Bitte sieh dir den Verlauf noch einmal an.",
+    "changedByOrganisers": "Orga",
+    "specialCharacter": "Sondercharakter"
+  },
+  "transfer": {
+    "linkInvalid": "Der Link zur Ticketübernahme ist ungültig oder wurde schon benutzt.",
+    "closed": "Dieses Ticket kann nicht mehr übertragen werden.",
+    "noneOpen": "Für dieses Ticket ist keine Übertragung offen.",
+    "deadlinePassed": "Die Frist für eine Übertragung ist abgelaufen.",
+    "earlierLinkStillValid": "{{message}} Ein schon verschickter Link gilt weiter.",
+    "doneSubject": "Dein Ticket für {{event}} wurde übernommen",
+    "doneGreeting": "Hallo {{firstName}},",
+    "doneBody": "{{who}} hat dein Ticket für <strong>{{event}}</strong> übernommen. Dein bisheriges Ticket ist damit nicht mehr gültig.",
+    "organisersSubjectPending": "Ticketübernahme wartet auf Bestätigung – {{event}}",
+    "organisersSubjectDone": "Ticket übertragen – {{event}}",
+    "organisersBody": "{{who}} übernimmt das Ticket{{number}} von {{from}} für <strong>{{event}}</strong>.",
+    "organisersPending": "Das neue Ticket steht auf „Offen“. Mit dem Bestätigen übernimmt es Zahlung und Zusatzbuchungen, das alte wird „Übertragen“.",
+    "organisersDone": "Das neue Ticket hat Zahlung und Zusatzbuchungen übernommen, das alte steht auf „Übertragen“. Rabatte des alten Tickets gelten nicht mit."
+  },
+  "mailLabel": {
+    "transferDone": "Ticket übernommen — {{from}} an {{to}}",
+    "transfer": "Ticketübernahme — {{from}} an {{to}}",
+    "applicationRequired": "Bewerbung erforderlich — {{name}}",
+    "applicationRequested": "Bewerbung angefordert — {{name}}",
+    "confirmationAgain": "Anmeldebestätigung (erneut) — {{name}}",
+    "paymentRequest": "Zahlungsaufforderung — {{name}}",
+    "paymentRequestTest": "[TEST] Zahlungsaufforderung — {{name}}",
+    "paymentRequestSample": "[TEST] Zahlungsaufforderung Max Mustermann — {{event}}",
+    "lateFeePaymentRequest": "Zahlungsaufforderung Spätzahlerzuschlag — {{name}}",
+    "deleted": "Anmeldung entfernt — {{name}}"
+  },
+  "export": {
+    "fileName": "anmeldungen-{{slug}}-{{date}}.xlsx"
+  }
+}

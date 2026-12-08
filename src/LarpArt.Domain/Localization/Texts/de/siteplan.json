@@ -1,0 +1,25 @@
+{
+  "template": {
+    "nameLength": "Bitte einen Namen mit höchstens {{max}} Zeichen eingeben.",
+    "noPlanSaved": "Für dieses Areal ist noch kein Plan gespeichert.",
+    "replaceForbidden": "Diese Vorlage kannst du nicht ersetzen. Bitte wähle einen anderen Namen."
+  },
+  "document": {
+    "unknownFormat": "Unbekanntes Planformat.",
+    "invalidSize": "Ungültige Plangröße.",
+    "invalidScale": "Ungültiger Maßstab.",
+    "invalidSettings": "Ungültige Planeinstellungen.",
+    "incomplete": "Der Plan ist unvollständig.",
+    "tooManyShapes": "Der Plan hat zu viele Elemente (höchstens {{max}}).",
+    "invalidShapes": "Der Plan enthält ungültige Elemente."
+  },
+  "shape": {
+    "unknownKind": "Unbekannte Art eines Elements.",
+    "nameTooLong": "Ein Name ist zu lang (höchstens {{max}} Zeichen).",
+    "pointCount": "Ein Element hat zu wenige oder zu viele Punkte.",
+    "invalidPoints": "Ein Element hat ungültige Punkte.",
+    "invalidRotation": "Ein Element hat eine ungültige Drehung.",
+    "invalidWayWidth": "Ein Weg hat eine ungültige Breite.",
+    "invalidCapacity": "Ungültige Platzzahl."
+  }
+}

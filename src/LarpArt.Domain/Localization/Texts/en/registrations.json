@@ -1,0 +1,67 @@
+{
+  "maintenance": "Registrations are currently not possible due to maintenance work.",
+  "requiredField": "Please fill in the required field “{{field}}”.",
+  "eventEnded": "This event is over; registration is no longer possible.",
+  "termsRequired": "Please accept the terms and conditions.",
+  "invitationOnly": "This event is by invitation only. Your e-mail address is not on the invitation list.",
+  "duplicate": "A registration with these details already exists for this event.",
+  "characterImage": "Character image: {{message}}",
+  "ticketInactive": "This ticket is no longer active.",
+  "category": {
+    "gone": "This ticket type no longer exists. Please reload the page.",
+    "goneInEvent": "This ticket type does not exist in the event (any more). Please reload the page.",
+    "soldOut": "The category “{{category}}” is sold out.",
+    "overbookingNotAllowed": "The category “{{category}}” is full ({{occupied}}/{{capacity}}). Only admins, event managers and event admins may overbook."
+  },
+  "status": {
+    "invalid": "Invalid status.",
+    "invalidValue": "Invalid status: {{status}}"
+  },
+  "payment": {
+    "amountMissing": "Amount missing.",
+    "operationInvalid": "The operation ID is invalid.",
+    "operationMismatch": "This operation ID belongs to a different payment (different registration or different amount).",
+    "noRecipient": "No payment template with an IBAN or PayPal has been configured.",
+    "nothingToPay": "There is nothing to pay for this ticket (€0).",
+    "emailRequired": "E-mail address required."
+  },
+  "lateFee": {
+    "alreadyApplied": "The surcharge has already been applied.",
+    "notDue": "No surcharge is due for this registration."
+  },
+  "character": {
+    "changedMeanwhile": "There has been a new change in the meantime. Please look at the history again.",
+    "changedByOrganisers": "Organisers",
+    "specialCharacter": "Special character"
+  },
+  "transfer": {
+    "linkInvalid": "The ticket transfer link is invalid or has already been used.",
+    "closed": "This ticket can no longer be transferred.",
+    "noneOpen": "There is no open transfer for this ticket.",
+    "deadlinePassed": "The deadline for a transfer has passed.",
+    "earlierLinkStillValid": "{{message}} A link that has already been sent remains valid.",
+    "doneSubject": "Your ticket for {{event}} has been taken over",
+    "doneGreeting": "Hello {{firstName}},",
+    "doneBody": "{{who}} has taken over your ticket for <strong>{{event}}</strong>. Your previous ticket is therefore no longer valid.",
+    "organisersSubjectPending": "Ticket transfer awaiting confirmation – {{event}}",
+    "organisersSubjectDone": "Ticket transferred – {{event}}",
+    "organisersBody": "{{who}} is taking over ticket{{number}} from {{from}} for <strong>{{event}}</strong>.",
+    "organisersPending": "The new ticket is set to “Open”. Once confirmed, it takes over the payment and add-ons, and the old one becomes “Transferred”.",
+    "organisersDone": "The new ticket has taken over the payment and add-ons; the old one is set to “Transferred”. Discounts on the old ticket are not carried over."
+  },
+  "mailLabel": {
+    "transferDone": "Ticket taken over — {{from}} to {{to}}",
+    "transfer": "Ticket transfer — {{from}} to {{to}}",
+    "applicationRequired": "Application required — {{name}}",
+    "applicationRequested": "Application requested — {{name}}",
+    "confirmationAgain": "Registration confirmation (resent) — {{name}}",
+    "paymentRequest": "Payment request — {{name}}",
+    "paymentRequestTest": "[TEST] Payment request — {{name}}",
+    "paymentRequestSample": "[TEST] Payment request Max Mustermann — {{event}}",
+    "lateFeePaymentRequest": "Payment request late payment surcharge — {{name}}",
+    "deleted": "Registration removed — {{name}}"
+  },
+  "export": {
+    "fileName": "registrations-{{slug}}-{{date}}.xlsx"
+  }
+}

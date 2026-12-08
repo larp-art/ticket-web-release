@@ -1,0 +1,25 @@
+{
+  "template": {
+    "nameLength": "Please enter a name of at most {{max}} characters.",
+    "noPlanSaved": "No plan has been saved for this site yet.",
+    "replaceForbidden": "You cannot replace this template. Please choose a different name."
+  },
+  "document": {
+    "unknownFormat": "Unknown plan format.",
+    "invalidSize": "Invalid plan size.",
+    "invalidScale": "Invalid scale.",
+    "invalidSettings": "Invalid plan settings.",
+    "incomplete": "The plan is incomplete.",
+    "tooManyShapes": "The plan has too many elements ({{max}} at most).",
+    "invalidShapes": "The plan contains invalid elements."
+  },
+  "shape": {
+    "unknownKind": "Unknown kind of element.",
+    "nameTooLong": "A name is too long ({{max}} characters at most).",
+    "pointCount": "An element has too few or too many points.",
+    "invalidPoints": "An element has invalid points.",
+    "invalidRotation": "An element has an invalid rotation.",
+    "invalidWayWidth": "A path has an invalid width.",
+    "invalidCapacity": "Invalid number of places."
+  }
+}

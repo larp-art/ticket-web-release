@@ -1,0 +1,79 @@
+{
+  "hub": {
+    "alreadyConnected": "This hub is already connected.",
+    "nameLength": "Name: 1–100 characters",
+    "noneConfigured": "No location hub has been set up (Settings → Locations)."
+  },
+  "address": {
+    "format": "Hub address: e.g. https://larp-locations.eu (without a path, key optional as ?key=…)",
+    "httpsRequired": "The hub address must start with https://",
+    "unknownParameter": "Unknown parameter “{{name}}” in the hub address (allowed: key)"
+  },
+  "key": {
+    "missing": "No API key stored. The key is issued by the hub's admin (there under “Applications”).",
+    "rejected": "The hub does not know this API key or has blocked it. Please get a valid key from the hub's admin and store it here.",
+    "required": "Please enter an API key.",
+    "invalidFormat": "This is not an Exchange Hub API key (it starts with “ehk_”)."
+  },
+  "access": {
+    "disabled": "{{hub}} is switched off (Settings → Location).",
+    "noKey": "No API key has been stored for {{hub}} yet (Settings → Location).",
+    "keyPending": "{{hub}} has not approved the API key yet.",
+    "none": "No access to {{hub}}."
+  },
+  "error": {
+    "noAccess": "No access to the hub.",
+    "accessMissing": "No access to the hub",
+    "hubResponds": "Hub responds {{status}}: {{error}}",
+    "namedResponds": "{{hub}} responds {{status}}: {{error}}",
+    "hubUnreachable": "Hub cannot be reached: {{error}}",
+    "namedUnreachable": "{{hub}} cannot be reached: {{error}}",
+    "rejectedByHub": "Rejected by the hub: {{error}}",
+    "invalid": "invalid",
+    "noErrorText": "no error text"
+  },
+  "push": {
+    "pulledReportThere": "This location was taken over from a hub. Please report changes there in the info field.",
+    "pulledNotPushed": "Locations taken over from a hub are not pushed.",
+    "floorPlanFileName": "Floor plan {{area}}"
+  },
+  "release": {
+    "notSupported": "Handover to the hub: the hub does not support it yet (from Exchange Hub 0.6.0). Until then the entry stays there unchanged.",
+    "failed": "Handover to the hub: hub responds {{status}}: {{error}}"
+  },
+  "withdraw": {
+    "failed": "Withdrawal: hub responds {{status}}: {{error}}"
+  },
+  "historize": {
+    "notSupported": "{{hub}} does not support subordinating versions yet (from Exchange Hub 0.7.0)."
+  },
+  "pull": {
+    "decideEachField": "Please decide for every field that differs.",
+    "ownLocation": "This location is one of your own; it cannot be overwritten with a record from the hub.",
+    "notFoundAtHub": "This location does not exist at {{hub}} (any more).",
+    "unexpectedResponse": "{{hub}}: unexpected response",
+    "removedAtHub": "This location has been removed at {{hub}}.",
+    "tooManyRedirects": "{{hub}}: too many redirects (merged entries)"
+  },
+  "variant": {
+    "pulledLocation": "This location itself comes from the hub. Extended versions exist for your own, pushed locations.",
+    "notFound": "This version does not exist for this location (any more).",
+    "notVariant": "This is not an extended version.",
+    "nameSuffix": "(version by {{by}})"
+  },
+  "version": {
+    "notFound": "This version does not exist for this location (any more)."
+  },
+  "display": {
+    "areaSummary": "{{name}}: {{rooms}} rooms, {{beds}} places",
+    "areaSummaryWithPlan": "{{name}}: {{rooms}} rooms, {{beds}} places + floor plan"
+  },
+  "defaults": {
+    "locationName": "Location",
+    "areaName": "Area {{number}}",
+    "roomName": "Room {{number}}",
+    "fileName": "File",
+    "linkWebsite": "Website",
+    "linkBooking": "Booking"
+  }
+}

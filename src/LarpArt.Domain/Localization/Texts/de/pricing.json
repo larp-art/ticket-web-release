@@ -1,0 +1,63 @@
+{
+  "item": {
+    "priceLocked": "Preis festgeschrieben",
+    "ticketWithNote": "{{category}} ({{note}})",
+    "ticketUntil": "{{category}} (bei Zahlung bis {{date}})",
+    "ticketStageUntil": "{{category}} ({{stage}}, bei Zahlung bis {{date}})",
+    "addonCancellationFee": "Stornogebühr Zusatzbuchungen",
+    "discount": "Rabatt",
+    "discountWithLabel": "Rabatt: {{label}}",
+    "lateFee": "Spätzahlerzuschlag"
+  },
+  "stage": {
+    "regularPrice": "Normalpreis",
+    "until": "Preisstufe bis {{date}}",
+    "tooMany": "Höchstens {{max}} Preisstufen.",
+    "sameDay": "Zwei Preisstufen enden am selben Tag.",
+    "beforeEventStart": "Preisstufen müssen vor dem Veranstaltungsbeginn enden.",
+    "labelTooLong": "Die Bezeichnung einer Preisstufe ist zu lang (höchstens {{max}} Zeichen).",
+    "priceRange": "Preise einer Preisstufe müssen zwischen 0 und 100.000 € liegen."
+  },
+  "cancellation": {
+    "stageFree": "kostenfrei",
+    "stageFee": "gegen Gebühr",
+    "stageTransfer": "nur Übertragung",
+    "incomplete": "Unvollständige Storno-Staffel.",
+    "unknownUnit": "Stufe „{{stage}}“: unbekannte Einheit.",
+    "valueRange": "Stufe „{{stage}}“: Bitte eine Zahl zwischen 0 und {{max}} angeben.",
+    "unknownFeeType": "Unbekannte Gebührenart.",
+    "feeRange": "Die Stornogebühr muss zwischen 0 und 100 % liegen bzw. ein positiver Betrag sein.",
+    "feeTooHigh": "Die Stornogebühr ist zu hoch."
+  },
+  "discount": {
+    "defaultLabel": "Rabatt",
+    "invalidData": "Ungültige Angaben zum Rabatt.",
+    "optionGone": "Diese Rabattoption gibt es nicht mehr. Bitte lade die Seite neu.",
+    "notForCategory": "Der Rabatt „{{label}}“ gilt nicht für diese Ticketart.",
+    "needsAccount": "Den Rabatt „{{label}}“ gibt es nur mit Benutzerkonto. Bitte melde dich vorher an.",
+    "notForAccount": "Der Rabatt „{{label}}“ ist für dein Konto nicht freigegeben.",
+    "codeMissing": "Für den Rabatt „{{label}}“ fehlt der passende Rabattcode.",
+    "registerWithout": "{{problem}} Ohne den Rabatt „{{label}}“ kannst du dich trotzdem anmelden.",
+    "reasonRequired": "Bitte begründe, warum dir der Rabatt „{{label}}“ zusteht.",
+    "reasonTooLong": "Die Begründung zum Rabatt „{{label}}“ ist zu lang (höchstens {{max}} Zeichen).",
+    "codeExpired": "Dieser Rabattcode ist abgelaufen.",
+    "codeUsedUp": "Dieser Rabattcode ist schon so oft eingelöst, wie er gilt.",
+    "codeUnknown": "Diesen Rabattcode gibt es nicht.",
+    "codeNotForAccount": "Dieser Rabattcode ist für dein Konto nicht freigegeben.",
+    "codeTooLong": "Der Rabattcode von „{{label}}“ ist zu lang (höchstens {{max}} Zeichen).",
+    "codeDuplicate": "Der Rabattcode „{{code}}“ ist mehrfach vergeben. Jeder Code darf nur bei einer Rabattoption stehen."
+  },
+  "age": {
+    "invalidBirthDate": "Bitte ein gültiges Geburtsdatum angeben.",
+    "tooYoung": "Für diese Veranstaltung gilt ein Mindestalter von {{minAge}} Jahren. Zum Veranstaltungsbeginn bist du {{age}}."
+  },
+  "form": {
+    "address": "Adresse",
+    "importantInfo": "Wichtige Informationen",
+    "characterName": "Charaktername",
+    "characterGroup": "Gruppe",
+    "characterType": "Charaktertyp",
+    "characterDescription": "Charakterbeschreibung",
+    "characterImage": "Charakterbild"
+  }
+}

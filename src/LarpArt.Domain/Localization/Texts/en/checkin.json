@@ -1,0 +1,93 @@
+{
+  "format": {
+    "shortDateTime": "d MMM HH:mm"
+  },
+  "status": {
+    "deleted": "deleted",
+    "Pending": "received",
+    "Confirmed": "confirmed",
+    "Waitlisted": "waiting list",
+    "Paid": "paid",
+    "PartialPayment": "part payment",
+    "Cancelled": "cancelled",
+    "Transferred": "transferred"
+  },
+  "access": {
+    "adminRequired": "Only admins may show all events.",
+    "passwordLoginRequired": "You need to sign in with your password for this.",
+    "noEventRights": "You are not allowed to check in any ticket type for this event."
+  },
+  "device": {
+    "nameRequired": "Please enter a device name (100 characters at most).",
+    "notSignedIn": "Device not signed in.",
+    "unknown": "Unknown device.",
+    "revoked": "This device has been blocked.",
+    "sessionRequired": "The sign-in does not belong to this device — please sign in again."
+  },
+  "sync": {
+    "snapshotRequired": "Please reload the snapshot.",
+    "tooManyOperations": "{{max}} actions at most per upload."
+  },
+  "conflict": {
+    "alreadyResolved": "The conflict has already been resolved.",
+    "invalidAction": "The action must be \"apply\" or \"discard\".",
+    "cannotApply": "The action cannot be applied."
+  },
+  "operation": {
+    "clockInFuture": "The time of the action is in the future — please check the device's clock.",
+    "tooOld": "The action is older than one session (7 days) and is no longer accepted.",
+    "noSession": "This person was not signed in on the device at the time of the action.",
+    "badSignature": "The action is not validly signed — please unlock the app with your own PIN or sign in again.",
+    "ticketMissing": "Ticket missing.",
+    "unknown": "Unknown action “{{type}}”."
+  },
+  "permission": {
+    "app": "No permission for the check-in app.",
+    "checkIn": "No permission to check in this ticket type.",
+    "undoCheckIn": "No permission to undo check-ins.",
+    "payment": "No permission to take payments for this ticket type.",
+    "checkOut": "No permission to check out this ticket type.",
+    "edit": "No permission to edit this ticket.",
+    "manageRequired": "Only those who manage the ticket type may change the e-mail address and ticket type.",
+    "newCategory": "No permission for the new ticket type.",
+    "walkIn": "No permission for new registrations of this ticket type."
+  },
+  "ticket": {
+    "notFound": "Ticket not found.",
+    "notPaid": "The ticket has not been paid.",
+    "notPaidShort": "Ticket has not been paid.",
+    "invalid": "The ticket is not valid (status: {{status}}).",
+    "doubleCheckIn": "The ticket had already been checked in ({{time}}) — possibly used twice.",
+    "alreadyPaid": "The ticket had already been paid ({{amount}}).",
+    "statusChanged": "The status has changed ({{status}}).",
+    "notCheckedIn": "The ticket is not checked in.",
+    "alreadyCheckedOut": "The ticket has already been checked out.",
+    "alreadyCheckedOutWithDeposit": "Has already been checked out ({{time}}), deposit returned then: {{amount}}."
+  },
+  "payment": {
+    "amountMissing": "Amount missing.",
+    "amountMismatch": "{{paid}} was collected; according to the current price it would be {{expected}}."
+  },
+  "deposit": {
+    "returnRequired": "Please state how much of the deposit was returned.",
+    "returnRange": "Between 0 and {{max}} can be returned.",
+    "reasonRequired": "Please give a reason why part of the deposit is being kept."
+  },
+  "fields": {
+    "none": "No fields given.",
+    "notEditable": "The field “{{field}}” cannot be edited.",
+    "changedOnServer": "Changed on the server in the meantime: {{fields}}.",
+    "nameRequired": "First name and last name must not be empty."
+  },
+  "category": {
+    "unknown": "Unknown ticket type.",
+    "full": "The ticket type “{{category}}” is now full ({{occupied}}/{{capacity}})."
+  },
+  "walkIn": {
+    "dataMissing": "Details missing.",
+    "nameRequired": "First name and last name are required.",
+    "birthDateMissing": "Date of birth missing.",
+    "exists": "This registration already exists.",
+    "paymentRequired": "Check-in only with payment."
+  }
+}

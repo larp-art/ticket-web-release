@@ -1,0 +1,26 @@
+{
+  "request": {
+    "closed": "A transfer is not (or no longer) possible for this booking. Please contact the organisers.",
+    "nameRequired": "Please enter the name of the replacement.",
+    "emailRequired": "Please enter a valid e-mail address for the replacement.",
+    "sameEmail": "The replacement needs a different e-mail address from yours.",
+    "pendingApproval": "A takeover by a replacement is already waiting for confirmation by the organisers.",
+    "linkSent": "We have sent {{name}} a link. Your ticket remains valid until the takeover is complete."
+  },
+  "link": {
+    "invalid": "The link is invalid or has already been used.",
+    "noLongerPossible": "This ticket can no longer be transferred."
+  },
+  "note": {
+    "paymentMoved": "payment of € {{amount}} taken over"
+  },
+  "mail": {
+    "greeting": "Hello {{name}},",
+    "intro": "{{firstName}} {{lastName}} would like to transfer the ticket for <strong>{{event}}</strong> to you.",
+    "instructions": "To take it over, please fill in the registration form with your details:",
+    "linkText": "Take over ticket",
+    "untilSubmitted": "Until you submit the form, the ticket stays with the current holder. If you do not want to take over the ticket, you do not need to do anything.",
+    "subject": "Take over a ticket for {{event}}",
+    "label": "Ticket transfer requested — {{from}} to {{to}}"
+  }
+}

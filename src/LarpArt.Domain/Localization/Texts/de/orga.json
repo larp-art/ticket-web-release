@@ -1,0 +1,57 @@
+{
+  "prefs": {
+    "tooLarge": "Einstellungen zu groß."
+  },
+  "area": {
+    "unknownKind": "Unbekannte Art des Themenbereichs."
+  },
+  "titleRequired": "Titel ist ein Pflichtfeld.",
+  "item": {
+    "useUpload": "Dateien und Bilder bitte über den Upload anlegen.",
+    "noFile": "Keine Datei übergeben.",
+    "fileTooLarge": "Die Datei ist größer als 50 MB.",
+    "fileTypeNotAllowed": "Dateityp {{extension}} ist nicht erlaubt.",
+    "targetAreaNotFound": "Ziel-Themenbereich nicht gefunden.",
+    "fullUrlRequired": "Bitte eine vollständige Adresse mit http:// oder https:// angeben.",
+    "plannerBoardRequired": "Bitte ein Planer-Board auswählen.",
+    "textTooLong": "Der Text ist zu lang."
+  },
+  "diagram": {
+    "notDrawio": "Kein draw.io-Eintrag.",
+    "missingOrTooLarge": "Diagramm fehlt oder ist zu groß.",
+    "previewMustBePng": "Vorschau muss ein PNG sein.",
+    "previewCorrupt": "Vorschau ist beschädigt.",
+    "previewNotPng": "Vorschau ist kein PNG."
+  },
+  "finance": {
+    "csv": {
+      "header": "Datum;Art;Kategorie;Beschreibung;Gegenpartei;Betrag;Beleg",
+      "expense": "Ausgabe",
+      "income": "Einnahme",
+      "registrations": "Anmeldungen",
+      "registrationsLine": "{{title}} ({{count}} Anmeldungen, Soll {{expected}})",
+      "balance": "Saldo (Ist)",
+      "fileName": "finanzen_{{name}}.csv"
+    },
+    "kindInvalid": "Art muss Ausgabe oder Einnahme sein.",
+    "plannedNegative": "Der Planbetrag darf nicht negativ sein.",
+    "amountNotPositive": "Der Betrag muss größer als 0 sein.",
+    "descriptionRequired": "Beschreibung ist ein Pflichtfeld.",
+    "categoryMismatch": "Kategorie nicht gefunden oder passt nicht zur Art (Ausgabe/Einnahme).",
+    "receiptEmpty": "Der Beleg ist leer.",
+    "receiptTooLarge": "Der Beleg ist größer als 20 MB.",
+    "receiptType": "Belege bitte als PDF oder Bild hochladen."
+  },
+  "nameRequired": "Name ist ein Pflichtfeld.",
+  "roles": {
+    "portraitTooLarge": "Das Bild ist größer als 15 MB.",
+    "portraitType": "Bitte ein Bild (JPG, PNG, WebP, GIF) hochladen.",
+    "typeInvalid": "Typ muss SC oder NSC sein.",
+    "summaryTooLong": "Die Beschreibung ist zu lang.",
+    "registrationNotInArea": "Die Anmeldung gehört zu keiner Veranstaltung dieses Bereichs.",
+    "relationSameCharacter": "Eine Verstrickung braucht zwei verschiedene Charaktere.",
+    "relationKindUnknown": "Unbekannte Art der Verstrickung.",
+    "relationLabelRequired": "Bitte die Verstrickung beschreiben (z.B. \"Bruder von\").",
+    "characterNotFound": "Charakter nicht gefunden."
+  }
+}

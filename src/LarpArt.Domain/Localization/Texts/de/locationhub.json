@@ -1,0 +1,79 @@
+{
+  "hub": {
+    "alreadyConnected": "Dieser Hub ist schon angebunden.",
+    "nameLength": "Name: 1–100 Zeichen",
+    "noneConfigured": "Kein Location-Hub eingerichtet (Einstellungen → Locations)."
+  },
+  "address": {
+    "format": "Adresse des Hubs: z.B. https://larp-locations.eu (ohne Pfad, Schlüssel optional als ?key=…)",
+    "httpsRequired": "Adresse des Hubs muss mit https:// beginnen",
+    "unknownParameter": "Unbekannter Parameter „{{name}}“ in der Hub-Adresse (erlaubt: key)"
+  },
+  "key": {
+    "missing": "Kein API-Schlüssel hinterlegt. Den Schlüssel vergibt der Admin des Hubs (dort unter „Anwendungen“).",
+    "rejected": "Der Hub kennt diesen API-Schlüssel nicht oder hat ihn gesperrt. Bitte beim Admin des Hubs einen gültigen Schlüssel holen und hier hinterlegen.",
+    "required": "Bitte einen API-Schlüssel eingeben.",
+    "invalidFormat": "Das ist kein API-Schlüssel eines Exchange Hubs (beginnt mit „ehk_“)."
+  },
+  "access": {
+    "disabled": "{{hub}} ist abgeschaltet (Einstellungen → Location).",
+    "noKey": "Für {{hub}} ist noch kein API-Schlüssel hinterlegt (Einstellungen → Location).",
+    "keyPending": "{{hub}} hat den API-Schlüssel noch nicht freigegeben.",
+    "none": "Kein Zugang zu {{hub}}."
+  },
+  "error": {
+    "noAccess": "Kein Zugang zum Hub.",
+    "accessMissing": "Zugang zum Hub fehlt",
+    "hubResponds": "Hub antwortet {{status}}: {{error}}",
+    "namedResponds": "{{hub}} antwortet {{status}}: {{error}}",
+    "hubUnreachable": "Hub nicht erreichbar: {{error}}",
+    "namedUnreachable": "{{hub}} ist nicht erreichbar: {{error}}",
+    "rejectedByHub": "Vom Hub abgelehnt: {{error}}",
+    "invalid": "ungültig",
+    "noErrorText": "ohne Fehlertext"
+  },
+  "push": {
+    "pulledReportThere": "Diese Location ist von einem Hub übernommen. Änderungen bitte dort im Infofeld melden.",
+    "pulledNotPushed": "Übernommene Locations werden nicht gepusht.",
+    "floorPlanFileName": "Grundriss {{area}}"
+  },
+  "release": {
+    "notSupported": "Übergabe an den Hub: Der Hub kennt sie noch nicht (ab Exchange Hub 0.6.0). Der Eintrag bleibt dort bis dahin unverändert.",
+    "failed": "Übergabe an den Hub: Hub antwortet {{status}}: {{error}}"
+  },
+  "withdraw": {
+    "failed": "Zurückziehen: Hub antwortet {{status}}: {{error}}"
+  },
+  "historize": {
+    "notSupported": "{{hub}} kennt das Unterordnen noch nicht (ab Exchange Hub 0.7.0)."
+  },
+  "pull": {
+    "decideEachField": "Bitte bei jedem abweichenden Feld entscheiden.",
+    "ownLocation": "Diese Location ist eine eigene; sie lässt sich nicht mit einem Datensatz des Hubs überschreiben.",
+    "notFoundAtHub": "Diese Location gibt es bei {{hub}} nicht (mehr).",
+    "unexpectedResponse": "{{hub}}: unerwartete Antwort",
+    "removedAtHub": "Diese Location wurde bei {{hub}} entfernt.",
+    "tooManyRedirects": "{{hub}}: zu viele Weiterleitungen (zusammengeführte Einträge)"
+  },
+  "variant": {
+    "pulledLocation": "Diese Location kommt selbst vom Hub. Erweiterte Fassungen gibt es zu eigenen, gepushten Locations.",
+    "notFound": "Diese Fassung gibt es zu dieser Location nicht (mehr).",
+    "notVariant": "Das ist keine erweiterte Fassung.",
+    "nameSuffix": "(Fassung von {{by}})"
+  },
+  "version": {
+    "notFound": "Diese Version gibt es zu dieser Location nicht (mehr)."
+  },
+  "display": {
+    "areaSummary": "{{name}}: {{rooms}} Räume, {{beds}} Plätze",
+    "areaSummaryWithPlan": "{{name}}: {{rooms}} Räume, {{beds}} Plätze + Grundriss"
+  },
+  "defaults": {
+    "locationName": "Location",
+    "areaName": "Areal {{number}}",
+    "roomName": "Raum {{number}}",
+    "fileName": "Datei",
+    "linkWebsite": "Website",
+    "linkBooking": "Buchung"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "template": {
+    "defaultName": "Neue Infomail",
+    "copyName": "{{name}} (Kopie)",
+    "notFound": "Template nicht gefunden."
+  },
+  "blocks": {
+    "shared": "Gemeinsame Blöcke"
+  },
+  "noSubject": "(ohne Betreff)",
+  "test": {
+    "noAccountEmail": "Keine E-Mail-Adresse im Konto.",
+    "subject": "[Test] {{subject}}",
+    "label": "Infomail-Test — {{name}}"
+  },
+  "send": {
+    "nobodySelected": "Keine Personen ausgewählt.",
+    "label": "Infomail — {{firstName}} {{lastName}}"
+  },
+  "preview": {
+    "noContent": "(Kein Inhalt für diesen Tickettyp)",
+    "emptyBody": "Für diesen Tickettyp enthält die Mail keinen Block."
+  },
+  "sample": {
+    "firstName": "Anna",
+    "lastName": "Mustermann",
+    "address": "Musterstraße 1, 12345 Berlin",
+    "event": "SommerLARP 2026",
+    "eventSubtitle": "Im Reich der Schatten",
+    "eventLocation": "Burg Waldenstein",
+    "ticketType": "Spielerticket",
+    "characterName": "Elara Mondlicht",
+    "characterType": "Waldläufer",
+    "characterGroup": "Die Freien",
+    "assignedGroup": "Gruppe Nord",
+    "assignedRoom": "Zimmer 7"
+  },
+  "autoSentNote": "Diese Nachricht wurde automatisch versendet."
+}

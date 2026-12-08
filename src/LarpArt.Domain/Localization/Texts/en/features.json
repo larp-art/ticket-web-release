@@ -1,0 +1,22 @@
+{
+  "ticketTypePermissionMatrix": {
+    "name": "Ticket type permission matrix",
+    "description": "Role-based permissions per participant category (view, confirm, manage applications, mark as paid, cancel) via the “Permissions” button of each category in the event detail view. Disabling only hides the button — permissions already granted remain in effect unchanged."
+  },
+  "participantCategorySpecificInfo": {
+    "name": "Specific ticket information",
+    "description": "Additional question per participant category (e.g. tent dimensions, room preference) in the registration form. Disabling only hides the input field in the category management — additional questions already stored are still asked in the registration form."
+  },
+  "languageSwitcherFrontend": {
+    "name": "Language switcher (public site)",
+    "description": "DE/EN flag switcher in the public navbar. Off by default — the site remains technically bilingual, but consistently shows the language last chosen or given by the browser until the addon is activated."
+  },
+  "languageSwitcherBackend": {
+    "name": "Language switcher (admin area)",
+    "description": "DE/EN flag switcher in the admin navbar. Off by default, independent of the switcher on the public site."
+  },
+  "orgaArea": {
+    "name": "Organisers’ area",
+    "description": "Internal workspace for the organising team (menu item “Orga” in the admin area): topic areas with documents, links, files and flowcharts, finances (budget, entries with receipt, income from registrations) and roles view. Access additionally via the rights “Organisers’ area” and “Organisers’ finances” in the roles matrix. Off by default — disabling locks the area for everyone, the data is kept."
+  }
+}

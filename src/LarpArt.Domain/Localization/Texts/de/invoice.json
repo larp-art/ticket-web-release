@@ -1,0 +1,16 @@
+{
+  "bookingNotFound": "Buchung nicht gefunden.",
+  "notEnabledForParticipants": "Nicht freigegeben.",
+  "line": {
+    "cashSurcharge": "Barzahlerzuschlag",
+    "deposit": "Kaution (erstattungsfähig)"
+  },
+  "paymentMethodOnSite": "Zahlung vor Ort (Check-In)",
+  "error": {
+    "invoicesDisabled": "Rechnungen sind nicht aktiviert.",
+    "receiptsDisabled": "Quittungen sind nicht aktiviert.",
+    "noIssuer": "Bitte zuerst den Rechnungssteller unter Einstellungen → Tickets eintragen.",
+    "notInvoiceable": "Eine Rechnung gibt es erst für bestätigte Buchungen.",
+    "nothingPaid": "Für diese Buchung ist noch keine Zahlung eingegangen."
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "booking": {
+    "notFound": "Buchung nicht gefunden.",
+    "closed": "An dieser Buchung lässt sich nichts mehr ändern.",
+    "inactiveCancelled": "Diese Buchung ist storniert und lässt sich nicht mehr ändern.",
+    "inactiveTransferred": "Diese Buchung wurde übertragen und lässt sich nicht mehr ändern."
+  },
+  "payment": {
+    "ticketReference": "Ticket #{{number}}",
+    "nothingOpen": "Für diese Buchung ist gerade keine Zahlung offen.",
+    "noPaymentData": "Für diese Buchung sind keine Zahlungsdaten hinterlegt. Bitte wende dich an die Orga.",
+    "justSent": "Die Zahlungsdaten wurden gerade erst verschickt. Schau in dein Postfach (auch in den Spam-Ordner) oder versuche es in ein paar Minuten noch einmal."
+  },
+  "character": {
+    "closed": "Die Charakterdaten lassen sich nicht (mehr) ändern.",
+    "changed": "Die Angaben wurden inzwischen geändert. Bitte prüfe den aktuellen Stand.",
+    "typeNotOffered": "Dieser Charaktertyp steht nicht zur Auswahl.",
+    "nameTooLong": "Der Charaktername ist zu lang (höchstens {{max}} Zeichen).",
+    "groupTooLong": "Der Gruppenname ist zu lang (höchstens {{max}} Zeichen).",
+    "descriptionTooLong": "Die Beschreibung ist zu lang (höchstens {{max}} Zeichen).",
+    "field": {
+      "name": "Charaktername",
+      "group": "Gruppe",
+      "type": "Charaktertyp",
+      "description": "Charakterbeschreibung"
+    },
+    "requiredField": "Bitte das Pflichtfeld „{{label}}“ ausfüllen."
+  },
+  "characterType": {
+    "applicationAccepted": "Deine Bewerbung wurde angenommen, der Charaktertyp lässt sich hier nicht mehr ändern.",
+    "onlyAfterRejection": "Der Charaktertyp lässt sich hier nur nach einer abgelehnten Bewerbung ändern."
+  },
+  "mailLabel": {
+    "applicationRequired": "Bewerbung erforderlich — {{name}}",
+    "addonPaymentRequest": "Zahlungsaufforderung (Nachbuchung) — {{name}}",
+    "accessCodesRequested": "Zugangscodes angefordert — {{name}}",
+    "dataExportRequested": "DSGVO-Auskunft angefordert — {{name}}",
+    "paymentDataRequested": "Zahlungsdaten neu angefordert — {{name}}"
+  },
+  "cancellation": {
+    "termsChanged": "Die Stornobedingungen haben sich inzwischen geändert. Bitte lade die Seite neu.",
+    "closedTransferPossible": "Stornieren ist nicht mehr möglich. Du kannst das Ticket aber noch an eine Ersatzperson übertragen.",
+    "deadlinePassed": "Die Stornofrist ist abgelaufen. Storno nur noch über die Orga.",
+    "cancelledFree": "Buchung wurde kostenfrei storniert.",
+    "cancelledWithFee": "Buchung wurde storniert (Stornogebühr {{fee}}).",
+    "cancelled": "Buchung wurde storniert."
+  },
+  "addon": {
+    "notAvailable": "Zusatzbuchung nicht verfügbar.",
+    "alreadyBooked": "Bereits gebucht.",
+    "specialTerms": "Für diese Zusatzbuchung gelten besondere Stornokonditionen. Bitte wende dich an die Orga.",
+    "notCancellable": "Diese Zusatzbuchung ist nicht stornierbar.",
+    "bookedLater": "{{name}} (nachgebucht)"
+  },
+  "dataExport": {
+    "recentlyRequested": "Du hast deine Daten vor Kurzem schon angefordert. Schau in dein Postfach oder versuche es in einer Stunde noch einmal.",
+    "linkExpired": "Der Link ist abgelaufen oder wurde schon benutzt."
+  },
+  "mail": {
+    "linkOnlyInSentMail": "(Link nur in der verschickten Mail)"
+  },
+  "upload": {
+    "tooLarge": "Die Datei ist zu groß ({{size}} MB). Erlaubt sind höchstens {{max}} MB."
+  }
+}

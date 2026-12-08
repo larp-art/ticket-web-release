@@ -1,0 +1,8 @@
+{
+  "money": "{{amount}} €",
+  "date": "d MMM yyyy",
+  "dateTime": "d MMM yyyy HH:mm",
+  "time": "HH:mm",
+  "yes": "Yes",
+  "no": "No"
+}

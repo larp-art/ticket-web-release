@@ -1,0 +1,18 @@
+{
+  "registration": {
+    "Pending": "Eingegangen",
+    "Confirmed": "Bestätigt",
+    "Waitlisted": "Warteliste",
+    "Paid": "Bezahlt",
+    "PartialPayment": "Teilzahlung",
+    "Cancelled": "Storniert",
+    "Transferred": "Übertragen"
+  },
+  "application": {
+    "Pending": "Ausstehend (wird geprüft)",
+    "Admitted": "✓ Zugelassen",
+    "AcceptedOpen": "✓ Angenommen, Zulassung offen",
+    "Rejected": "✗ Abgelehnt",
+    "Missing": "Noch nicht eingereicht"
+  }
+}

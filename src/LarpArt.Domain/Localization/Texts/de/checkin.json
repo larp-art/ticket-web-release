@@ -1,0 +1,93 @@
+{
+  "format": {
+    "shortDateTime": "dd.MM. HH:mm 'Uhr'"
+  },
+  "status": {
+    "deleted": "gelöscht",
+    "Pending": "eingegangen",
+    "Confirmed": "bestätigt",
+    "Waitlisted": "Warteliste",
+    "Paid": "bezahlt",
+    "PartialPayment": "Teilzahlung",
+    "Cancelled": "storniert",
+    "Transferred": "übertragen"
+  },
+  "access": {
+    "adminRequired": "Alle Veranstaltungen anzeigen dürfen nur Admins.",
+    "passwordLoginRequired": "Dafür ist eine Anmeldung mit Passwort nötig.",
+    "noEventRights": "Für diese Veranstaltung darfst du keine Ticketart einchecken."
+  },
+  "device": {
+    "nameRequired": "Bitte einen Gerätenamen (max. 100 Zeichen) angeben.",
+    "notSignedIn": "Gerät nicht angemeldet.",
+    "unknown": "Gerät unbekannt.",
+    "revoked": "Dieses Gerät wurde gesperrt.",
+    "sessionRequired": "Anmeldung gehört nicht zu diesem Gerät — bitte neu anmelden."
+  },
+  "sync": {
+    "snapshotRequired": "Bitte den Snapshot neu laden.",
+    "tooManyOperations": "Höchstens {{max}} Aktionen pro Übertragung."
+  },
+  "conflict": {
+    "alreadyResolved": "Der Konflikt wurde bereits gelöst.",
+    "invalidAction": "Aktion muss \"apply\" oder \"discard\" sein.",
+    "cannotApply": "Die Aktion kann nicht angewendet werden."
+  },
+  "operation": {
+    "clockInFuture": "Der Zeitpunkt der Aktion liegt in der Zukunft — bitte die Uhr des Geräts prüfen.",
+    "tooOld": "Die Aktion ist älter als eine Sitzung (7 Tage) und wird nicht mehr angenommen.",
+    "noSession": "Diese Person war zum Zeitpunkt der Aktion nicht auf dem Gerät angemeldet.",
+    "badSignature": "Die Aktion ist nicht gültig signiert — bitte in der App mit der eigenen PIN entsperren bzw. neu anmelden.",
+    "ticketMissing": "Ticket fehlt.",
+    "unknown": "Unbekannte Aktion „{{type}}“."
+  },
+  "permission": {
+    "app": "Keine Berechtigung für die Check-In-App.",
+    "checkIn": "Keine Berechtigung, diese Ticketart einzuchecken.",
+    "undoCheckIn": "Keine Berechtigung, Check-Ins zurückzunehmen.",
+    "payment": "Keine Berechtigung, für diese Ticketart Zahlungen anzunehmen.",
+    "checkOut": "Keine Berechtigung, diese Ticketart auszuchecken.",
+    "edit": "Keine Berechtigung, dieses Ticket zu bearbeiten.",
+    "manageRequired": "E-Mail-Adresse und Ticketart darf nur ändern, wer die Ticketart verwaltet.",
+    "newCategory": "Keine Berechtigung für die neue Ticketart.",
+    "walkIn": "Keine Berechtigung für Neuanmeldungen dieser Ticketart."
+  },
+  "ticket": {
+    "notFound": "Ticket nicht gefunden.",
+    "notPaid": "Das Ticket ist nicht bezahlt.",
+    "notPaidShort": "Ticket ist nicht bezahlt.",
+    "invalid": "Das Ticket ist nicht gültig (Status: {{status}}).",
+    "doubleCheckIn": "Das Ticket war bereits eingecheckt ({{time}}) — möglicherweise doppelt genutzt.",
+    "alreadyPaid": "Das Ticket war bereits bezahlt ({{amount}}).",
+    "statusChanged": "Der Status hat sich geändert ({{status}}).",
+    "notCheckedIn": "Das Ticket ist nicht eingecheckt.",
+    "alreadyCheckedOut": "Das Ticket ist bereits ausgecheckt.",
+    "alreadyCheckedOutWithDeposit": "Wurde bereits ausgecheckt ({{time}}), Kaution dabei: {{amount}} zurück."
+  },
+  "payment": {
+    "amountMissing": "Betrag fehlt.",
+    "amountMismatch": "Kassiert wurden {{paid}}, laut aktuellem Preis wären es {{expected}}."
+  },
+  "deposit": {
+    "returnRequired": "Bitte angeben, wie viel Kaution zurückgegeben wurde.",
+    "returnRange": "Zurückgegeben werden können 0 bis {{max}}.",
+    "reasonRequired": "Bitte einen Grund angeben, warum Kaution einbehalten wird."
+  },
+  "fields": {
+    "none": "Keine Felder angegeben.",
+    "notEditable": "Feld „{{field}}“ ist nicht bearbeitbar.",
+    "changedOnServer": "Inzwischen auf dem Server geändert: {{fields}}.",
+    "nameRequired": "Vor- und Nachname dürfen nicht leer sein."
+  },
+  "category": {
+    "unknown": "Unbekannte Ticketart.",
+    "full": "Die Ticketart „{{category}}“ ist inzwischen voll ({{occupied}}/{{capacity}})."
+  },
+  "walkIn": {
+    "dataMissing": "Angaben fehlen.",
+    "nameRequired": "Vor- und Nachname sind Pflicht.",
+    "birthDateMissing": "Geburtsdatum fehlt.",
+    "exists": "Diese Anmeldung existiert bereits.",
+    "paymentRequired": "Einchecken nur mit Bezahlung."
+  }
+}

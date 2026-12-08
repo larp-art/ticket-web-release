@@ -1,0 +1,65 @@
+{
+  "booking": {
+    "notFound": "Booking not found.",
+    "closed": "This booking can no longer be changed.",
+    "inactiveCancelled": "This booking has been cancelled and can no longer be changed.",
+    "inactiveTransferred": "This booking has been transferred and can no longer be changed."
+  },
+  "payment": {
+    "ticketReference": "Ticket #{{number}}",
+    "nothingOpen": "There is currently no payment outstanding for this booking.",
+    "noPaymentData": "No payment details are available for this booking. Please contact the organisers.",
+    "justSent": "The payment details have only just been sent. Check your inbox (and your spam folder) or try again in a few minutes."
+  },
+  "character": {
+    "closed": "The character details can no longer be changed.",
+    "changed": "The details have been changed in the meantime. Please check the current version.",
+    "typeNotOffered": "This character type is not available.",
+    "nameTooLong": "The character name is too long (at most {{max}} characters).",
+    "groupTooLong": "The group name is too long (at most {{max}} characters).",
+    "descriptionTooLong": "The description is too long (at most {{max}} characters).",
+    "field": {
+      "name": "Character name",
+      "group": "Group",
+      "type": "Character type",
+      "description": "Character description"
+    },
+    "requiredField": "Please fill in the required field “{{label}}”."
+  },
+  "characterType": {
+    "applicationAccepted": "Your application has been accepted; the character type can no longer be changed here.",
+    "onlyAfterRejection": "The character type can only be changed here after an application has been rejected."
+  },
+  "mailLabel": {
+    "applicationRequired": "Application required — {{name}}",
+    "addonPaymentRequest": "Payment request (add-on booked later) — {{name}}",
+    "accessCodesRequested": "Access codes requested — {{name}}",
+    "dataExportRequested": "GDPR data export requested — {{name}}",
+    "paymentDataRequested": "Payment details requested again — {{name}}"
+  },
+  "cancellation": {
+    "termsChanged": "The cancellation terms have changed in the meantime. Please reload the page.",
+    "closedTransferPossible": "Cancelling is no longer possible. However, you can still transfer the ticket to a replacement.",
+    "deadlinePassed": "The cancellation deadline has passed. Cancellation is now only possible via the organisers.",
+    "cancelledFree": "The booking has been cancelled free of charge.",
+    "cancelledWithFee": "The booking has been cancelled (cancellation fee {{fee}}).",
+    "cancelled": "The booking has been cancelled."
+  },
+  "addon": {
+    "notAvailable": "Add-on not available.",
+    "alreadyBooked": "Already booked.",
+    "specialTerms": "Special cancellation terms apply to this add-on. Please contact the organisers.",
+    "notCancellable": "This add-on cannot be cancelled.",
+    "bookedLater": "{{name}} (booked later)"
+  },
+  "dataExport": {
+    "recentlyRequested": "You have already requested your data recently. Check your inbox or try again in an hour.",
+    "linkExpired": "The link has expired or has already been used."
+  },
+  "mail": {
+    "linkOnlyInSentMail": "(link only in the e-mail that was sent)"
+  },
+  "upload": {
+    "tooLarge": "The file is too large ({{size}} MB). The maximum allowed is {{max}} MB."
+  }
+}

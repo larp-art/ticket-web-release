@@ -1,0 +1,22 @@
+{
+  "nameRequired": "Bitte einen Namen eingeben.",
+  "nameTooLong": "Der Name ist zu lang.",
+  "nameTooLongMax": "Der Name ist zu lang (höchstens {{max}} Zeichen).",
+  "camp": {
+    "colorInvalid": "Ungültiger Farbcode (erwartet #rrggbb).",
+    "symbolUnknown": "Unbekanntes Symbol."
+  },
+  "distribution": {
+    "imageFormat": "Dieses Format wird nicht unterstützt. Erlaubt sind JPG, PNG, GIF und WebP.",
+    "roomNotFound": "Zimmer nicht gefunden.",
+    "slotInvalid": "Ungültiger Slot-Index.",
+    "slotTaken": "Dieser Platz ist bereits belegt.",
+    "plotGone": "Diesen Platz gibt es auf dem Plan nicht mehr.",
+    "plotFull": "Dieser Platz ist voll."
+  },
+  "location": {
+    "none": "Keine Location zugeordnet.",
+    "editRightRequired": "Dafür brauchst du das Recht, Locations zu bearbeiten.",
+    "eventHasNone": "Die Veranstaltung hat keine Location. Trage sie zuerst in der Veranstaltung ein."
+  }
+}

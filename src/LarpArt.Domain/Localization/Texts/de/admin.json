@@ -1,0 +1,91 @@
+{
+  "blacklist": {
+    "duplicate": "Diese Person steht schon auf der Blacklist.",
+    "nameRequired": "Vor- und Nachname sind Pflicht.",
+    "nameTooLong": "Name ist zu lang.",
+    "reasonRequired": "Bitte einen Grund angeben.",
+    "reasonTooLong": "Der Grund ist zu lang (höchstens 2000 Zeichen).",
+    "emailInvalid": "Die E-Mail-Adresse ist ungültig.",
+    "birthDateInvalid": "Das Geburtsdatum ist ungültig."
+  },
+  "eventAccess": {
+    "personExists": "Diese Person steht schon in der Liste.",
+    "accountNotAvailable": "Dieses Konto steht nicht mehr zur Auswahl. Bitte wähle noch einmal.",
+    "roleNotAllowed": "Diese Rolle kann nicht eingetragen werden.",
+    "roleExists": "Diese Rolle steht schon in der Liste.",
+    "entryExists": "Dieser Eintrag steht schon in der Liste.",
+    "adminOnly": "Diesen Eintrag kann nur ein Admin ändern.",
+    "rightRequired": "Bitte mindestens ein Recht wählen."
+  },
+  "settings": {
+    "maintenanceModeInvalid": "Ungültiger Wartungsmodus.",
+    "noFile": "Keine Datei angegeben.",
+    "fileTypeNotAllowedList": "Dateityp '{{extension}}' nicht erlaubt. Erlaubt: {{allowed}}",
+    "wholeNumberRequired": "Bitte eine ganze Zahl ab 0 angeben.",
+    "portRange": "Port muss zwischen 1 und 65535 liegen."
+  },
+  "users": {
+    "roleNotFound": "Rolle '{{role}}' existiert nicht.",
+    "cannotRemoveOwnAdmin": "Du kannst dir die Admin-Rolle nicht selbst entziehen. Das kann nur ein anderer Admin.",
+    "lastAdmin": "Das ist der einzige Admin-Account. Weise zuerst einer anderen Person die Admin-Rolle zu.",
+    "cannotDeleteSelf": "Du kannst dein eigenes Konto nicht löschen.",
+    "twoFactorResetNotice": "Ein Admin hat die Zwei-Faktor-Anmeldung deines Kontos zurückgesetzt. Du kannst sie unter „Mein Konto“ neu einrichten."
+  },
+  "roles": {
+    "nameRequired": "RoleName ist erforderlich.",
+    "exists": "Rolle existiert bereits.",
+    "scopeUnknown": "Unbekannte Zuständigkeit.",
+    "adminScopeFixed": "Die Rolle Admin ist immer für alle Veranstaltungen zuständig.",
+    "adminNotDeletable": "Die Admin-Rolle kann nicht gelöscht werden.",
+    "deleteFailed": "Die Rolle konnte nicht gelöscht werden, es wurde nichts geändert. Bitte lade die Seite neu und versuche es noch einmal."
+  },
+  "media": {
+    "fileTypeNotAllowed": "Dateityp '{{extension}}' nicht erlaubt.",
+    "nameEmpty": "Name darf nicht leer sein.",
+    "image": {
+      "unreadableAllowed": "Das Bild konnte nicht gelesen werden. Erlaubt sind JPG, PNG, GIF und WebP.",
+      "fileTooLarge": "Die Datei ist zu groß. Erlaubt sind höchstens {{max}} MB.",
+      "notAllowedFormat": "Kein Bild in einem erlaubten Format (JPG, PNG, GIF, WebP).",
+      "noSize": "Das Bild hat keine Größe.",
+      "unreadable": "Das Bild konnte nicht gelesen werden.",
+      "tooManyPixels": "Das Bild hat zu viele Bildpunkte ({{width}} × {{height}}). Erlaubt sind höchstens {{megapixels}} Megapixel und {{side}} Pixel je Seite. Bitte verkleinere es.",
+      "notGif": "Die Datei ist kein GIF."
+    }
+  },
+  "galleries": {
+    "slugExists": "Slug already exists",
+    "r2ConnectionError": "R2-Verbindungsfehler: {{type}}: {{message}}"
+  },
+  "pages": {
+    "slugTaken": "Slug bereits vergeben.",
+    "copyTitle": "{{title}} (Kopie)"
+  },
+  "legal": {
+    "pageGone": "Die gewählte Seite gibt es nicht (mehr). Bitte die Seite neu laden.",
+    "securityContactTooLong": "Der Sicherheitskontakt ist zu lang (höchstens {{max}} Zeichen).",
+    "securityContactInvalid": "Bitte als Sicherheitskontakt eine E-Mail-Adresse oder eine Adresse mit https:// angeben."
+  },
+  "paypal": {
+    "meNameInvalid": "Bitte einen gültigen PayPal.Me-Namen oder Link angeben (z.B. paypal.me/meinverein)."
+  },
+  "addons": {
+    "dock": {
+      "unknownEntry": "Unbekannter Eintrag: {{entries}}",
+      "unknownSlot": "{{key}}: unbekannte Stelle {{slots}}",
+      "displayInvalid": "{{key}}: display muss 'page' oder 'embedded' sein"
+    },
+    "backup": {
+      "pgDumpNotStarting": "pg_dump startet nicht",
+      "pgDumpTimeout": "pg_dump dauert zu lange"
+    }
+  },
+  "outbox": {
+    "changed": "Der Postausgang hat sich gerade geändert, zum Beispiel weil eine E-Mail verschickt wird. Bitte versuche es noch einmal."
+  },
+  "telemetry": {
+    "notSentNoLicense": "Nicht gesendet: keine Lizenz (kein gültiges Prüf-Token vom Lizenzserver).",
+    "serverAnswered": "larp-art.eu antwortet {{status}} {{reason}}",
+    "serverUnreachable": "larp-art.eu nicht erreichbar: {{message}}",
+    "tooOld": "Zu alt, wird nicht mehr nachgeliefert."
+  }
+}
