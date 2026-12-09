@@ -631,9 +631,3 @@ Die App selbst hat ein eigenes Repository (`Larp-Art-Desktop`) — hier die Serv
 - [ ] PDF-Ausgabe (Teilnehmerliste, Raumblätter) funktioniert
 
 ---
-
-## Hinweise
-
-- Alle Tests auf **https://testsystem.larp-art.eu** durchführen
-- Testdaten nicht auf Produktion übernehmen
-- Nach erfolgreichem Testdurchlauf: `deploy-sidequest` in GitLab manuell auslösen
