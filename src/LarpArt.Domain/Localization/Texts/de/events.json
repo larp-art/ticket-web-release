@@ -1,0 +1,69 @@
+{
+  "slugTaken": "Ein Event mit diesem Slug existiert bereits.",
+  "slugEmpty": "Slug darf nicht leer sein.",
+  "roleNotAllowed": "Für diese Rolle kannst du keine Veranstaltung anlegen.",
+  "negativeValues": "Negative Werte sind nicht erlaubt ({{where}}).",
+  "unknownPaymentPolicy": "Unbekanntes Zahlungskonzept.",
+  "cancellationPolicyInvalid": "Die Storno-Staffel der Veranstaltung ist ungültig.",
+  "unknownTicketCodeFormat": "Unbekannte Darstellung der Ticketkennung.",
+  "applicationsLimit": "Bewerbungen je Anmeldung: 1 bis {{max}}.",
+  "calendar": {
+    "name": "Veranstaltungen",
+    "fileName": "veranstaltungen.ics"
+  },
+  "feed": {
+    "title": "Veranstaltungen",
+    "titleWithSite": "{{site}} – Veranstaltungen",
+    "description": "Kommende Veranstaltungen",
+    "descriptionWithSite": "Kommende Veranstaltungen von {{site}}",
+    "dateFormat": "ddd, dd.MM.yyyy",
+    "dateTimeFormat": "ddd, dd.MM.yyyy HH:mm"
+  },
+  "copy": {
+    "title": "{{title}}-kopie"
+  },
+  "lateFee": {
+    "unknownTrigger": "Unbekannter Auslöser für den Spätzahlerzuschlag.",
+    "deadlineDateNeeded": "Für diesen Auslöser des Spätzahlerzuschlags bitte einen spätesten Zahlungseingang eintragen."
+  },
+  "reminder": {
+    "unknownMode": "Unbekannte Einstellung für die Erinnerungen.",
+    "daysRange": "Erinnerungen: bitte zwischen 1 und 60 Tagen vor dem Stufenende."
+  },
+  "paymentDue": {
+    "unknownMode": "Unbekannte Art des Zahlungsziels.",
+    "dateNeeded": "Bitte ein Datum für den spätesten Zahlungseingang eintragen.",
+    "negativeDays": "Die Tage für das Zahlungsziel dürfen nicht negativ sein."
+  },
+  "paymentMethod": {
+    "oneNeeded": "Bitte mindestens eine Zahlungsart wählen (Überweisung oder PayPal).",
+    "noneLeftForCategory": "Für die Ticketart „{{category}}“ bliebe keine Zahlungsart übrig. Bitte unter Zielkonten anpassen."
+  },
+  "invitation": {
+    "mailLabel": "event-invitation"
+  },
+  "addonCancellation": {
+    "unnamed": "Zusatzbuchung",
+    "named": "„{{name}}“",
+    "unknownMode": "{{name}}: unbekannte Storno-Art.",
+    "termsNeeded": "{{name}}: Bitte die besonderen Stornokonditionen eintragen.",
+    "termsTooLong": "{{name}}: Die Stornokonditionen sind zu lang (höchstens {{max}} Zeichen)."
+  },
+  "negative": {
+    "minAge": "Mindestalter",
+    "vat": "Mehrwertsteuer",
+    "lateFee": "Spätzahlerzuschlag",
+    "deposit": "Kaution",
+    "category": "Ticketart",
+    "categoryNamed": "Ticketart „{{name}}“",
+    "addon": "Zusatzbuchung",
+    "addonNamed": "Zusatzbuchung „{{name}}“",
+    "price": "{{name}}: Preis",
+    "places": "{{name}}: Plätze",
+    "cashSurcharge": "{{name}}: Barzahlerzuschlag",
+    "depositOf": "{{name}}: Kaution",
+    "lateFeeOf": "{{name}}: Spätzahlerzuschlag",
+    "discount": "Rabatt „{{label}}“",
+    "discountRedemptions": "Rabatt „{{label}}“: Einlösungen"
+  }
+}

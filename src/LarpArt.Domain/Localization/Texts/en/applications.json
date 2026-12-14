@@ -1,0 +1,44 @@
+{
+  "characterType": {
+    "nameRequired": "The name must not be empty."
+  },
+  "submit": {
+    "requiredFields": "E-mail and description are required.",
+    "pageOutdated": "This page is out of date; nothing has been saved. Please copy your text, reload the page and select the images again.",
+    "alreadyAdmitted": "One of your applications has been admitted; further changes are not possible.",
+    "limit": "You already have {{max}} applications under review; more are not possible."
+  },
+  "booking": {
+    "notFoundUseLink": "Booking not found. Please open the application via the link in your confirmation e-mail."
+  },
+  "notFound": "This application was not found.",
+  "decidedNoChange": "This application has already been decided and can no longer be changed.",
+  "image": {
+    "limit": "An application may have at most {{max}} images.",
+    "unsupported": "Image {{number}}: This format is not supported. JPG, PNG, GIF and WebP are allowed.",
+    "tooLarge": "Image {{number}} is too large ({{size}} MB). The maximum allowed is 15 MB per image.",
+    "withMessage": "Image {{number}}: {{message}}",
+    "unreadable": "Image {{number}} could not be read – the file is damaged or not an image."
+  },
+  "decidedNoWithdraw": "This application has already been decided and can no longer be withdrawn.",
+  "review": {
+    "invalidDecision": "Decision must be 'Accepted', 'Rejected' or 'Pending'.",
+    "admitNeedsAccepted": "Admitting is only possible together with 'Accepted'."
+  },
+  "admission": {
+    "notAccepted": "Only accepted applications can be admitted.",
+    "noBooking": "There is no registration for this application.",
+    "bookingDeleted": "This booking has been deleted.",
+    "otherAdmitted": "Another application has already been admitted for this registration. Withdraw its admission first.",
+    "categoryFull": "The ticket type “{{category}}” is full ({{occupied}}/{{capacity}}). To admit another application, free up a place or increase the number of places first."
+  },
+  "decision": {
+    "admitted": "Admitted",
+    "acceptedAndAdmitted": "Accepted and admitted",
+    "accepted": "Accepted",
+    "rejected": "Rejected"
+  },
+  "mailLabel": {
+    "decision": "Application: {{decision}} — {{name}}"
+  }
+}

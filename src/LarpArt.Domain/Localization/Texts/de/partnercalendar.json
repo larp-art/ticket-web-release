@@ -1,0 +1,21 @@
+{
+  "target": {
+    "exists": "Dieser Partner-Kalender ist schon eingetragen.",
+    "nameLength": "Name: 1–100 Zeichen"
+  },
+  "address": {
+    "format": "Adresse des Partners: z.B. https://hexer-charta.de (ohne Pfad)",
+    "httpsRequired": "Die Adresse des Partners muss mit https:// beginnen"
+  },
+  "key": {
+    "required": "Bitte den Schlüssel eintragen.",
+    "invalidFormat": "Das sieht nicht wie ein Schlüssel aus (16–200 Zeichen, ohne Leerzeichen).",
+    "missing": "Kein Schlüssel hinterlegt. Den Schlüssel vergibt der Admin des Partners für die Domain dieser Seite."
+  },
+  "error": {
+    "rejected": "Der Partner lehnt den Schlüssel ab oder die Domain ist dort nicht (mehr) freigeschaltet.",
+    "notFound": "Unter dieser Adresse gibt es keinen Partner-Kalender (Hexer-Charta ab Version 1.2.0 nötig).",
+    "status": "Der Partner antwortet mit Status {{status}}",
+    "unreachable": "Der Partner ist nicht erreichbar. Neuer Versuch folgt automatisch."
+  }
+}

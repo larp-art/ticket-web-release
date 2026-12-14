@@ -1,0 +1,564 @@
+AspNetRoleClaims|ClaimType|text|YES
+AspNetRoleClaims|ClaimValue|text|YES
+AspNetRoleClaims|Id|integer|NO
+AspNetRoleClaims|RoleId|uuid|NO
+AspNetRoles|ConcurrencyStamp|text|YES
+AspNetRoles|Id|uuid|NO
+AspNetRoles|Name|character varying|YES
+AspNetRoles|NormalizedName|character varying|YES
+AspNetUserClaims|ClaimType|text|YES
+AspNetUserClaims|ClaimValue|text|YES
+AspNetUserClaims|Id|integer|NO
+AspNetUserClaims|UserId|uuid|NO
+AspNetUserLogins|LoginProvider|text|NO
+AspNetUserLogins|ProviderDisplayName|text|YES
+AspNetUserLogins|ProviderKey|text|NO
+AspNetUserLogins|UserId|uuid|NO
+AspNetUserRoles|RoleId|uuid|NO
+AspNetUserRoles|UserId|uuid|NO
+AspNetUserTokens|LoginProvider|text|NO
+AspNetUserTokens|Name|text|NO
+AspNetUserTokens|UserId|uuid|NO
+AspNetUserTokens|Value|text|YES
+AspNetUsers|AccessFailedCount|integer|NO
+AspNetUsers|ConcurrencyStamp|text|YES
+AspNetUsers|CreatedAt|timestamp with time zone|NO
+AspNetUsers|EmailConfirmed|boolean|NO
+AspNetUsers|Email|character varying|YES
+AspNetUsers|FirstName|text|NO
+AspNetUsers|Id|uuid|NO
+AspNetUsers|LastName|text|NO
+AspNetUsers|LockoutEnabled|boolean|NO
+AspNetUsers|LockoutEnd|timestamp with time zone|YES
+AspNetUsers|MustChangePassword|boolean|NO
+AspNetUsers|NormalizedEmail|character varying|YES
+AspNetUsers|NormalizedUserName|character varying|YES
+AspNetUsers|PasswordHash|text|YES
+AspNetUsers|PhoneNumberConfirmed|boolean|NO
+AspNetUsers|PhoneNumber|text|YES
+AspNetUsers|SecurityStamp|text|YES
+AspNetUsers|TwoFactorEnabled|boolean|NO
+AspNetUsers|UnlimitedTickets|boolean|NO
+AspNetUsers|UserName|character varying|YES
+CharacterApplications|Category|text|NO
+CharacterApplications|CharacterType|text|NO
+CharacterApplications|CreatedAt|timestamp with time zone|NO
+CharacterApplications|Description|text|NO
+CharacterApplications|Email|text|NO
+CharacterApplications|Id|uuid|NO
+CharacterApplications|Image1Url|text|YES
+CharacterApplications|Image2Url|text|YES
+CharacterApplications|Image3Url|text|YES
+CharacterApplications|Name|text|NO
+CharacterApplications|RegistrationId|uuid|YES
+CharacterApplications|ReviewNote|text|YES
+CharacterApplications|Status|text|NO
+CharacterTypeOptions|Id|uuid|NO
+CharacterTypeOptions|Name|text|NO
+CharacterTypeOptions|RequiresApplication|boolean|NO
+CharacterTypeOptions|ShowInTickets|boolean|NO
+CharacterTypeOptions|SortOrder|integer|NO
+CheckInChanges|ChangedAt|timestamp with time zone|NO
+CheckInChanges|EventId|uuid|NO
+CheckInChanges|Id|bigint|NO
+CheckInChanges|RegistrationId|uuid|NO
+CheckInChanges|TxId|bigint|NO
+CheckInConflicts|Code|character varying|NO
+CheckInConflicts|CreatedAt|timestamp with time zone|NO
+CheckInConflicts|EventId|uuid|NO
+CheckInConflicts|Id|uuid|NO
+CheckInConflicts|Message|text|NO
+CheckInConflicts|OperationId|uuid|NO
+CheckInConflicts|RegistrationId|uuid|YES
+CheckInConflicts|ResolutionNote|text|YES
+CheckInConflicts|ResolvedAt|timestamp with time zone|YES
+CheckInConflicts|ResolvedByUserId|uuid|YES
+CheckInConflicts|ServerStateJson|text|YES
+CheckInConflicts|Status|character varying|NO
+CheckInDeviceSessions|DeviceId|uuid|NO
+CheckInDeviceSessions|ExpiresAt|timestamp with time zone|NO
+CheckInDeviceSessions|Id|uuid|NO
+CheckInDeviceSessions|IssuedAt|timestamp with time zone|NO
+CheckInDeviceSessions|SigningKey|text|NO
+CheckInDeviceSessions|UserId|uuid|NO
+CheckInDevices|CreatedAt|timestamp with time zone|NO
+CheckInDevices|CreatedByUserId|uuid|NO
+CheckInDevices|EventId|uuid|NO
+CheckInDevices|Id|uuid|NO
+CheckInDevices|LastSeenAt|timestamp with time zone|YES
+CheckInDevices|Name|character varying|NO
+CheckInDevices|RevokedAt|timestamp with time zone|YES
+CheckInDevices|SecretHash|character varying|NO
+CheckInOperations|ClientTime|timestamp with time zone|NO
+CheckInOperations|Code|character varying|YES
+CheckInOperations|DeviceId|uuid|NO
+CheckInOperations|EventId|uuid|NO
+CheckInOperations|Id|uuid|NO
+CheckInOperations|Message|text|YES
+CheckInOperations|Offline|boolean|NO
+CheckInOperations|PayloadJson|text|NO
+CheckInOperations|ReceivedAt|timestamp with time zone|NO
+CheckInOperations|RegistrationId|uuid|YES
+CheckInOperations|Result|character varying|NO
+CheckInOperations|Type|character varying|NO
+CheckInOperations|UploadedByUserId|uuid|YES
+CheckInOperations|UserId|uuid|NO
+DistributionAssignments|Id|uuid|NO
+DistributionAssignments|RegistrationId|uuid|NO
+DistributionAssignments|RoomId|uuid|NO
+DistributionAssignments|SlotIndex|integer|NO
+DistributionPositions|BackgroundImageUrl|text|YES
+DistributionPositions|EventId|uuid|NO
+DistributionPositions|Id|uuid|NO
+DistributionPositions|Name|text|NO
+DistributionPositions|SortOrder|integer|NO
+DistributionPositions|SourceAreaId|uuid|YES
+DistributionRooms|BedCount|integer|NO
+DistributionRooms|EventId|uuid|NO
+DistributionRooms|Id|uuid|NO
+DistributionRooms|Name|text|NO
+DistributionRooms|PositionDetail|text|YES
+DistributionRooms|PositionId|uuid|YES
+DistributionRooms|SortOrder|integer|NO
+DistributionRooms|SourceRoomId|uuid|YES
+DistributionRooms|X|double precision|YES
+DistributionRooms|Y|double precision|YES
+DownloadFiles|Category|text|NO
+DownloadFiles|ContentType|text|NO
+DownloadFiles|CreatedAt|timestamp with time zone|NO
+DownloadFiles|Description|text|YES
+DownloadFiles|FileName|text|NO
+DownloadFiles|FileSizeBytes|bigint|NO
+DownloadFiles|Id|uuid|NO
+DownloadFiles|IsPublished|boolean|NO
+DownloadFiles|SortOrder|integer|NO
+DownloadFiles|StoredName|text|NO
+DownloadFiles|Title|text|NO
+EmailOutbox|CreatedAt|timestamp with time zone|NO
+EmailOutbox|EmailType|text|YES
+EmailOutbox|Error|text|YES
+EmailOutbox|HtmlBody|text|NO
+EmailOutbox|Id|uuid|NO
+EmailOutbox|Label|text|NO
+EmailOutbox|RegistrationId|uuid|YES
+EmailOutbox|SentAt|timestamp with time zone|YES
+EmailOutbox|Status|text|NO
+EmailOutbox|Subject|text|NO
+EmailOutbox|To|text|NO
+EventAdditionalBookings|Description|text|YES
+EventAdditionalBookings|EventId|uuid|NO
+EventAdditionalBookings|Id|uuid|NO
+EventAdditionalBookings|IsAvailableForSelfService|boolean|NO
+EventAdditionalBookings|Name|text|NO
+EventAdditionalBookings|Price|numeric|YES
+EventAdditionalBookings|SortOrder|integer|NO
+EventAdditionalBookings|TotalCapacity|integer|YES
+EventContents|BodyEn|text|YES
+EventContents|Body|text|NO
+EventContents|ContentType|integer|NO
+EventContents|EventId|uuid|NO
+EventContents|Id|uuid|NO
+EventContents|IsPublished|boolean|NO
+EventContents|SortOrder|integer|NO
+EventContents|TitleEn|text|YES
+EventContents|Title|text|NO
+EventContents|UpdatedAt|timestamp with time zone|NO
+EventInvitations|Email|text|NO
+EventInvitations|EventId|uuid|NO
+EventInvitations|Id|uuid|NO
+EventInvitations|InvitationSent|boolean|NO
+EventInvitations|InvitedAt|timestamp with time zone|NO
+EventInvitations|SentAt|timestamp with time zone|YES
+EventParticipantCategories|Count|integer|YES
+EventParticipantCategories|DepositAmount|numeric|YES
+EventParticipantCategories|EventId|uuid|NO
+EventParticipantCategories|HasOnSitePaymentSurcharge|boolean|NO
+EventParticipantCategories|Id|uuid|NO
+EventParticipantCategories|InfoPrompt|text|YES
+EventParticipantCategories|Name|text|NO
+EventParticipantCategories|OnSitePaymentSurchargeAmount|numeric|YES
+EventParticipantCategories|PaymentRecipientId|uuid|YES
+EventParticipantCategories|Price|numeric|YES
+EventParticipantCategories|SortOrder|integer|NO
+Events|AccommodationEn|text|YES
+Events|Accommodation|text|YES
+Events|AgbFileName|text|YES
+Events|AgbUrl|text|YES
+Events|CateringEn|text|YES
+Events|Catering|text|YES
+Events|CharacterTypesJson|text|YES
+Events|CheckInCanCreateTickets|boolean|NO
+Events|CheckInCanEditTickets|boolean|NO
+Events|CreatedAt|timestamp with time zone|NO
+Events|DescriptionEn|text|YES
+Events|Description|text|YES
+Events|DiscountAmount|numeric|YES
+Events|DiscountEnabled|boolean|NO
+Events|DiscountLabel|text|YES
+Events|EndDate|timestamp with time zone|NO
+Events|FormSectionsJson|text|YES
+Events|HasDeposit|boolean|NO
+Events|HasTime|boolean|NO
+Events|HideCapacity|boolean|NO
+Events|Id|uuid|NO
+Events|IsInvitationOnly|boolean|NO
+Events|IsPublished|boolean|NO
+Events|IsSecret|boolean|NO
+Events|LocationId|uuid|YES
+Events|LocationNotesEn|text|YES
+Events|LocationNotes|text|YES
+Events|MinAge|integer|NO
+Events|ModuleConfigJson|text|YES
+Events|NoteEn|text|YES
+Events|Note|text|YES
+Events|PageSectionsJson|text|YES
+Events|PaymentDeadlineDate|timestamp with time zone|YES
+Events|PaymentDeadlineDays|integer|YES
+Events|PaymentDeadlineMode|text|NO
+Events|PaymentRecipientId|uuid|YES
+Events|RegistrationInfoEn|text|YES
+Events|RegistrationInfo|text|YES
+Events|ShowFreeSlots|boolean|NO
+Events|Slug|text|NO
+Events|StartDate|timestamp with time zone|NO
+Events|SubtitleEn|text|YES
+Events|Subtitle|text|YES
+Events|TargetAudienceEn|text|YES
+Events|TargetAudience|text|YES
+Events|TavernEn|text|YES
+Events|Tavern|text|YES
+Events|TicketCodeFormat|character varying|NO
+Events|TicketCodeInEmail|boolean|NO
+Events|TitleEn|text|YES
+Events|Title|text|NO
+Events|TotalCapacity|integer|YES
+Events|UniformDepositAmount|numeric|YES
+Events|VatPercent|numeric|YES
+Galleries|CoverImageKey|text|YES
+Galleries|CreatedAt|timestamp with time zone|NO
+Galleries|Description|text|YES
+Galleries|Id|uuid|NO
+Galleries|IsPublished|boolean|NO
+Galleries|R2Bucket|text|NO
+Galleries|R2Prefix|text|NO
+Galleries|Slug|text|NO
+Galleries|SortOrder|integer|NO
+Galleries|Title|text|NO
+GalleryImages|Caption|text|YES
+GalleryImages|CreatedAt|timestamp with time zone|NO
+GalleryImages|GalleryId|uuid|NO
+GalleryImages|Height|integer|YES
+GalleryImages|Id|uuid|NO
+GalleryImages|ObjectKey|text|NO
+GalleryImages|SortOrder|integer|NO
+GalleryImages|ThumbKey|text|YES
+GalleryImages|Width|integer|YES
+InfomailCategories|Id|uuid|NO
+InfomailCategories|Name|text|NO
+InfomailCategories|SortOrder|integer|NO
+InfomailItems|CategoryId|uuid|NO
+InfomailItems|DefaultContent|text|YES
+InfomailItems|Description|text|YES
+InfomailItems|Id|uuid|NO
+InfomailItems|Label|text|NO
+InfomailItems|RadioGroup|text|YES
+InfomailItems|SortOrder|integer|NO
+InfomailItems|Type|text|NO
+InfomailTemplateParts|CategoryId|uuid|NO
+InfomailTemplateParts|Id|uuid|NO
+InfomailTemplateParts|SelectedItemIds|text|NO
+InfomailTemplateParts|SortOrder|integer|NO
+InfomailTemplateParts|TemplateId|uuid|NO
+InfomailTemplateParts|TicketTypeFilter|text|YES
+InfomailTemplates|AssignedTicketTypes|text|YES
+InfomailTemplates|Id|uuid|NO
+InfomailTemplates|Name|text|NO
+InvitationTokens|CreatedAt|timestamp with time zone|NO
+InvitationTokens|CreatedByEmail|text|NO
+InvitationTokens|ExpiresAt|timestamp with time zone|NO
+InvitationTokens|Id|uuid|NO
+InvitationTokens|RestrictToEmail|text|YES
+InvitationTokens|Token|text|NO
+InvitationTokens|UsedAt|timestamp with time zone|YES
+InvitationTokens|UsedByEmail|text|YES
+LocationAreas|BackgroundImageUrl|text|YES
+LocationAreas|Id|uuid|NO
+LocationAreas|LocationId|uuid|NO
+LocationAreas|Name|text|NO
+LocationAreas|SortOrder|integer|NO
+LocationDocuments|ContentType|text|NO
+LocationDocuments|FileName|text|NO
+LocationDocuments|FileSizeBytes|bigint|NO
+LocationDocuments|Id|uuid|NO
+LocationDocuments|LocationId|uuid|NO
+LocationDocuments|StoredPath|text|NO
+LocationDocuments|UploadedAt|timestamp with time zone|NO
+LocationDocuments|UploadedByUserId|uuid|NO
+LocationLinks|Id|uuid|NO
+LocationLinks|LocationId|uuid|NO
+LocationLinks|Name|text|NO
+LocationLinks|Notes|text|YES
+LocationLinks|SortOrder|integer|NO
+LocationLinks|Url|text|NO
+LocationRooms|Capacity|integer|NO
+LocationRooms|Id|uuid|NO
+LocationRooms|LocationAreaId|uuid|NO
+LocationRooms|Name|text|NO
+LocationRooms|Notes|text|YES
+LocationRooms|SortOrder|integer|NO
+Locations|Address|text|YES
+Locations|CreatedAt|timestamp with time zone|NO
+Locations|Description|text|YES
+Locations|GoogleMapsUrl|text|YES
+Locations|Id|uuid|NO
+Locations|MaxCapacity|integer|YES
+Locations|Name|text|NO
+Locations|Types|integer|NO
+Orders|ConfirmedAt|timestamp with time zone|YES
+Orders|CreatedAt|timestamp with time zone|NO
+Orders|CreatedFromIp|text|NO
+Orders|Id|uuid|NO
+Orders|Status|integer|NO
+Orders|UserId|uuid|NO
+OrgaAreaEvents|AreaId|uuid|NO
+OrgaAreaEvents|EventId|uuid|NO
+OrgaAreas|Color|text|YES
+OrgaAreas|CreatedAt|timestamp with time zone|NO
+OrgaAreas|CreatedByUserId|uuid|YES
+OrgaAreas|Description|text|YES
+OrgaAreas|Id|uuid|NO
+OrgaAreas|Kind|text|NO
+OrgaAreas|SortOrder|integer|NO
+OrgaAreas|Title|text|NO
+OrgaAreas|UpdatedAt|timestamp with time zone|NO
+OrgaCharacters|AreaId|uuid|NO
+OrgaCharacters|CharacterType|text|NO
+OrgaCharacters|CreatedAt|timestamp with time zone|NO
+OrgaCharacters|Id|uuid|NO
+OrgaCharacters|Name|text|NO
+OrgaCharacters|PlayerEmail|text|YES
+OrgaCharacters|PlayerName|text|YES
+OrgaCharacters|PlayerNotes|text|YES
+OrgaCharacters|PlayerPhone|text|YES
+OrgaCharacters|PortraitContentType|text|YES
+OrgaCharacters|PortraitStoredName|text|YES
+OrgaCharacters|RegistrationId|uuid|YES
+OrgaCharacters|Role|text|YES
+OrgaCharacters|SortOrder|integer|NO
+OrgaCharacters|SummaryHtml|text|YES
+OrgaCharacters|UpdatedAt|timestamp with time zone|NO
+OrgaFinanceCategories|AreaId|uuid|NO
+OrgaFinanceCategories|Id|uuid|NO
+OrgaFinanceCategories|Kind|text|NO
+OrgaFinanceCategories|Name|text|NO
+OrgaFinanceCategories|PlannedAmount|numeric|YES
+OrgaFinanceCategories|SortOrder|integer|NO
+OrgaFinanceEntries|Amount|numeric|NO
+OrgaFinanceEntries|AreaId|uuid|NO
+OrgaFinanceEntries|CategoryId|uuid|YES
+OrgaFinanceEntries|Counterparty|text|YES
+OrgaFinanceEntries|CreatedAt|timestamp with time zone|NO
+OrgaFinanceEntries|CreatedByUserId|uuid|YES
+OrgaFinanceEntries|Date|timestamp with time zone|NO
+OrgaFinanceEntries|Description|text|NO
+OrgaFinanceEntries|Id|uuid|NO
+OrgaFinanceEntries|Kind|text|NO
+OrgaFinanceEntries|ReceiptContentType|text|YES
+OrgaFinanceEntries|ReceiptFileName|text|YES
+OrgaFinanceEntries|ReceiptStoredName|text|YES
+OrgaFinanceEntries|UpdatedAt|timestamp with time zone|NO
+OrgaItemUsages|ItemId|uuid|NO
+OrgaItemUsages|LastUsedAt|timestamp with time zone|NO
+OrgaItemUsages|UserId|uuid|NO
+OrgaItems|AreaId|uuid|NO
+OrgaItems|ContentType|text|YES
+OrgaItems|CreatedAt|timestamp with time zone|NO
+OrgaItems|CreatedByUserId|uuid|YES
+OrgaItems|Description|text|YES
+OrgaItems|DiagramXml|text|YES
+OrgaItems|FileName|text|YES
+OrgaItems|FileSizeBytes|bigint|YES
+OrgaItems|Id|uuid|NO
+OrgaItems|PlannerBoardId|uuid|YES
+OrgaItems|SortOrder|integer|NO
+OrgaItems|StoredName|text|YES
+OrgaItems|TextHtml|text|YES
+OrgaItems|Title|text|NO
+OrgaItems|Type|text|NO
+OrgaItems|UpdatedAt|timestamp with time zone|NO
+OrgaItems|UpdatedByUserId|uuid|YES
+OrgaItems|Url|text|YES
+OrgaRelations|CreatedAt|timestamp with time zone|NO
+OrgaRelations|FromCharacterId|uuid|NO
+OrgaRelations|Id|uuid|NO
+OrgaRelations|Kind|text|NO
+OrgaRelations|Label|text|NO
+OrgaRelations|Mutual|boolean|NO
+OrgaRelations|Notes|text|YES
+OrgaRelations|ToCharacterId|uuid|NO
+OrgaUserPrefs|PrefsJson|text|NO
+OrgaUserPrefs|UpdatedAt|timestamp with time zone|NO
+OrgaUserPrefs|UserId|uuid|NO
+Pages|ContentEn|text|YES
+Pages|Content|text|YES
+Pages|CreatedAt|timestamp with time zone|NO
+Pages|HeroImageOffsetY|integer|NO
+Pages|HeroImageUrl|text|YES
+Pages|Id|uuid|NO
+Pages|IsPublished|boolean|NO
+Pages|Layout|integer|NO
+Pages|NavUrl|text|YES
+Pages|PageClass|integer|NO
+Pages|ShowInFooter|boolean|NO
+Pages|ShowInNav|boolean|NO
+Pages|Slug|text|NO
+Pages|SortOrder|integer|NO
+Pages|TitleEn|text|YES
+Pages|Title|text|NO
+PaymentRecipients|Bank|text|YES
+PaymentRecipients|Bic|text|YES
+PaymentRecipients|Iban|text|NO
+PaymentRecipients|Id|uuid|NO
+PaymentRecipients|Kontoinhaber|text|NO
+PaymentRecipients|Name|text|NO
+PaymentRecipients|SortOrder|integer|NO
+RegistrationAddons|AdditionalBookingId|uuid|NO
+RegistrationAddons|CreatedAt|timestamp with time zone|NO
+RegistrationAddons|Id|uuid|NO
+RegistrationAddons|RegistrationId|uuid|NO
+RegistrationAddons|Status|text|NO
+RegistrationAddons|WaitlistPosition|integer|YES
+RegistrationFields|EventId|uuid|NO
+RegistrationFields|FieldType|text|NO
+RegistrationFields|Id|uuid|NO
+RegistrationFields|IsRequired|boolean|NO
+RegistrationFields|Label|text|NO
+RegistrationFields|OptionsJson|text|YES
+RegistrationFields|Placeholder|text|YES
+RegistrationFields|SortOrder|integer|NO
+Registrations|AdditionalBookingIdsJson|text|YES
+Registrations|Address|text|NO
+Registrations|AgbAccepted|boolean|NO
+Registrations|ApplicationRequestedAt|timestamp with time zone|YES
+Registrations|AssignedGroup|text|YES
+Registrations|AssignedRoom|text|YES
+Registrations|BirthDate|timestamp with time zone|NO
+Registrations|CategoryInfo|text|YES
+Registrations|CharacterDescription|text|YES
+Registrations|CharacterGroup|text|YES
+Registrations|CharacterImageUrl|text|YES
+Registrations|CharacterName|text|YES
+Registrations|CharacterType|text|YES
+Registrations|CheckInToken|uuid|NO
+Registrations|CheckedInAt|timestamp with time zone|YES
+Registrations|CheckedIn|boolean|NO
+Registrations|CheckedOutAt|timestamp with time zone|YES
+Registrations|CheckedOut|boolean|NO
+Registrations|CreatedAt|timestamp with time zone|NO
+Registrations|CryptCode|text|NO
+Registrations|CustomFieldAnswersJson|text|YES
+Registrations|DeletedAt|timestamp with time zone|YES
+Registrations|DepositNote|text|YES
+Registrations|DepositReturned|numeric|YES
+Registrations|DiscountAmount|numeric|YES
+Registrations|DiscountLabel|text|YES
+Registrations|Email|text|NO
+Registrations|EventId|uuid|NO
+Registrations|FirstName|text|NO
+Registrations|Id|uuid|NO
+Registrations|ImportantInfo|text|YES
+Registrations|IsDeleted|boolean|NO
+Registrations|LastName|text|NO
+Registrations|PaidAmount|numeric|YES
+Registrations|PaidDeposit|numeric|YES
+Registrations|PaidSurcharge|numeric|YES
+Registrations|ParticipantCategoryId|uuid|NO
+Registrations|Status|text|NO
+Registrations|TicketNumber|integer|YES
+Registrations|TransferNote|text|YES
+RoleConfigs|CanAccessOrga|boolean|NO
+RoleConfigs|CanCheckInAll|boolean|NO
+RoleConfigs|CanEditEvents|boolean|NO
+RoleConfigs|CanEditLocations|boolean|NO
+RoleConfigs|CanEditPages|boolean|NO
+RoleConfigs|CanEditPaymentRecipients|boolean|NO
+RoleConfigs|CanManageAllApplications|boolean|NO
+RoleConfigs|CanManageAllPayments|boolean|NO
+RoleConfigs|CanManageAllRegistrations|boolean|NO
+RoleConfigs|CanManageDistribution|boolean|NO
+RoleConfigs|CanManageInfomails|boolean|NO
+RoleConfigs|CanManageOrgaFinance|boolean|NO
+RoleConfigs|CanResolveCheckInConflicts|boolean|NO
+RoleConfigs|CanSeeAccessCode|boolean|NO
+RoleConfigs|CanSeeDashboard|boolean|NO
+RoleConfigs|CanUseCheckInApp|boolean|NO
+RoleConfigs|CanViewAll|boolean|NO
+RoleConfigs|Description|text|YES
+RoleConfigs|Id|uuid|NO
+RoleConfigs|IsBuiltIn|boolean|NO
+RoleConfigs|RoleName|text|NO
+SiteSettings|ApplicationExemptTypesJson|text|YES
+SiteSettings|AutoLogoffAbsoluteMinutes|integer|NO
+SiteSettings|AutoLogoffInactivityMinutes|integer|NO
+SiteSettings|AutoLogoffWarningSeconds|integer|NO
+SiteSettings|DefaultPaymentRecipientId|uuid|YES
+SiteSettings|DesignSettingsJson|text|YES
+SiteSettings|DisabledFeatureFlagsJson|text|YES
+SiteSettings|EmailConfigJson|text|YES
+SiteSettings|EmailFrom|text|YES
+SiteSettings|EmailHost|text|YES
+SiteSettings|EmailPasswordEncrypted|text|YES
+SiteSettings|EmailPort|integer|YES
+SiteSettings|EmailUsername|text|YES
+SiteSettings|FaviconUrl|text|YES
+SiteSettings|FooterLogoUrl|text|YES
+SiteSettings|GoogleAnalyticsId|text|YES
+SiteSettings|Id|uuid|NO
+SiteSettings|MaintenanceMode|text|NO
+SiteSettings|NavbarLogoUrl|text|YES
+SiteSettings|PaymentRequestTemplateJson|text|YES
+SiteSettings|ShareAllowPull|boolean|NO
+SiteSettings|ShareAllowPush|boolean|NO
+SiteSettings|SharePushApiKey|text|YES
+SiteSettings|ShareSourceUrl|text|NO
+SiteSettings|SiteName|text|YES
+SiteSettings|SiteUrl|text|NO
+SiteSettings|SocialLinksJson|text|YES
+TicketApplications|AdminNotes|text|YES
+TicketApplications|ApplicationText|text|YES
+TicketApplications|DecidedAt|timestamp with time zone|YES
+TicketApplications|FallbackStandardTicketTypeId|uuid|YES
+TicketApplications|Id|uuid|NO
+TicketApplications|PrimaryTicketTypeId|uuid|NO
+TicketApplications|ResultingTicketId|uuid|YES
+TicketApplications|SecondaryTicketTypeId|uuid|YES
+TicketApplications|Status|integer|NO
+TicketApplications|SubmittedAt|timestamp with time zone|NO
+TicketApplications|TicketTypeId|uuid|YES
+TicketApplications|UserId|uuid|NO
+TicketTypePermissions|CanCancel|boolean|NO
+TicketTypePermissions|CanCheckIn|boolean|NO
+TicketTypePermissions|CanConfirm|boolean|NO
+TicketTypePermissions|CanDoAll|boolean|NO
+TicketTypePermissions|CanManageApplications|boolean|NO
+TicketTypePermissions|CanMarkPaid|boolean|NO
+TicketTypePermissions|CanView|boolean|NO
+TicketTypePermissions|CategoryId|uuid|NO
+TicketTypePermissions|Id|uuid|NO
+TicketTypePermissions|RoleName|text|NO
+TicketTypes|Description|text|YES
+TicketTypes|EventId|uuid|NO
+TicketTypes|HasPrimarySecondaryChoice|boolean|NO
+TicketTypes|Id|uuid|NO
+TicketTypes|IsActive|boolean|NO
+TicketTypes|MaxPerUser|integer|NO
+TicketTypes|Name|text|NO
+TicketTypes|Price|numeric|NO
+TicketTypes|RequiresApplication|boolean|NO
+TicketTypes|TotalCapacity|integer|NO
+Tickets|Category|integer|NO
+Tickets|CreatedAt|timestamp with time zone|NO
+Tickets|Id|uuid|NO
+Tickets|OrderId|uuid|NO
+Tickets|TicketCode|text|YES
+Tickets|TicketTypeId|uuid|NO

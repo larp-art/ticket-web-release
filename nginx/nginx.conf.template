@@ -1,0 +1,109 @@
+events {
+    worker_connections 1024;
+}
+
+http {
+    include /etc/nginx/mime.types;
+    default_type application/octet-stream;
+
+    resolver 127.0.0.11 valid=30s ipv6=off;
+
+    # Echte Client-IP für Rate-Limits und Protokolle: X-Forwarded-For gilt nur, wenn die Verbindung von einem vertrauten
+    # Proxy kommt (TRUSTED_PROXIES, Standard: private Netze und Docker). Von dort wird von rechts nach links die erste
+    # nicht vertraute Adresse genommen; eine vom Client selbst mitgeschickte Angabe davor zählt nicht.
+    # real-ip.conf schreibt docker-entrypoint.sh beim Start.
+    include /etc/nginx/real-ip.conf;
+    real_ip_header X-Forwarded-For;
+    real_ip_recursive on;
+
+    server {
+        listen 80;
+        server_name _;
+
+        client_max_body_size 50M;
+
+        # Kein X-Frame-Options mehr — CSP frame-ancestors deckt dasselbe ab (und kann anders
+        # als X-Frame-Options gezielt einzelne fremde Domains erlauben, nicht nur SAMEORIGIN/
+        # DENY). EMBED_FRAME_ANCESTORS ist pro Deployment per .env gesetzt (leer = nur 'self',
+        # wie bisher praktisch nicht einbettbar); siehe docker-entrypoint.sh für die Ersetzung.
+        #
+        # frame-src 'self': ohne das würde jedes Addon-Admin-Widget (IPluginModule.
+        # AdminWidgetPath, per <iframe> in AddonWidgetPage.tsx eingebunden, siehe
+        # docs/addon-plugins.md) geblockt — frame-src fällt NICHT auf default-src 'self' zurück,
+        # sobald es einmal explizit gesetzt ist (hier ursprünglich nur für eingebettete
+        # Google-Maps-Standortkarten gedacht). Verifiziert 2026-09-16/17 am Shop-Addon
+        # (larp-art-tickets).
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+        # HSTS: wirkt nur, wenn die Seite über HTTPS ausgeliefert wird (Proxy mit TLS davor), über HTTP ignorieren Browser es.
+        # Ohne includeSubDomains, damit andere Subdomains der Orga nicht betroffen sind.
+        add_header Strict-Transport-Security "max-age=31536000" always;
+        # https://embed.diagrams.net: eingebetteter draw.io-Editor für Flowcharts im Orga-Bereich
+        # (OrgaDiagramPage). Ein selbst gehosteter Editor unter derselben Domain fällt unter 'self'.
+        # Google- und OpenStreetMap-Adressen: eingebettete Karte der Veranstaltungsseite. Welche davon die Seite wirklich lädt,
+        # stellt der Betreiber unter Einstellungen → Location ein (MapSettings); HERE WeGo ist nur ein Link.
+        # worker-src blob: Rechnungen/Quittungen entstehen im Browser (@react-pdf), das startet einen Web-Worker aus einer
+        # blob:-URL; ohne eigene Angabe gälte script-src, das blob: nicht erlaubt.
+        # script-src ohne 'unsafe-inline': Die Oberfläche lädt nur Skriptdateien. Eingeschleustes HTML (z. B. onerror=…) läuft
+        # damit nicht. Unter /api/ gilt eine eigene Fassung mit 'unsafe-inline', weil Addon-Widgets Inline-Skripte nutzen.
+        add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' data: blob:; frame-src 'self' https://embed.diagrams.net https://www.google.com https://maps.google.com https://maps.googleapis.com https://www.google.com/maps/ https://www.openstreetmap.org; frame-ancestors 'self' ${EMBED_FRAME_ANCESTORS}; form-action 'self'; base-uri 'self';" always;
+
+        location /api/ {
+            set $api_backend api:8080;
+            proxy_pass http://$api_backend;
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            # Nur die oben ermittelte Client-IP weitergeben, keine vom Client mitgeschickte Kette
+            proxy_set_header X-Forwarded-For $remote_addr;
+            # Eigene add_header-Zeilen ersetzen die des Servers, deshalb hier vollständig
+            add_header X-Content-Type-Options "nosniff" always;
+            add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+            add_header Strict-Transport-Security "max-age=31536000" always;
+            add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' data: blob:; frame-src 'self' https://embed.diagrams.net https://www.google.com https://maps.google.com https://maps.googleapis.com https://www.google.com/maps/ https://www.openstreetmap.org; frame-ancestors 'self' ${EMBED_FRAME_ANCESTORS}; form-action 'self'; base-uri 'self';" always;
+        }
+
+        # Hochgeladene Dateien: nie als Seite mit Skripten ausführen (sandbox), nicht einbetten lassen, Typ nicht raten
+        location ~* ^/uploads/.*\.pdf$ {
+            root /app;
+            add_header Cache-Control "no-store";
+            add_header Content-Disposition "attachment";
+            add_header X-Content-Type-Options "nosniff" always;
+            add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+            add_header Strict-Transport-Security "max-age=31536000" always;
+            add_header Content-Security-Policy "default-src 'none'; sandbox; frame-ancestors 'none'" always;
+        }
+
+        # Interne Orga-Ablage (Belege, Dateien, Bilder des Orga-Bereichs): nie direkt ausliefern — nur über die
+        # angemeldete API (/api/orga/...). ^~ hat Vorrang vor dem allgemeinen /uploads/-Block darunter.
+        location ^~ /uploads/_orga/ {
+            return 404;
+        }
+
+        # Dokumente von Locations: nur über die angemeldete API (/api/locations/...), immer als Download.
+        location ^~ /uploads/locations/ {
+            return 404;
+        }
+
+        # Download-Mediathek: nur über /api/downloads/{id}/file (nicht veröffentlichte Dateien bleiben verborgen).
+        location ^~ /uploads/_downloads/ {
+            return 404;
+        }
+
+        location /uploads/ {
+            alias /app/uploads/;
+            add_header Cache-Control "public, max-age=86400";
+            add_header X-Content-Type-Options "nosniff" always;
+            add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+            add_header Strict-Transport-Security "max-age=31536000" always;
+            # Bilder, Audio und Video funktionieren weiter (auch eingebettet auf der eigenen Seite); eine hochgeladene SVG- oder
+            # HTML-Datei, direkt aufgerufen, kann keine Skripte ausführen
+            add_header Content-Security-Policy "default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; sandbox; frame-ancestors 'self' ${EMBED_FRAME_ANCESTORS}" always;
+        }
+
+        location / {
+            set $fe_backend frontend;
+            proxy_pass http://$fe_backend;
+            proxy_set_header Host $host;
+        }
+    }
+}

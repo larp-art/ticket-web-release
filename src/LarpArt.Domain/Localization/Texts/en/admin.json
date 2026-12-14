@@ -1,0 +1,91 @@
+{
+  "blacklist": {
+    "duplicate": "This person is already on the blacklist.",
+    "nameRequired": "First and last name are required.",
+    "nameTooLong": "The name is too long.",
+    "reasonRequired": "Please give a reason.",
+    "reasonTooLong": "The reason is too long (2000 characters at most).",
+    "emailInvalid": "The e-mail address is invalid.",
+    "birthDateInvalid": "The date of birth is invalid."
+  },
+  "eventAccess": {
+    "personExists": "This person is already on the list.",
+    "accountNotAvailable": "This account is no longer available for selection. Please choose again.",
+    "roleNotAllowed": "This role cannot be added.",
+    "roleExists": "This role is already on the list.",
+    "entryExists": "This entry is already on the list.",
+    "adminOnly": "Only an admin can change this entry.",
+    "rightRequired": "Please choose at least one right."
+  },
+  "settings": {
+    "maintenanceModeInvalid": "Invalid maintenance mode.",
+    "noFile": "No file specified.",
+    "fileTypeNotAllowedList": "File type '{{extension}}' is not allowed. Allowed: {{allowed}}",
+    "wholeNumberRequired": "Please enter a whole number of 0 or more.",
+    "portRange": "The port must be between 1 and 65535."
+  },
+  "users": {
+    "roleNotFound": "Role '{{role}}' does not exist.",
+    "cannotRemoveOwnAdmin": "You cannot remove the admin role from yourself. Only another admin can do that.",
+    "lastAdmin": "This is the only admin account. Assign the admin role to another person first.",
+    "cannotDeleteSelf": "You cannot delete your own account.",
+    "twoFactorResetNotice": "An admin has reset the two-factor sign-in of your account. You can set it up again under “My account”."
+  },
+  "roles": {
+    "nameRequired": "RoleName is required.",
+    "exists": "The role already exists.",
+    "scopeUnknown": "Unknown responsibility.",
+    "adminScopeFixed": "The Admin role is always responsible for all events.",
+    "adminNotDeletable": "The Admin role cannot be deleted.",
+    "deleteFailed": "The role could not be deleted; nothing was changed. Please reload the page and try again."
+  },
+  "media": {
+    "fileTypeNotAllowed": "File type '{{extension}}' is not allowed.",
+    "nameEmpty": "The name must not be empty.",
+    "image": {
+      "unreadableAllowed": "The image could not be read. JPG, PNG, GIF and WebP are allowed.",
+      "fileTooLarge": "The file is too large. {{max}} MB at most are allowed.",
+      "notAllowedFormat": "Not an image in an allowed format (JPG, PNG, GIF, WebP).",
+      "noSize": "The image has no size.",
+      "unreadable": "The image could not be read.",
+      "tooManyPixels": "The image has too many pixels ({{width}} × {{height}}). {{megapixels}} megapixels and {{side}} pixels per side at most are allowed. Please make it smaller.",
+      "notGif": "The file is not a GIF."
+    }
+  },
+  "galleries": {
+    "slugExists": "Slug already exists",
+    "r2ConnectionError": "R2 connection error: {{type}}: {{message}}"
+  },
+  "pages": {
+    "slugTaken": "This slug is already taken.",
+    "copyTitle": "{{title}} (copy)"
+  },
+  "legal": {
+    "pageGone": "The selected page does not exist (any more). Please reload the page.",
+    "securityContactTooLong": "The security contact is too long ({{max}} characters at most).",
+    "securityContactInvalid": "Please enter an e-mail address or an address starting with https:// as the security contact."
+  },
+  "paypal": {
+    "meNameInvalid": "Please enter a valid PayPal.Me name or link (e.g. paypal.me/myclub)."
+  },
+  "addons": {
+    "dock": {
+      "unknownEntry": "Unknown entry: {{entries}}",
+      "unknownSlot": "{{key}}: unknown slot {{slots}}",
+      "displayInvalid": "{{key}}: display must be 'page' or 'embedded'"
+    },
+    "backup": {
+      "pgDumpNotStarting": "pg_dump does not start",
+      "pgDumpTimeout": "pg_dump is taking too long"
+    }
+  },
+  "outbox": {
+    "changed": "The outbox has just changed, for example because an e-mail is being sent. Please try again."
+  },
+  "telemetry": {
+    "notSentNoLicense": "Not sent: no licence (no valid verification token from the licence server).",
+    "serverAnswered": "larp-art.eu responds with {{status}} {{reason}}",
+    "serverUnreachable": "larp-art.eu cannot be reached: {{message}}",
+    "tooOld": "Too old, will no longer be delivered."
+  }
+}

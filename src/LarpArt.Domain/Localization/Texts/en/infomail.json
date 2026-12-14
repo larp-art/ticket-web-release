@@ -1,0 +1,39 @@
+{
+  "template": {
+    "defaultName": "New info mail",
+    "copyName": "{{name}} (copy)",
+    "notFound": "Template not found."
+  },
+  "blocks": {
+    "shared": "Shared blocks"
+  },
+  "noSubject": "(no subject)",
+  "test": {
+    "noAccountEmail": "The account has no e-mail address.",
+    "subject": "[Test] {{subject}}",
+    "label": "Info mail test — {{name}}"
+  },
+  "send": {
+    "nobodySelected": "Nobody selected.",
+    "label": "Info mail — {{firstName}} {{lastName}}"
+  },
+  "preview": {
+    "noContent": "(No content for this ticket type)",
+    "emptyBody": "The mail contains no block for this ticket type."
+  },
+  "sample": {
+    "firstName": "Anna",
+    "lastName": "Sample",
+    "address": "1 Sample Street, 12345 Berlin",
+    "event": "SummerLARP 2026",
+    "eventSubtitle": "In the Realm of Shadows",
+    "eventLocation": "Waldenstein Castle",
+    "ticketType": "Player ticket",
+    "characterName": "Elara Moonlight",
+    "characterType": "Ranger",
+    "characterGroup": "The Free",
+    "assignedGroup": "Group North",
+    "assignedRoom": "Room 7"
+  },
+  "autoSentNote": "This message was sent automatically."
+}

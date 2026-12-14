@@ -1,0 +1,14 @@
+# Build-Kontext der API (context: . in docker-compose.yml): nur der Code. Laufzeitordner und Geheimnisse bleiben draußen.
+# plugins/ wird zur Laufzeit eingehängt; darin liegt u.a. der Ordner des Server-Agents (InstanceManager, nur root lesbar),
+# an dem der Build sonst mit "permission denied" abbricht. secrets/ und .env gehören nicht in Build-Schichten.
+.git
+.env
+secrets/
+plugins/
+uploads/
+backups/
+frontend/
+**/bin/
+**/obj/
+**/node_modules/
+release/

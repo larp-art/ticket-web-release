@@ -1,0 +1,32 @@
+# .NET
+bin/
+obj/
+*.user
+.vs/
+*.suo
+
+# Secrets - NIEMALS committen
+.env
+nginx/ssl/
+
+# Docker-Compose-Secrets (siehe secrets/README.md) — nur die generierten Werte ignorieren,
+# README/.gitkeep bleiben getrackt, damit der leere Ordner im Repo existiert.
+secrets/*
+!secrets/README.md
+!secrets/.gitkeep
+
+# Node
+node_modules/
+frontend/dist/
+frontend/*.tsbuildinfo
+
+# Uploads (zur Laufzeit generiert)
+uploads/
+
+# Addon-DLLs (Merch-Shop, Infomail-Designer, ...) — separat gebaut, nicht Teil dieses Repos
+/plugins/
+
+# Rider / VSCode
+.idea/
+.vscode/
+*.swp

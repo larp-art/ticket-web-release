@@ -1,0 +1,69 @@
+{
+  "slugTaken": "An event with this slug already exists.",
+  "slugEmpty": "The slug must not be empty.",
+  "roleNotAllowed": "You cannot create an event for this role.",
+  "negativeValues": "Negative values are not allowed ({{where}}).",
+  "unknownPaymentPolicy": "Unknown payment concept.",
+  "cancellationPolicyInvalid": "The event's cancellation policy is invalid.",
+  "unknownTicketCodeFormat": "Unknown ticket code format.",
+  "applicationsLimit": "Applications per registration: 1 to {{max}}.",
+  "calendar": {
+    "name": "Events",
+    "fileName": "events.ics"
+  },
+  "feed": {
+    "title": "Events",
+    "titleWithSite": "{{site}} – Events",
+    "description": "Upcoming events",
+    "descriptionWithSite": "Upcoming events from {{site}}",
+    "dateFormat": "ddd, d MMM yyyy",
+    "dateTimeFormat": "ddd, d MMM yyyy HH:mm"
+  },
+  "copy": {
+    "title": "{{title}} (copy)"
+  },
+  "lateFee": {
+    "unknownTrigger": "Unknown trigger for the late payment surcharge.",
+    "deadlineDateNeeded": "For this late payment surcharge trigger, please enter a latest date for receipt of payment."
+  },
+  "reminder": {
+    "unknownMode": "Unknown setting for the reminders.",
+    "daysRange": "Reminders: please choose between 1 and 60 days before the end of the tier."
+  },
+  "paymentDue": {
+    "unknownMode": "Unknown type of payment due date.",
+    "dateNeeded": "Please enter a latest date for receipt of payment.",
+    "negativeDays": "The days for the payment due date must not be negative."
+  },
+  "paymentMethod": {
+    "oneNeeded": "Please choose at least one payment method (bank transfer or PayPal).",
+    "noneLeftForCategory": "The ticket type “{{category}}” would be left without a payment method. Please adjust this under target accounts."
+  },
+  "invitation": {
+    "mailLabel": "Event invitation"
+  },
+  "addonCancellation": {
+    "unnamed": "Add-on",
+    "named": "“{{name}}”",
+    "unknownMode": "{{name}}: unknown cancellation type.",
+    "termsNeeded": "{{name}}: Please enter the special cancellation terms.",
+    "termsTooLong": "{{name}}: The cancellation terms are too long (at most {{max}} characters)."
+  },
+  "negative": {
+    "minAge": "Minimum age",
+    "vat": "VAT",
+    "lateFee": "Late payment surcharge",
+    "deposit": "Deposit",
+    "category": "Ticket type",
+    "categoryNamed": "Ticket type “{{name}}”",
+    "addon": "Add-on",
+    "addonNamed": "Add-on “{{name}}”",
+    "price": "{{name}}: price",
+    "places": "{{name}}: places",
+    "cashSurcharge": "{{name}}: cash payment surcharge",
+    "depositOf": "{{name}}: deposit",
+    "lateFeeOf": "{{name}}: late payment surcharge",
+    "discount": "Discount “{{label}}”",
+    "discountRedemptions": "Discount “{{label}}”: redemptions"
+  }
+}

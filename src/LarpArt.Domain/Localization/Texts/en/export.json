@@ -1,0 +1,32 @@
+{
+  "users": {
+    "fileName": "users.xlsx",
+    "sheet": "Users",
+    "registeredOn": "Registered on",
+    "unlimitedTickets": "Unlimited tickets"
+  },
+  "column": {
+    "firstName": "First name",
+    "lastName": "Last name",
+    "email": "E-mail",
+    "number": "No.",
+    "birthDate": "Date of birth",
+    "address": "Address",
+    "category": "Category",
+    "status": "Status",
+    "paid": "Paid (€)",
+    "addons": "Add-ons",
+    "characterName": "Character name",
+    "characterGroup": "Character group",
+    "characterType": "Character type",
+    "assignedGroup": "Assigned group",
+    "assignedRoom": "Assigned room",
+    "checkedIn": "Checked in",
+    "checkedInAt": "Checked in at",
+    "importantInfo": "Important information",
+    "registeredAt": "Registered at"
+  },
+  "registrations": {
+    "sheet": "Registrations"
+  }
+}
