@@ -1,0 +1,51 @@
+{
+  "smtp": {
+    "notConfigured": "Kein SMTP-Server konfiguriert.",
+    "passwordUndecryptable": "Gespeichertes SMTP-Passwort lässt sich nicht entschlüsseln (Data-Protection-Schlüssel gewechselt?) — Passwort bitte neu eingeben und speichern.",
+    "invalidSender": "Die eingestellte Absenderadresse ist ungültig.",
+    "invalidRecipient": "Die Empfängeradresse ist ungültig.",
+    "authRejected": "Der Mailserver lehnt die Anmeldung ab. Bitte Benutzername und Passwort in den Einstellungen prüfen.",
+    "noEncryption": "Keine verschlüsselte Verbindung zum Mailserver. Bitte Server und Port in den Einstellungen prüfen.",
+    "noResponse": "Der Mailserver antwortet nicht.",
+    "unreachable": "Der Mailserver ist nicht erreichbar.",
+    "senderNotAccepted": "Der Mailserver nimmt die Absenderadresse nicht an ({{code}}).",
+    "serviceNotAvailable": "Der Mailserver nimmt gerade keine E-Mails an ({{code}}).",
+    "recipientNotAccepted": "Der Mailserver nimmt die Empfängeradresse nicht an ({{code}}).",
+    "rejected": "Der Mailserver hat die E-Mail abgelehnt ({{code}}).",
+    "otherAuthRequired": "Der Mailserver verlangt eine andere Anmeldung.",
+    "notSupported": "Der Mailserver unterstützt diese E-Mail nicht (z. B. Sonderzeichen in der Adresse).",
+    "connectionLost": "Die Verbindung zum Mailserver ist abgerissen. Ob die E-Mail angekommen ist, ist unklar."
+  },
+  "smtpTest": {
+    "subject": "Testmail",
+    "body": "Diese Testmail wurde über Einstellungen → Konfiguration → Admin ausgelöst. Der E-Mail-Versand funktioniert.",
+    "connected": "Verbindung zu {{host}}:{{port}} und Anmeldung als {{username}} erfolgreich.",
+    "sent": "Testmail an {{to}} gesendet.",
+    "authRejected": "Anmeldung als {{username}} abgelehnt — Benutzername oder Passwort falsch. ({{detail}})",
+    "tlsFailed": "TLS-Verbindung zu {{host}}:{{port}} fehlgeschlagen — passt der Port (465 = SSL, 587 = STARTTLS)? ({{detail}})",
+    "sendRejected": "Server hat die Testmail abgelehnt ({{status}}) — wird die Absenderadresse {{from}} für dieses Konto akzeptiert? ({{detail}})",
+    "invalidAddress": "Ungültige E-Mail-Adresse. ({{detail}})",
+    "noConnection": "Keine Verbindung zu {{host}}:{{port}}. ({{detail}})"
+  },
+  "outbox": {
+    "interrupted": "Der Versand wurde unterbrochen. Ob die E-Mail angekommen ist, ist unklar.",
+    "sendFailed": "Die E-Mail konnte nicht verschickt werden.",
+    "publicFailure": "Die E-Mail konnte nicht verschickt werden. Bitte versuche es später noch einmal oder wende dich an die Orga."
+  },
+  "label": {
+    "confirmation": "Anmeldebestätigung — {{name}}",
+    "confirmationWaitlisted": "Anmeldung auf Warteliste — {{name}}",
+    "confirmed": "Anmeldung bestätigt — {{name}}",
+    "paymentRequest": "Zahlungsaufforderung — {{name}}",
+    "statusChange": "Status: {{status}} — {{name}}",
+    "stageReminder": "Erinnerung Preisstufe — {{name}}"
+  },
+  "reminder": {
+    "subject": "Noch bis {{date}}: {{price}} für {{eventTitle}}",
+    "priceUntil": "für <strong>{{eventTitle}}</strong> gilt noch bis einschließlich <strong>{{date}}</strong> der Preis von <strong>{{price}}</strong> für dein Ticket{{category}}.",
+    "priceAfter": "Danach steigt er auf {{nextPrice}}.",
+    "open": "Offen sind derzeit <strong>{{amount}}</strong>. Entscheidend ist der Eingang der vollständigen Zahlung.",
+    "portal": "Zahlungsdaten und den aktuellen Stand findest du unter {{link}}.",
+    "portalLinkText": "Meine Buchung"
+  }
+}

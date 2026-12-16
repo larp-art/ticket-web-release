@@ -1,0 +1,220 @@
+{
+  "common": {
+    "greeting": "Hello {{firstName}},",
+    "subjectWithEvent": "{{subject}} – {{eventTitle}}",
+    "moneyHtml": "{{amount}}&nbsp;€",
+    "viewBookingStatus": "View booking status →",
+    "viewBooking": "View booking →",
+    "ticketNumberLabel": "Ticket number:",
+    "ticketReference": "Ticket #{{number}}",
+    "eventLabel": "Event:",
+    "applicationStatusLabel": "Application status:",
+    "accessCodeLabel": "Access code:",
+    "copyLink": "Or copy this link into your browser:"
+  },
+  "registration": {
+    "heading": {
+      "confirmation": "Registration received",
+      "waitlisted": "Registration on the waiting list",
+      "application": "Application to take part"
+    },
+    "intro": {
+      "standard": "We have received your registration and are reviewing it. You will get another message as soon as it has been processed.",
+      "waitlisted": "We have received your registration. The category you chose is currently fully booked – you are on the <strong>waiting list</strong>. We will get in touch as soon as a place becomes available for you.",
+      "application": "We have received your registration. For this event <strong>you are applying for a place</strong>: a place is only secure once your application has been admitted. We will then confirm your registration and send you the payment details."
+    },
+    "addonWaitlist": {
+      "title": "Waiting list for add-ons",
+      "text": "These add-ons are currently fully booked. You are on the waiting list and will move up automatically as soon as a place becomes available — until then they will not be charged:"
+    },
+    "accessCodeTitle": "Your personal access code:",
+    "portalHint": "With this code and your email address you can check the status of your booking at any time:",
+    "receivedLabel": "Received:",
+    "receivedAt": "{{dateTime}}",
+    "keepCodeSafe": "Please keep this code safe. It is your only way into the booking portal.",
+    "confirmed": {
+      "subject": "Registration confirmed – {{eventTitle}}",
+      "heading": "Registration confirmed!",
+      "text": "We are looking forward to welcoming you at <strong>{{eventTitle}}</strong>. You will receive further information in good time before the event."
+    },
+    "deleted": {
+      "heading": "Registration removed",
+      "text": "We have removed your registration for <strong>{{eventTitle}}</strong>. If you have any questions about this, please get in touch with us.",
+      "accessCodeLabel": "Your access code:"
+    }
+  },
+  "status": {
+    "waitlisted": {
+      "subject": "Waiting list – {{eventTitle}}",
+      "headline": "You are on the waiting list.",
+      "body": "Unfortunately there are no places available at the moment. We will let you know straight away as soon as a place becomes available for you."
+    },
+    "paid": {
+      "subject": "Payment received – {{eventTitle}}",
+      "headline": "Your payment has been received.",
+      "body": "We have received the full amount. There is nothing more you need to do."
+    },
+    "partialPayment": {
+      "subject": "Part payment received – {{eventTitle}}",
+      "headline": "Your part payment has been received.",
+      "body": "We have received a part payment. Please make sure the remaining amount is transferred in time."
+    },
+    "cancelled": {
+      "subject": "Registration cancelled – {{eventTitle}}",
+      "headline": "Your registration has been cancelled.",
+      "body": "We have cancelled your registration. If you have any questions about this, please get in touch with us."
+    },
+    "transferred": {
+      "subject": "Ticket transferred – {{eventTitle}}",
+      "headline": "Your ticket has been marked as transferred.",
+      "body": "Your ticket has been transferred to: {{recipient}}."
+    },
+    "newStatusLabel": "New status:",
+    "accessCodeHint": "With your access code {{code}} you can view your booking at any time."
+  },
+  "application": {
+    "kind": {
+      "event": "Application",
+      "character": "Character application"
+    },
+    "submit": {
+      "title": "Submit your application",
+      "text": "Please submit your application now. Without an application we cannot admit you.",
+      "button": "Submit application →"
+    },
+    "submitCharacter": {
+      "text": "As you are not playing a standard character, we ask you to submit a short character application.",
+      "button": "Submit character application →"
+    },
+    "required": {
+      "headingEvent": "Application required",
+      "headingCharacter": "Character application required",
+      "reasonEvent": "For this event you are applying for a place, and we have not received your application yet. Please submit it using the following link:",
+      "reasonCharacter": "Your character type <strong>{{characterType}}</strong> requires an application. Please submit it using the following link:"
+    },
+    "admitted": {
+      "subjectEvent": "You have been admitted – {{eventTitle}}",
+      "subjectCharacter": "Your character has been admitted!",
+      "text": "Your application{{title}}{{type}} has been <strong style=\"color:#1a6a1a;\">admitted</strong>. {{consequence}}",
+      "titlePart": " “{{title}}”",
+      "typePart": " for the character type <strong>{{characterType}}</strong>",
+      "consequenceEvent": "That means you are in! Your registration is confirmed, and you will receive the payment details in a separate message.",
+      "consequenceCharacter": "You will take part in the event with this character!"
+    },
+    "review": {
+      "subject": {
+        "acceptedEvent": "Your application has been accepted!",
+        "acceptedCharacter": "Your character application has been accepted!",
+        "rejectedEvent": "Your application has been rejected",
+        "rejectedCharacter": "Your character application has been rejected"
+      },
+      "status": {
+        "rejected": "Rejected",
+        "accepted": "Accepted",
+        "acceptedAdmitted": "Accepted and admitted",
+        "acceptedOpen": "Accepted, admission pending"
+      },
+      "admission": {
+        "admittedEvent": "You have been <strong>admitted</strong>, so you are in! Your registration is confirmed, and you will receive the payment details in a separate message.",
+        "openEvent": "<strong>Admission is still pending.</strong> This does not secure a place yet: the organisers will decide later who takes part, for example by drawing lots. You can see the current state in your booking.",
+        "admittedCharacter": "You have been <strong>admitted</strong> with this character: you will take part in the event with it.",
+        "openCharacter": "<strong>Admission is still pending.</strong> The organisers will decide later which of your accepted characters you take part in the event with, for example by drawing lots. You can see the current state in your booking."
+      },
+      "applicationForEvent": "your application for <strong>{{eventTitle}}</strong>",
+      "applicationForType": "your application for the character type <strong>{{characterType}}</strong>",
+      "applicationPlain": "your application",
+      "acceptedText": "We are pleased to tell you that {{application}} has been <strong style=\"color:#1a6a1a;\">accepted</strong>!",
+      "rejectedText": "We are sorry to tell you that {{application}} could <strong style=\"color:#8b0000;\">not be accepted</strong>.",
+      "reasonLabel": "Reason:",
+      "retryHint": "You can choose a different character type in your booking portal and apply again.",
+      "characterTypeLabel": "Character type:",
+      "statusLabel": "Status:"
+    }
+  },
+  "payment": {
+    "subject": "Payment request – {{eventTitle}}",
+    "heading": "Payment request",
+    "yourBooking": "Your booking",
+    "total": "Total",
+    "vatIncluded": "incl. {{percent}}&nbsp;% VAT",
+    "netAmount": "Net amount",
+    "vat": "VAT ({{percent}}&nbsp;%)",
+    "grossTotal": "Gross total",
+    "alreadyPaid": "Already paid",
+    "stillOpen": "Outstanding",
+    "noteTitle": "Payment details",
+    "amountLabel": "Amount:",
+    "remainingAmountLabel": "Remaining amount:",
+    "accountHolderLabel": "Account holder:",
+    "bankLabel": "Bank:",
+    "referenceLabel": "Payment reference:",
+    "dueDateLabel": "Payment due date:",
+    "latestReceiptLabel": "Payment must arrive by:",
+    "payPal": {
+      "leadAlternative": "Or pay by PayPal:",
+      "leadOnly": "Please pay by PayPal:",
+      "button": "Pay with PayPal ({{amount}})",
+      "messageHint": "Please enter this as the message at PayPal: {{reference}}"
+    },
+    "stages": {
+      "title": "Price tiers for {{category}}",
+      "until": "until {{date}}",
+      "after": "after that",
+      "current": "← current",
+      "note": "The price that applies is that of the tier in which your payment has arrived in full. Part payments do not secure the price."
+    },
+    "test": {
+      "subject": "[TEST] {{subject}}",
+      "bannerTop": "⚠️ TEST EMAIL — This email was sent for testing purposes and has no effect.",
+      "bannerBottom": "⚠️ TEST EMAIL — End of the test message. This email was sent for testing purposes."
+    }
+  },
+  "invitation": {
+    "heading": "Invitation",
+    "personal": "This invitation is personal and not transferable.",
+    "event": {
+      "subject": "Invitation: {{eventTitle}}",
+      "text": "You have been invited to the event <strong>{{eventTitle}}</strong>.",
+      "linkHint": "Click the following link to register directly:",
+      "button": "Register now →"
+    },
+    "user": {
+      "subject": "Invitation to create an account",
+      "invitedBy": "You have been invited by <strong>{{email}}</strong>.",
+      "linkHint": "Click the following link to create your user account:",
+      "button": "Create account →",
+      "validUntil": "The link is valid until {{date}}."
+    }
+  },
+  "accessCodes": {
+    "subjectSingle": "Your access code – {{eventTitle}}",
+    "heading": "Your access codes",
+    "text": "You requested your access codes under “My booking”. Here are all bookings for this email address:",
+    "ignoreHint": "You did not request this? Then you can simply ignore this email — nothing changes about your bookings."
+  },
+  "dataExport": {
+    "heading": "Your stored data",
+    "text": "You requested a copy of the data we hold about you under “My booking”. You can download it once using the following link (ZIP containing a JSON and an HTML file):",
+    "button": "Download data →",
+    "validity": "The link is valid until {{dateTime}} (UTC) and for one download only. After that you can request a new copy under “My booking”.",
+    "ignoreHint": "You did not request this? Then you can simply ignore this email — nobody can get at the data without the link."
+  },
+  "ticketCode": {
+    "title": "Your ticket for check-in",
+    "qrAlt": "QR code",
+    "barcodeAlt": "Barcode",
+    "ticketNumber": "Ticket number {{number}}",
+    "hint": "Please show this at check-in (printed or on your phone). Do not pass the code on."
+  },
+  "emailChange": {
+    "confirmText": "This email address has been entered as the new sign-in address for your account. Please confirm the change using the following link:",
+    "confirmValidity": "The link is valid for 24 hours. Until you confirm, your previous address stays active. If you did not request this change, please ignore this email.",
+    "noticeText": "A change of the email address to <strong>{{email}}</strong> has been requested for your account. The change only takes effect once it is confirmed via the link sent to the new address.",
+    "noticeWarning": "If this was not you, please change your password immediately — somebody knows it."
+  },
+  "infomail": {
+    "ticketButton": "Go to ticket",
+    "characterButton": "Adjust character",
+    "codeHidden": "(access code)"
+  }
+}

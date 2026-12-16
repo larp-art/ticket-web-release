@@ -1,0 +1,18 @@
+{
+  "registration": {
+    "Pending": "Received",
+    "Confirmed": "Confirmed",
+    "Waitlisted": "Waiting list",
+    "Paid": "Paid",
+    "PartialPayment": "Part payment",
+    "Cancelled": "Cancelled",
+    "Transferred": "Transferred"
+  },
+  "application": {
+    "Pending": "Pending (under review)",
+    "Admitted": "✓ Admitted",
+    "AcceptedOpen": "✓ Accepted, admission pending",
+    "Rejected": "✗ Rejected",
+    "Missing": "Not yet submitted"
+  }
+}

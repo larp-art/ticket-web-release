@@ -1,0 +1,220 @@
+{
+  "common": {
+    "greeting": "Hallo {{firstName}},",
+    "subjectWithEvent": "{{subject}} – {{eventTitle}}",
+    "moneyHtml": "{{amount}}&nbsp;€",
+    "viewBookingStatus": "Buchungsstatus ansehen →",
+    "viewBooking": "Buchung ansehen →",
+    "ticketNumberLabel": "Ticketnummer:",
+    "ticketReference": "Ticket #{{number}}",
+    "eventLabel": "Veranstaltung:",
+    "applicationStatusLabel": "Bewerbungsstatus:",
+    "accessCodeLabel": "Zugangscode:",
+    "copyLink": "Oder kopiere diesen Link in deinen Browser:"
+  },
+  "registration": {
+    "heading": {
+      "confirmation": "Anmeldebestätigung",
+      "waitlisted": "Anmeldung auf Warteliste",
+      "application": "Bewerbung um die Teilnahme"
+    },
+    "intro": {
+      "standard": "deine Anmeldung ist bei uns eingegangen und wird geprüft. Sobald sie bearbeitet wurde, erhältst du eine weitere Nachricht.",
+      "waitlisted": "deine Anmeldung ist bei uns eingegangen. Die gewählte Kategorie ist derzeit ausgebucht – du stehst auf der <strong>Warteliste</strong>. Wir melden uns, sobald ein Platz für dich frei wird.",
+      "application": "deine Anmeldung ist bei uns eingegangen. Für diese Veranstaltung <strong>bewirbst du dich um einen Platz</strong>: Ein Platz ist erst sicher, wenn deine Bewerbung zugelassen ist. Dann bestätigen wir deine Anmeldung und schicken dir die Zahlungsdaten."
+    },
+    "addonWaitlist": {
+      "title": "Warteliste für Zusatzbuchungen",
+      "text": "Diese Zusatzbuchungen sind derzeit ausgebucht. Du stehst auf der Warteliste und rückst automatisch nach, sobald ein Platz frei wird — bis dahin werden sie nicht berechnet:"
+    },
+    "accessCodeTitle": "Dein persönlicher Zugangscode:",
+    "portalHint": "Mit diesem Code und deiner E-Mail-Adresse kannst du den Status deiner Buchung jederzeit einsehen:",
+    "receivedLabel": "Eingegangen:",
+    "receivedAt": "{{dateTime}} Uhr",
+    "keepCodeSafe": "Bitte bewahre diesen Code sicher auf. Er ist dein einziger Zugang zum Buchungsportal.",
+    "confirmed": {
+      "subject": "Anmeldung bestätigt – {{eventTitle}}",
+      "heading": "Anmeldung bestätigt!",
+      "text": "wir freuen uns, dich bei <strong>{{eventTitle}}</strong> begrüßen zu dürfen. Weitere Informationen erhältst du rechtzeitig vor dem Event."
+    },
+    "deleted": {
+      "heading": "Anmeldung entfernt",
+      "text": "deine Anmeldung für <strong>{{eventTitle}}</strong> wurde von uns entfernt. Wenn du Fragen dazu hast, melde dich gerne bei uns.",
+      "accessCodeLabel": "Dein Zugangscode:"
+    }
+  },
+  "status": {
+    "waitlisted": {
+      "subject": "Warteliste – {{eventTitle}}",
+      "headline": "Du bist auf der Warteliste.",
+      "body": "Leider sind aktuell keine freien Plätze verfügbar. Wir benachrichtigen dich sofort, sobald ein Platz für dich frei wird."
+    },
+    "paid": {
+      "subject": "Zahlung eingegangen – {{eventTitle}}",
+      "headline": "Deine Zahlung ist eingegangen.",
+      "body": "Wir haben den vollständigen Betrag erhalten. Du musst nichts weiter tun."
+    },
+    "partialPayment": {
+      "subject": "Teilzahlung eingegangen – {{eventTitle}}",
+      "headline": "Deine Teilzahlung ist eingegangen.",
+      "body": "Wir haben eine Teilzahlung erhalten. Bitte stelle sicher, dass der Restbetrag rechtzeitig überwiesen wird."
+    },
+    "cancelled": {
+      "subject": "Anmeldung storniert – {{eventTitle}}",
+      "headline": "Deine Anmeldung wurde storniert.",
+      "body": "Deine Anmeldung wurde von uns storniert. Wenn du Fragen dazu hast, melde dich gerne bei uns."
+    },
+    "transferred": {
+      "subject": "Ticket übertragen – {{eventTitle}}",
+      "headline": "Dein Ticket wurde als übertragen markiert.",
+      "body": "Dein Ticket wurde übertragen an: {{recipient}}."
+    },
+    "newStatusLabel": "Neuer Status:",
+    "accessCodeHint": "Mit deinem Zugangscode {{code}} kannst du deine Buchung jederzeit einsehen."
+  },
+  "application": {
+    "kind": {
+      "event": "Bewerbung",
+      "character": "Charakter-Bewerbung"
+    },
+    "submit": {
+      "title": "Bewerbung einreichen",
+      "text": "Bitte reiche jetzt deine Bewerbung ein. Ohne Bewerbung können wir dich nicht zulassen.",
+      "button": "Bewerbung einreichen →"
+    },
+    "submitCharacter": {
+      "text": "Da du keinen Standardcharakter spielst, bitten wir dich, eine kurze Charakter-Bewerbung einzureichen.",
+      "button": "Charakter-Bewerbung einreichen →"
+    },
+    "required": {
+      "headingEvent": "Bewerbung erforderlich",
+      "headingCharacter": "Charakter-Bewerbung erforderlich",
+      "reasonEvent": "für diese Veranstaltung bewirbst du dich um einen Platz, und deine Bewerbung fehlt uns noch. Bitte reiche sie über den folgenden Link ein:",
+      "reasonCharacter": "dein Charaktertyp <strong>{{characterType}}</strong> erfordert eine Bewerbung. Bitte reiche sie über den folgenden Link ein:"
+    },
+    "admitted": {
+      "subjectEvent": "Du bist zugelassen – {{eventTitle}}",
+      "subjectCharacter": "Dein Charakter ist zugelassen!",
+      "text": "deine Bewerbung{{title}}{{type}} ist <strong style=\"color:#1a6a1a;\">zugelassen</strong>. {{consequence}}",
+      "titlePart": " „{{title}}“",
+      "typePart": " für den Charaktertyp <strong>{{characterType}}</strong>",
+      "consequenceEvent": "Damit bist du dabei! Deine Anmeldung ist bestätigt, die Zahlungsdaten bekommst du in einer eigenen Nachricht.",
+      "consequenceCharacter": "Mit diesem Charakter nimmst du an der Veranstaltung teil!"
+    },
+    "review": {
+      "subject": {
+        "acceptedEvent": "Deine Bewerbung wurde angenommen!",
+        "acceptedCharacter": "Deine Charakter-Bewerbung wurde angenommen!",
+        "rejectedEvent": "Deine Bewerbung wurde abgelehnt",
+        "rejectedCharacter": "Deine Charakter-Bewerbung wurde abgelehnt"
+      },
+      "status": {
+        "rejected": "Abgelehnt",
+        "accepted": "Angenommen",
+        "acceptedAdmitted": "Angenommen und zugelassen",
+        "acceptedOpen": "Angenommen, Zulassung offen"
+      },
+      "admission": {
+        "admittedEvent": "Du bist <strong>zugelassen</strong> und damit dabei! Deine Anmeldung ist bestätigt, die Zahlungsdaten bekommst du in einer eigenen Nachricht.",
+        "openEvent": "<strong>Die Zulassung ist noch offen.</strong> Ein Platz ist damit noch nicht sicher: Die Orga entscheidet später, wer teilnimmt, zum Beispiel nach einer Losung. Den aktuellen Stand siehst du in deiner Buchung.",
+        "admittedCharacter": "Du bist mit diesem Charakter <strong>zugelassen</strong>: Mit ihm nimmst du an der Veranstaltung teil.",
+        "openCharacter": "<strong>Die Zulassung ist noch offen.</strong> Die Orga entscheidet später, mit welchem angenommenen Charakter du an der Veranstaltung teilnimmst, zum Beispiel nach einer Losung. Den aktuellen Stand siehst du in deiner Buchung."
+      },
+      "applicationForEvent": "deine Bewerbung für <strong>{{eventTitle}}</strong>",
+      "applicationForType": "deine Bewerbung für den Charaktertyp <strong>{{characterType}}</strong>",
+      "applicationPlain": "deine Bewerbung",
+      "acceptedText": "wir freuen uns, dir mitteilen zu können, dass {{application}} <strong style=\"color:#1a6a1a;\">angenommen</strong> wurde!",
+      "rejectedText": "leider müssen wir dir mitteilen, dass {{application}} <strong style=\"color:#8b0000;\">nicht angenommen</strong> werden konnte.",
+      "reasonLabel": "Begründung:",
+      "retryHint": "Du kannst über dein Buchungsportal einen anderen Charaktertyp wählen und erneut bewerben.",
+      "characterTypeLabel": "Charaktertyp:",
+      "statusLabel": "Status:"
+    }
+  },
+  "payment": {
+    "subject": "Zahlungsaufforderung – {{eventTitle}}",
+    "heading": "Zahlungsaufforderung",
+    "yourBooking": "Deine Buchung",
+    "total": "Gesamt",
+    "vatIncluded": "inkl. {{percent}}&nbsp;% MwSt.",
+    "netAmount": "Nettobetrag",
+    "vat": "MwSt. ({{percent}}&nbsp;%)",
+    "grossTotal": "Brutto gesamt",
+    "alreadyPaid": "Bereits bezahlt",
+    "stillOpen": "Noch offen",
+    "noteTitle": "Zahlungshinweis",
+    "amountLabel": "Betrag:",
+    "remainingAmountLabel": "Restbetrag:",
+    "accountHolderLabel": "Kontoinhaber:",
+    "bankLabel": "Bank:",
+    "referenceLabel": "Verwendungszweck:",
+    "dueDateLabel": "Zahlungsziel:",
+    "latestReceiptLabel": "Spätester Zahlungseingang:",
+    "payPal": {
+      "leadAlternative": "Oder bezahle per PayPal:",
+      "leadOnly": "Bezahle bitte per PayPal:",
+      "button": "Mit PayPal bezahlen ({{amount}})",
+      "messageHint": "Bitte gib bei PayPal als Nachricht an: {{reference}}"
+    },
+    "stages": {
+      "title": "Preisstaffel für {{category}}",
+      "until": "bis {{date}}",
+      "after": "danach",
+      "current": "← aktuell",
+      "note": "Es gilt der Preis der Stufe, in der deine Zahlung vollständig eingegangen ist. Teilzahlungen sichern den Preis nicht."
+    },
+    "test": {
+      "subject": "[TEST] {{subject}}",
+      "bannerTop": "⚠️ TESTMAIL — Diese E-Mail wurde zu Testzwecken versendet und hat keine Wirkung.",
+      "bannerBottom": "⚠️ TESTMAIL — Ende der Testnachricht. Diese E-Mail wurde zu Testzwecken versendet."
+    }
+  },
+  "invitation": {
+    "heading": "Einladung",
+    "personal": "Diese Einladung ist persönlich und nicht übertragbar.",
+    "event": {
+      "subject": "Einladung: {{eventTitle}}",
+      "text": "Du wurdest zur Veranstaltung <strong>{{eventTitle}}</strong> eingeladen.",
+      "linkHint": "Klicke auf den folgenden Link, um dich direkt anzumelden:",
+      "button": "Jetzt anmelden →"
+    },
+    "user": {
+      "subject": "Einladung zur Registrierung",
+      "invitedBy": "Du wurdest von <strong>{{email}}</strong> eingeladen.",
+      "linkHint": "Klicke auf den folgenden Link, um dein Benutzerkonto anzulegen:",
+      "button": "Konto erstellen →",
+      "validUntil": "Der Link ist gültig bis {{date}}."
+    }
+  },
+  "accessCodes": {
+    "subjectSingle": "Dein Zugangscode – {{eventTitle}}",
+    "heading": "Deine Zugangscodes",
+    "text": "du hast auf „Meine Buchung“ deine Zugangscodes angefordert. Hier sind alle Buchungen zu dieser E-Mail-Adresse:",
+    "ignoreHint": "Du hast das nicht angefordert? Dann kannst du diese E-Mail einfach ignorieren — an deinen Buchungen ändert sich nichts."
+  },
+  "dataExport": {
+    "heading": "Deine gespeicherten Daten",
+    "text": "du hast auf „Meine Buchung“ eine Auskunft über deine bei uns gespeicherten Daten angefordert. Über den folgenden Link kannst du sie einmal herunterladen (ZIP mit einer JSON- und einer HTML-Datei):",
+    "button": "Daten herunterladen →",
+    "validity": "Der Link gilt bis {{dateTime}} Uhr (UTC) und nur für einen Download. Danach kannst du auf „Meine Buchung“ eine neue Auskunft anfordern.",
+    "ignoreHint": "Du hast das nicht angefordert? Dann kannst du diese E-Mail einfach ignorieren — ohne den Link kommt niemand an die Daten."
+  },
+  "ticketCode": {
+    "title": "Dein Ticket für den Einlass",
+    "qrAlt": "QR-Code",
+    "barcodeAlt": "Strichcode",
+    "ticketNumber": "Ticketnummer {{number}}",
+    "hint": "Bitte am Einlass vorzeigen (ausgedruckt oder auf dem Handy). Gib den Code nicht weiter."
+  },
+  "emailChange": {
+    "confirmText": "für dein Konto wurde diese E-Mail-Adresse als neue Anmeldeadresse eingetragen. Bitte bestätige die Änderung über den folgenden Link:",
+    "confirmValidity": "Der Link ist 24 Stunden gültig. Bis zur Bestätigung bleibt deine bisherige Adresse aktiv. Falls du diese Änderung nicht angefordert hast, ignoriere diese E-Mail.",
+    "noticeText": "für dein Konto wurde eine Änderung der E-Mail-Adresse auf <strong>{{email}}</strong> angefordert. Die Änderung wird erst wirksam, wenn sie über den Link an die neue Adresse bestätigt wird.",
+    "noticeWarning": "Falls du das nicht warst, ändere bitte sofort dein Passwort — jemand kennt es."
+  },
+  "infomail": {
+    "ticketButton": "Zum Ticket",
+    "characterButton": "Charakter anpassen",
+    "codeHidden": "(Zugangscode)"
+  }
+}

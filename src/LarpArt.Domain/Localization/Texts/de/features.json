@@ -1,0 +1,22 @@
+{
+  "ticketTypePermissionMatrix": {
+    "name": "Tickettyp-Berechtigungsmatrix",
+    "description": "Rollen-basierte Berechtigungen pro Teilnehmerkategorie (Sehen, Bestätigen, Bewerbungen verwalten, Bezahlt markieren, Stornieren) über den „Berechtigungen\"-Button je Kategorie in der Event-Detailansicht. Deaktivieren blendet nur den Button aus — bereits vergebene Berechtigungen bleiben unverändert wirksam."
+  },
+  "participantCategorySpecificInfo": {
+    "name": "Spezifische Ticketinfos",
+    "description": "Zusatzfrage pro Teilnehmerkategorie (z.B. Zeltmaße, Zimmerwunsch) im Anmeldeformular. Deaktivieren blendet nur das Eingabefeld in der Kategorie-Verwaltung aus — bereits hinterlegte Zusatzfragen werden im Anmeldeformular weiterhin gestellt."
+  },
+  "languageSwitcherFrontend": {
+    "name": "Sprachumschalter (Öffentliche Seite)",
+    "description": "DE/EN-Flaggen-Umschalter in der öffentlichen Navbar. Standardmäßig aus — die Seite bleibt technisch zweisprachig, zeigt aber durchgehend die zuletzt gewählte bzw. vom Browser vorgegebene Sprache, bis das Addon aktiviert wird."
+  },
+  "languageSwitcherBackend": {
+    "name": "Sprachumschalter (Admin-Bereich)",
+    "description": "DE/EN-Flaggen-Umschalter in der Admin-Navbar. Standardmäßig aus, unabhängig vom Umschalter auf der öffentlichen Seite."
+  },
+  "orgaArea": {
+    "name": "Orga-Bereich",
+    "description": "Interner Arbeitsbereich für das Orga-Team (Menüpunkt „Orga“ im Admin-Bereich): Themenbereiche mit Dokumenten, Links, Dateien und Flowcharts, Finanzen (Budget, Buchungen mit Beleg, Einnahmen aus Anmeldungen) und Rollen-Ansicht. Zugang zusätzlich über die Rechte „Orga-Bereich“ und „Orga-Finanzen“ in der Rollen-Matrix. Standardmäßig aus — Deaktivieren sperrt den Bereich für alle, die Daten bleiben erhalten."
+  }
+}

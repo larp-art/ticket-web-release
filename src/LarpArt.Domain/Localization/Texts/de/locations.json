@@ -1,0 +1,55 @@
+{
+  "notFound": "Location nicht gefunden.",
+  "image": {
+    "unsupportedFormat": "Dieses Format wird nicht unterstützt. Erlaubt sind JPG, PNG, GIF und WebP."
+  },
+  "inactive": {
+    "forbidden": "Inaktiv setzen darf nur, wer die Location angelegt hat, oder ein Admin."
+  },
+  "coordinates": {
+    "invalid": "Koordinaten: Breitengrad −90 bis 90 und Längengrad −180 bis 180 zusammen angeben."
+  },
+  "what3words": {
+    "notConfigured": "what3words ist nicht eingerichtet (What3Words:ApiKey).",
+    "coordinatesOrWordsRequired": "Bitte gültige Koordinaten oder drei Wörter angeben.",
+    "invalidWords": "what3words: bitte drei Wörter mit Punkten eingeben, z. B. ///gelb.haus.baum",
+    "unreachable": "what3words nicht erreichbar",
+    "noAnswer": "what3words: keine Antwort"
+  },
+  "delete": {
+    "usedByEvents_one": "Diese Location wird von der Veranstaltung „{{event}}“ verwendet. Zum Löschen bitte ausdrücklich bestätigen.",
+    "usedByEvents_other": "Diese Location wird von {{count}} Veranstaltungen verwendet. Zum Löschen bitte ausdrücklich bestätigen."
+  },
+  "document": {
+    "typeNotAllowed": "Dieser Dateityp ist für Dokumente nicht erlaubt."
+  },
+  "rights": {
+    "unknownLicense": "Unbekannte Lizenz.",
+    "authorTooLong": "Urheber: höchstens 200 Zeichen."
+  },
+  "report": {
+    "deletedAccount": "Gelöschtes Konto",
+    "editForbidden": "Nur der Autor oder ein Admin darf den Bericht ändern.",
+    "deleteForbidden": "Nur der Autor oder ein Admin darf den Bericht löschen.",
+    "eventNotFound": "Veranstaltung nicht gefunden.",
+    "titleRequired": "Bitte einen Titel angeben.",
+    "titleTooLong": "Titel: höchstens 200 Zeichen.",
+    "visitDateRequired": "Bitte das Datum des Aufenthalts angeben.",
+    "visitEndBeforeStart": "Das Ende des Aufenthalts liegt vor dem Beginn.",
+    "field": {
+      "attendance": "Belegung",
+      "idealMin": "Idealbelegung von",
+      "idealMax": "Idealbelegung bis"
+    },
+    "peopleRange": "{{name}}: 0 bis 100 000 Personen.",
+    "idealMinAboveMax": "Idealbelegung: „von“ ist größer als „bis“.",
+    "ratingRange": "Bewertungen: 1 bis 5 Sterne.",
+    "idealNotesTooLong": "Idealbelegung, Begründung: höchstens 2000 Zeichen.",
+    "textTooLong": "Texte: höchstens {{max}} Zeichen je Feld.",
+    "tooManyOptions": "Höchstens {{max}} zusätzliche Optionen.",
+    "optionNameRequired": "Jede zusätzliche Option braucht einen Namen.",
+    "optionNameTooLong": "Option: Name höchstens 200 Zeichen.",
+    "optionPriceTooLong": "Option: Preis höchstens 100 Zeichen.",
+    "optionNotesTooLong": "Option: Notiz höchstens 2000 Zeichen."
+  }
+}

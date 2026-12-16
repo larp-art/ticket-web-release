@@ -1,0 +1,32 @@
+{
+  "users": {
+    "fileName": "benutzer.xlsx",
+    "sheet": "Benutzer",
+    "registeredOn": "Registriert am",
+    "unlimitedTickets": "Unbegrenzte Tickets"
+  },
+  "column": {
+    "firstName": "Vorname",
+    "lastName": "Nachname",
+    "email": "E-Mail",
+    "number": "Nr.",
+    "birthDate": "Geburtsdatum",
+    "address": "Adresse",
+    "category": "Kategorie",
+    "status": "Status",
+    "paid": "Bezahlt (€)",
+    "addons": "Zusatzbuchungen",
+    "characterName": "Charaktername",
+    "characterGroup": "Charaktergruppe",
+    "characterType": "Charaktertyp",
+    "assignedGroup": "Zugew. Gruppe",
+    "assignedRoom": "Zugew. Zimmer",
+    "checkedIn": "Eingecheckt",
+    "checkedInAt": "Eingecheckt am",
+    "importantInfo": "Wichtige Info",
+    "registeredAt": "Angemeldet am"
+  },
+  "registrations": {
+    "sheet": "Anmeldungen"
+  }
+}

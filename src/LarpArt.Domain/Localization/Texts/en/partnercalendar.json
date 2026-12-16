@@ -1,0 +1,21 @@
+{
+  "target": {
+    "exists": "This partner calendar has already been added.",
+    "nameLength": "Name: 1–100 characters"
+  },
+  "address": {
+    "format": "Partner address: e.g. https://hexer-charta.de (without a path)",
+    "httpsRequired": "The partner address must start with https://"
+  },
+  "key": {
+    "required": "Please enter the key.",
+    "invalidFormat": "This does not look like a key (16–200 characters, no spaces).",
+    "missing": "No key stored. The partner's admin issues the key for this site's domain."
+  },
+  "error": {
+    "rejected": "The partner rejects the key, or the domain is not (or no longer) enabled there.",
+    "notFound": "There is no partner calendar at this address (Hexer-Charta 1.2.0 or later required).",
+    "status": "The partner responds with status {{status}}",
+    "unreachable": "The partner cannot be reached. It will be retried automatically."
+  }
+}
