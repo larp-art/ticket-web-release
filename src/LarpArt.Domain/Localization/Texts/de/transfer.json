@@ -1,0 +1,26 @@
+{
+  "request": {
+    "closed": "Eine Übertragung ist für diese Buchung nicht (mehr) möglich. Bitte wende dich an die Orga.",
+    "nameRequired": "Bitte den Namen der Ersatzperson angeben.",
+    "emailRequired": "Bitte eine gültige E-Mail-Adresse der Ersatzperson angeben.",
+    "sameEmail": "Die Ersatzperson braucht eine andere E-Mail-Adresse als du.",
+    "pendingApproval": "Die Übernahme durch eine Ersatzperson wartet schon auf die Bestätigung der Orga.",
+    "linkSent": "Wir haben {{name}} einen Link geschickt. Dein Ticket gilt, bis die Übernahme abgeschlossen ist."
+  },
+  "link": {
+    "invalid": "Der Link ist ungültig oder wurde schon benutzt.",
+    "noLongerPossible": "Dieses Ticket kann nicht mehr übertragen werden."
+  },
+  "note": {
+    "paymentMoved": "Zahlung {{amount}} € übernommen"
+  },
+  "mail": {
+    "greeting": "Hallo {{name}},",
+    "intro": "{{firstName}} {{lastName}} möchte dir das Ticket für <strong>{{event}}</strong> übertragen.",
+    "instructions": "Um es zu übernehmen, fülle bitte das Anmeldeformular mit deinen Angaben aus:",
+    "linkText": "Ticket übernehmen",
+    "untilSubmitted": "Solange du nicht absendest, bleibt das Ticket bei der bisherigen Person. Wenn du das Ticket nicht übernehmen möchtest, musst du nichts tun.",
+    "subject": "Ticket für {{event}} übernehmen",
+    "label": "Ticketübertragung angefragt — {{from}} an {{to}}"
+  }
+}

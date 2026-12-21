@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Titel und Linkvorschau (Open Graph) je Seite: Der nginx des Frontend-Containers ersetzt die include-Zeile per SSI
+         durch den Kopf von /api/meta/head (frontend/nginx.conf). Ohne SSI (npm run dev) oder wenn die API nicht antwortet,
+         bleibt der feste Titel im block stehen. -->
+    <!--# block name="meta_fallback" --><title>Larp Art</title><!--# endblock -->
+    <!--# include virtual="/_meta" stub="meta_fallback" -->
+    <!-- Platzhalterzeile: wird beim Container-Start aus FAVICON_URL befuellt -->
+    <!-- favicon -->
+    <!-- RSS-Feed der kommenden Veranstaltungen (EventsController.GetRssFeed), damit Browser und Feedreader ihn finden -->
+    <link rel="alternate" type="application/rss+xml" title="Veranstaltungen" href="/api/events/feed.rss" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

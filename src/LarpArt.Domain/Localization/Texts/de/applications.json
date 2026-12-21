@@ -1,0 +1,44 @@
+{
+  "characterType": {
+    "nameRequired": "Name darf nicht leer sein."
+  },
+  "submit": {
+    "requiredFields": "E-Mail und Beschreibung sind Pflichtfelder.",
+    "pageOutdated": "Diese Seite ist veraltet, es wurde nichts gespeichert. Bitte kopiere deinen Text, lade die Seite neu und wähle die Bilder noch einmal aus.",
+    "alreadyAdmitted": "Eine deiner Bewerbungen ist zugelassen, weitere Änderungen sind nicht möglich.",
+    "limit": "Du hast schon {{max}} Bewerbungen in Prüfung, mehr sind nicht möglich."
+  },
+  "booking": {
+    "notFoundUseLink": "Buchung nicht gefunden. Bitte öffne die Bewerbung über den Link aus deiner Bestätigungsmail."
+  },
+  "notFound": "Diese Bewerbung wurde nicht gefunden.",
+  "decidedNoChange": "Über diese Bewerbung wurde schon entschieden, sie lässt sich nicht mehr ändern.",
+  "image": {
+    "limit": "Eine Bewerbung darf höchstens {{max}} Bilder haben.",
+    "unsupported": "Bild {{number}}: Dieses Format wird nicht unterstützt. Erlaubt sind JPG, PNG, GIF und WebP.",
+    "tooLarge": "Bild {{number}} ist zu groß ({{size}} MB). Erlaubt sind höchstens 15 MB pro Bild.",
+    "withMessage": "Bild {{number}}: {{message}}",
+    "unreadable": "Bild {{number}} konnte nicht gelesen werden – die Datei ist beschädigt oder kein Bild."
+  },
+  "decidedNoWithdraw": "Über diese Bewerbung wurde schon entschieden, sie lässt sich nicht mehr zurückziehen.",
+  "review": {
+    "invalidDecision": "Decision muss 'Accepted', 'Rejected' oder 'Pending' sein.",
+    "admitNeedsAccepted": "Zulassen geht nur zusammen mit 'Accepted'."
+  },
+  "admission": {
+    "notAccepted": "Nur angenommene Bewerbungen lassen sich zulassen.",
+    "noBooking": "Zu dieser Bewerbung gibt es keine Anmeldung.",
+    "bookingDeleted": "Diese Buchung ist gelöscht.",
+    "otherAdmitted": "Für diese Anmeldung ist schon eine andere Bewerbung zugelassen. Nimm erst deren Zulassung zurück.",
+    "categoryFull": "Die Ticketart „{{category}}“ ist voll ({{occupied}}/{{capacity}}). Für eine weitere Zulassung erst einen Platz freimachen oder die Platzzahl erhöhen."
+  },
+  "decision": {
+    "admitted": "Zugelassen",
+    "acceptedAndAdmitted": "Angenommen und zugelassen",
+    "accepted": "Angenommen",
+    "rejected": "Abgelehnt"
+  },
+  "mailLabel": {
+    "decision": "Bewerbung: {{decision}} — {{name}}"
+  }
+}

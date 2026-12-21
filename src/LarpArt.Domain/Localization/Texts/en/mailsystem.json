@@ -1,0 +1,51 @@
+{
+  "smtp": {
+    "notConfigured": "No SMTP server configured.",
+    "passwordUndecryptable": "The stored SMTP password cannot be decrypted (data protection keys changed?) — please enter the password again and save.",
+    "invalidSender": "The configured sender address is invalid.",
+    "invalidRecipient": "The recipient address is invalid.",
+    "authRejected": "The mail server rejects the sign-in. Please check the username and password in the settings.",
+    "noEncryption": "No encrypted connection to the mail server. Please check the server and port in the settings.",
+    "noResponse": "The mail server is not responding.",
+    "unreachable": "The mail server cannot be reached.",
+    "senderNotAccepted": "The mail server does not accept the sender address ({{code}}).",
+    "serviceNotAvailable": "The mail server is not accepting emails at the moment ({{code}}).",
+    "recipientNotAccepted": "The mail server does not accept the recipient address ({{code}}).",
+    "rejected": "The mail server rejected the email ({{code}}).",
+    "otherAuthRequired": "The mail server requires a different sign-in.",
+    "notSupported": "The mail server does not support this email (e.g. special characters in the address).",
+    "connectionLost": "The connection to the mail server was lost. It is unclear whether the email arrived."
+  },
+  "smtpTest": {
+    "subject": "Test email",
+    "body": "This test email was triggered via Settings → Configuration → Admin. Sending email works.",
+    "connected": "Connection to {{host}}:{{port}} and sign-in as {{username}} successful.",
+    "sent": "Test email sent to {{to}}.",
+    "authRejected": "Sign-in as {{username}} rejected — wrong username or password. ({{detail}})",
+    "tlsFailed": "TLS connection to {{host}}:{{port}} failed — is the port correct (465 = SSL, 587 = STARTTLS)? ({{detail}})",
+    "sendRejected": "The server rejected the test email ({{status}}) — is the sender address {{from}} accepted for this account? ({{detail}})",
+    "invalidAddress": "Invalid email address. ({{detail}})",
+    "noConnection": "No connection to {{host}}:{{port}}. ({{detail}})"
+  },
+  "outbox": {
+    "interrupted": "Sending was interrupted. It is unclear whether the email arrived.",
+    "sendFailed": "The email could not be sent.",
+    "publicFailure": "The email could not be sent. Please try again later or contact the organisers."
+  },
+  "label": {
+    "confirmation": "Registration received — {{name}}",
+    "confirmationWaitlisted": "Registration on the waiting list — {{name}}",
+    "confirmed": "Registration confirmed — {{name}}",
+    "paymentRequest": "Payment request — {{name}}",
+    "statusChange": "Status: {{status}} — {{name}}",
+    "stageReminder": "Price tier reminder — {{name}}"
+  },
+  "reminder": {
+    "subject": "Until {{date}} only: {{price}} for {{eventTitle}}",
+    "priceUntil": "For <strong>{{eventTitle}}</strong> the price of <strong>{{price}}</strong> for your ticket{{category}} applies up to and including <strong>{{date}}</strong>.",
+    "priceAfter": "After that it rises to {{nextPrice}}.",
+    "open": "<strong>{{amount}}</strong> is currently outstanding. What counts is when the full payment arrives.",
+    "portal": "You can find the payment details and the current state under {{link}}.",
+    "portalLinkText": "My booking"
+  }
+}

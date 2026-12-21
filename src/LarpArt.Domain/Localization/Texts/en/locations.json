@@ -1,0 +1,55 @@
+{
+  "notFound": "Location not found.",
+  "image": {
+    "unsupportedFormat": "This format is not supported. JPG, PNG, GIF and WebP are allowed."
+  },
+  "inactive": {
+    "forbidden": "Only the person who created the location, or an admin, may set it to inactive."
+  },
+  "coordinates": {
+    "invalid": "Coordinates: please enter latitude −90 to 90 and longitude −180 to 180 together."
+  },
+  "what3words": {
+    "notConfigured": "what3words is not set up (What3Words:ApiKey).",
+    "coordinatesOrWordsRequired": "Please enter valid coordinates or three words.",
+    "invalidWords": "what3words: please enter three words separated by dots, e.g. ///filled.count.soap",
+    "unreachable": "what3words cannot be reached",
+    "noAnswer": "what3words: no response"
+  },
+  "delete": {
+    "usedByEvents_one": "This location is used by the event “{{event}}”. Please confirm explicitly to delete it.",
+    "usedByEvents_other": "This location is used by {{count}} events. Please confirm explicitly to delete it."
+  },
+  "document": {
+    "typeNotAllowed": "This file type is not allowed for documents."
+  },
+  "rights": {
+    "unknownLicense": "Unknown licence.",
+    "authorTooLong": "Author: 200 characters at most."
+  },
+  "report": {
+    "deletedAccount": "Deleted account",
+    "editForbidden": "Only the author or an admin may change the report.",
+    "deleteForbidden": "Only the author or an admin may delete the report.",
+    "eventNotFound": "Event not found.",
+    "titleRequired": "Please enter a title.",
+    "titleTooLong": "Title: 200 characters at most.",
+    "visitDateRequired": "Please enter the date of the stay.",
+    "visitEndBeforeStart": "The end of the stay is before its start.",
+    "field": {
+      "attendance": "Attendance",
+      "idealMin": "Ideal attendance from",
+      "idealMax": "Ideal attendance to"
+    },
+    "peopleRange": "{{name}}: 0 to 100,000 people.",
+    "idealMinAboveMax": "Ideal attendance: “from” is greater than “to”.",
+    "ratingRange": "Ratings: 1 to 5 stars.",
+    "idealNotesTooLong": "Ideal attendance, reasons: 2000 characters at most.",
+    "textTooLong": "Texts: {{max}} characters at most per field.",
+    "tooManyOptions": "{{max}} additional options at most.",
+    "optionNameRequired": "Every additional option needs a name.",
+    "optionNameTooLong": "Option: name 200 characters at most.",
+    "optionPriceTooLong": "Option: price 100 characters at most.",
+    "optionNotesTooLong": "Option: note 2000 characters at most."
+  }
+}
